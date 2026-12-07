@@ -96,9 +96,11 @@ dialog::backdrop{background:rgba(58,15,22,.45)}
 @media (max-width:520px){.opts{grid-template-columns:1fr 1fr;gap:8px}.opt span{font-size:12px}}
 
 html.locked{overflow:hidden}
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg) url('bg.jpg') center/cover;display:grid;place-items:center;transition:opacity 1s ease;overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;transition:opacity .6s ease;overflow:hidden}
+#intro::before{content:'';position:absolute;inset:0;background:var(--bg) url('bg.jpg') center/cover;transition:opacity 1.3s ease .15s}
 #intro.done{opacity:0;pointer-events:none}
-.stage{text-align:center;padding:0 20px}
+.stage{position:relative;z-index:1;text-align:center;padding:0 20px}
+.mark{transform-origin:center;will-change:transform;transition:transform 1.4s cubic-bezier(.65,0,.2,1),opacity .5s ease 1s}
 .stage .ilily{display:block;height:clamp(96px,17vh,150px);width:auto;margin:0 auto 6px;opacity:0;transform:translateY(-18px) scale(.94);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .stage.l .ilily{opacity:1;transform:none}
 .iname{font:italic 500 clamp(68px,13vw,132px)/1 var(--serif);letter-spacing:-.01em;display:flex;justify-content:center;align-items:flex-end;color:var(--ink)}
@@ -131,6 +133,16 @@ html.locked{overflow:hidden}
 .sheer{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 2px,rgba(255,255,255,.4) 2px 7px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity 1.8s ease .5s,transform 2.2s ease .4s}
 #intro.open .sheer{opacity:0;transform:scaleY(1.04) translateY(-3%)}
 #intro.open .drape{transform:scaleX(.15)}
+
+#intro.fly::before{opacity:0}
+#intro.fly .itag,#intro.fly .iline{opacity:0;transition:opacity .4s ease}
+#intro.fly .mark{opacity:0}
+#intro.fly .drape,#intro.fly .rod{opacity:0;transition:opacity .4s}
+#intro.fly .skip{opacity:0;pointer-events:none}
+.rv{transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html.pre .rv{opacity:0;transform:translateY(22px)}
+.logo{transition:opacity .7s ease}
+html.prelogo .logo{opacity:0}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -138,8 +150,8 @@ html.locked{overflow:hidden}
 <body>
 <div id="intro" role="presentation">
   <div class="stage" id="stage">
-    <img class="ilily" src="lily.png" alt="">
-    <div class="iname" aria-label="Nook."><span>N</span><span>o</span><span>o</span><span>k</span><i></i></div>
+    <div class="mark" id="mark"><img class="ilily" src="lily.png" alt="">
+    <div class="iname" aria-label="Nook."><span>N</span><span>o</span><span>o</span><span>k</span><i></i></div></div>
     <p class="itag" id="itag" aria-live="off"></p>
     <div class="iline"></div>
   </div>
@@ -151,17 +163,17 @@ html.locked{overflow:hidden}
 </div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><img src="lily.png" alt=""><span>Nook</span><i class="dot"></i></a>
-  <nav><a href="#rooms">Rooms</a><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
+  <nav class="rv"><a href="#rooms">Rooms</a><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
 </header>
 
 <main id="top">
   <div class="hero">
     <div>
-      <h1>Find the room<br>you keep <em>picturing.</em></h1>
-      <p class="lede">Choose a style and the room repaints itself. Copy the colors, follow the styling notes and tick off what to buy.</p>
-      <div class="styles" id="styles" role="group" aria-label="Choose a style"></div>
+      <h1 class="rv">Find the room<br>you keep <em>picturing.</em></h1>
+      <p class="lede rv">Choose a style and the room repaints itself. Copy the colors, follow the styling notes and tick off what to buy.</p>
+      <div class="styles rv" id="styles" role="group" aria-label="Choose a style"></div>
     </div>
-    <div class="room-wrap">
+    <div class="room-wrap rv">
       <svg id="room" viewBox="0 0 700 460" role="img" aria-label="Illustrated living room in the selected style">
         <rect id="wall" x="0" y="0" width="700" height="320"/>
         <rect id="floor" x="0" y="320" width="700" height="140"/>
@@ -408,24 +420,34 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 paint(current);
 
 (function(){
-  const intro=$("intro"),st=$("stage"),tag=$("itag"),H=document.documentElement;
+  const intro=$("intro"),st=$("stage"),tag=$("itag"),mark=$("mark"),H=document.documentElement;
   const text="Style your space. Find your nook.";
   let ended=false,timers=[];
   const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
-  function end(fast){
+  const rv=[...document.querySelectorAll(".rv")];
+  function reveal(){rv.forEach((el,i)=>el.style.transitionDelay=(i*.13)+"s");H.classList.remove("pre");setTimeout(()=>rv.forEach(el=>el.style.transitionDelay=""),2400)}
+  function land(fast){
     if(ended)return;ended=true;timers.forEach(clearTimeout);
-    intro.classList.add("done");H.classList.remove("locked");
-    setTimeout(()=>intro.remove(),fast?300:1100);
+    if(fast){H.classList.remove("pre","prelogo","locked");intro.classList.add("done");setTimeout(()=>intro.remove(),700);return}
+    scrollTo(0,0);
+    const m=mark.getBoundingClientRect(),L=document.querySelector(".logo").getBoundingClientRect();
+    const k=Math.min(1,(L.width*.95)/m.width);
+    mark.style.transform=`translate(${L.left+L.width/2-(m.left+m.width/2)}px,${L.top+L.height/2-(m.top+m.height/2)}px) scale(${k})`;
+    intro.classList.add("fly");
+    at(650,reveal);
+    at(1000,()=>H.classList.remove("prelogo"));
+    at(1800,()=>H.classList.remove("locked"));
+    at(2300,()=>intro.remove());
   }
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){intro.remove();return}
-  H.classList.add("locked");
-  $("skip").addEventListener("click",()=>end(true));
-  addEventListener("keydown",e=>{if(e.key==="Escape")end(true)});
+  H.classList.add("locked","pre","prelogo");
+  $("skip").addEventListener("click",()=>land(true));
+  addEventListener("keydown",e=>{if(e.key==="Escape")land(true)});
   at(500,()=>intro.classList.add("open"));
   at(1700,()=>st.classList.add("l"));
   at(2300,()=>st.classList.add("n"));
   at(3300,()=>{st.classList.add("t");let i=0;const iv=setInterval(()=>{if(ended){clearInterval(iv);return}tag.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(iv)},50)});
-  at(6000,()=>end(false));
+  at(6000,()=>land(false));
 })();
 </script>
 </body>
