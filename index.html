@@ -113,14 +113,24 @@ html.locked{overflow:hidden}
 @keyframes blink{50%{opacity:0}}
 .iline{width:0;height:1px;background:var(--brass);margin:14px auto 0;transition:width 1.8s cubic-bezier(.5,0,.2,1)}
 .stage.t .iline{width:min(260px,60vw)}
-.cl,.cr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:2;transition:transform 2.6s cubic-bezier(.7,0,.25,1)}
-.cl{left:0;transform-origin:left center;box-shadow:8px 0 40px rgba(0,0,0,.3)}
-.cr{right:0;transform-origin:right center;box-shadow:-8px 0 40px rgba(0,0,0,.3)}
-.cl img,.cr img{position:absolute;top:0;width:100vw;height:100%;max-width:none;object-fit:cover;object-position:center 12%}
-.cl img{left:0}.cr img{right:0}
-#intro.open .cl,#intro.open .cr{transform:scaleX(.13)}
 .skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;font:500 14px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(58,15,22,.55);color:#fff;cursor:pointer}
 #intro.open .skip{border-color:var(--line);background:rgba(255,253,250,.6);color:var(--ink)}
+
+.drape{position:absolute;top:0;bottom:0;width:53%;z-index:3;transition:transform 2.4s cubic-bezier(.7,0,.2,1);
+ background:
+  linear-gradient(180deg,rgba(40,30,20,.38) 0,rgba(40,30,20,0) 20%,rgba(40,30,20,0) 82%,rgba(40,30,20,.16) 100%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.03) 1px 3px),
+  repeating-linear-gradient(90deg,#9B9386 0,#AAA295 14px,#8C8477 32px,#6F675B 42px,#8C8477 52px,#9B9386 66px)}
+.drape.l{left:-3%;transform-origin:left center;box-shadow:10px 0 36px rgba(30,20,10,.35)}
+.drape.r{right:-3%;transform-origin:right center;box-shadow:-10px 0 36px rgba(30,20,10,.35)}
+.rings{position:absolute;left:0;right:0;top:20px;height:26px;background:radial-gradient(circle at 50% 50%,transparent 5.5px,#D8D0C2 6px 8px,#8E867A 8.5px,transparent 9px) repeat-x;background-size:66px 26px}
+.rod{position:absolute;left:0;right:0;top:28px;height:9px;z-index:4;background:linear-gradient(#E3DCCF,#8E867A);box-shadow:0 4px 8px rgba(0,0,0,.25);transition:opacity .8s 1.6s}
+.rod::before,.rod::after{content:'';position:absolute;top:-4px;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F1EBDD,#8E867A)}
+.rod::before{left:6px}.rod::after{right:6px}
+#intro.open .rod{opacity:0}
+.sheer{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 2px,rgba(255,255,255,.4) 2px 7px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity 1.8s ease .5s,transform 2.2s ease .4s}
+#intro.open .sheer{opacity:0;transform:scaleY(1.04) translateY(-3%)}
+#intro.open .drape{transform:scaleX(.15)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -133,8 +143,10 @@ html.locked{overflow:hidden}
     <p class="itag" id="itag" aria-live="off"></p>
     <div class="iline"></div>
   </div>
-  <div class="cl"><img src="curtain.jpg" alt=""></div>
-  <div class="cr"><img src="curtain.jpg" alt=""></div>
+  <div class="sheer"></div>
+  <div class="drape l"><div class="rings"></div></div>
+  <div class="drape r"><div class="rings"></div></div>
+  <div class="rod"></div>
   <button class="skip" id="skip" type="button">Skip</button>
 </div>
 <header>
@@ -409,16 +421,11 @@ paint(current);
   H.classList.add("locked");
   $("skip").addEventListener("click",()=>end(true));
   addEventListener("keydown",e=>{if(e.key==="Escape")end(true)});
-  function run(){
-    at(500,()=>intro.classList.add("open"));
-    at(1900,()=>st.classList.add("l"));
-    at(2600,()=>st.classList.add("n"));
-    at(3700,()=>{st.classList.add("t");let i=0;const iv=setInterval(()=>{if(ended){clearInterval(iv);return}tag.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(iv)},55)});
-    at(7000,()=>end(false));
-  }
-  const img=document.querySelector(".cl img");
-  let started=false;const go=()=>{if(!started){started=true;run()}};
-  if(img.complete)go();else{img.addEventListener("load",go);img.addEventListener("error",go);setTimeout(go,1500)}
+  at(500,()=>intro.classList.add("open"));
+  at(1700,()=>st.classList.add("l"));
+  at(2300,()=>st.classList.add("n"));
+  at(3300,()=>{st.classList.add("t");let i=0;const iv=setInterval(()=>{if(ended){clearInterval(iv);return}tag.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(iv)},50)});
+  at(6000,()=>end(false));
 })();
 </script>
 </body>
