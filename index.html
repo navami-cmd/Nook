@@ -94,11 +94,49 @@ dialog::backdrop{background:rgba(58,15,22,.45)}
 .opt b{display:block;margin:8px 4px 2px;font:400 19px/1.2 var(--serif)}
 .opt span{display:block;margin:0 4px 6px;font-size:13px;line-height:1.4;color:var(--muted)}
 @media (max-width:520px){.opts{grid-template-columns:1fr 1fr;gap:8px}.opt span{font-size:12px}}
+
+html.locked{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg) url('bg.jpg') center/cover;display:grid;place-items:center;transition:opacity 1s ease;overflow:hidden}
+#intro.done{opacity:0;pointer-events:none}
+.stage{text-align:center;padding:0 20px}
+.stage .ilily{display:block;height:clamp(96px,17vh,150px);width:auto;margin:0 auto 6px;opacity:0;transform:translateY(-18px) scale(.94);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.stage.l .ilily{opacity:1;transform:none}
+.iname{font:italic 500 clamp(68px,13vw,132px)/1 var(--serif);letter-spacing:-.01em;display:flex;justify-content:center;align-items:flex-end;color:var(--ink)}
+.iname span{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.stage.n .iname span{opacity:1;transform:none}
+.iname span:nth-child(2){transition-delay:.12s}.iname span:nth-child(3){transition-delay:.24s}.iname span:nth-child(4){transition-delay:.36s}
+.iname i{width:.1em;height:.1em;border-radius:50%;background:var(--brass);margin:0 0 .12em .06em;opacity:0;transform:scale(0);transition:opacity .4s .75s,transform .5s .75s cubic-bezier(.3,1.6,.5,1)}
+.stage.n .iname i{opacity:1;transform:none}
+.itag{margin:14px 0 0;min-height:1.6em;font:400 clamp(16px,2.2vw,21px)/1.6 var(--sans);color:var(--muted);letter-spacing:.02em}
+.itag::after{content:'';display:inline-block;width:1.5px;height:1.05em;background:var(--brass);margin-left:3px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+.stage.t .itag::after{animation:blink .8s steps(1) 2}
+@keyframes blink{50%{opacity:0}}
+.iline{width:0;height:1px;background:var(--brass);margin:14px auto 0;transition:width 1.8s cubic-bezier(.5,0,.2,1)}
+.stage.t .iline{width:min(260px,60vw)}
+.cl,.cr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:2;transition:transform 2.6s cubic-bezier(.7,0,.25,1)}
+.cl{left:0;transform-origin:left center;box-shadow:8px 0 40px rgba(0,0,0,.3)}
+.cr{right:0;transform-origin:right center;box-shadow:-8px 0 40px rgba(0,0,0,.3)}
+.cl img,.cr img{position:absolute;top:0;width:100vw;height:100%;max-width:none;object-fit:cover;object-position:center 12%}
+.cl img{left:0}.cr img{right:0}
+#intro.open .cl,#intro.open .cr{transform:scaleX(.13)}
+.skip{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:5;font:500 14px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(58,15,22,.55);color:#fff;cursor:pointer}
+#intro.open .skip{border-color:var(--line);background:rgba(255,253,250,.6);color:var(--ink)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" role="presentation">
+  <div class="stage" id="stage">
+    <img class="ilily" src="lily.png" alt="">
+    <div class="iname" aria-label="Nook."><span>N</span><span>o</span><span>o</span><span>k</span><i></i></div>
+    <p class="itag" id="itag" aria-live="off"></p>
+    <div class="iline"></div>
+  </div>
+  <div class="cl"><img src="curtain.jpg" alt=""></div>
+  <div class="cr"><img src="curtain.jpg" alt=""></div>
+  <button class="skip" id="skip" type="button">Skip</button>
+</div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><img src="lily.png" alt=""><span>Nook</span><i class="dot"></i></a>
   <nav><a href="#rooms">Rooms</a><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
@@ -356,6 +394,32 @@ $("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $("dclose").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 paint(current);
+
+(function(){
+  const intro=$("intro"),st=$("stage"),tag=$("itag"),H=document.documentElement;
+  const text="Style your space. Find your nook.";
+  let ended=false,timers=[];
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  function end(fast){
+    if(ended)return;ended=true;timers.forEach(clearTimeout);
+    intro.classList.add("done");H.classList.remove("locked");
+    setTimeout(()=>intro.remove(),fast?300:1100);
+  }
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){intro.remove();return}
+  H.classList.add("locked");
+  $("skip").addEventListener("click",()=>end(true));
+  addEventListener("keydown",e=>{if(e.key==="Escape")end(true)});
+  function run(){
+    at(500,()=>intro.classList.add("open"));
+    at(1900,()=>st.classList.add("l"));
+    at(2600,()=>st.classList.add("n"));
+    at(3700,()=>{st.classList.add("t");let i=0;const iv=setInterval(()=>{if(ended){clearInterval(iv);return}tag.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(iv)},55)});
+    at(7000,()=>end(false));
+  }
+  const img=document.querySelector(".cl img");
+  let started=false;const go=()=>{if(!started){started=true;run()}};
+  if(img.complete)go();else{img.addEventListener("load",go);img.addEventListener("error",go);setTimeout(go,1500)}
+})();
 </script>
 </body>
 </html>
