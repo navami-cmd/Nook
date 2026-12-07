@@ -59,6 +59,31 @@ ul.tips span{color:var(--muted);font-size:15px}
 footer{border-top:1px solid var(--line);background:rgba(255,253,250,.5);padding:28px clamp(20px,5vw,64px);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#F4F0EA;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+.rooms{max-width:1280px;margin:0 auto;padding:8px clamp(20px,5vw,64px) 56px}
+.rooms h2{margin-bottom:6px}
+.roomgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.roomcard{text-align:left;padding:22px 18px 18px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;backdrop-filter:blur(6px);transition:border-color .2s,transform .2s}
+.roomcard:hover{border-color:var(--brass);transform:translateY(-2px)}
+.roomcard b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:8px}
+.roomcard span{font-size:14px;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 48px);background:#FBF8F4;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(58,15,22,.45)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 24px 8px}
+.dhead h3{font:400 34px/1.1 var(--serif);margin:0}
+.close{border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.close:hover{border-color:var(--ink)}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 24px 16px}
+.dtabs button{font:500 14px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.dtabs button[aria-selected="true"]{background:var(--ink);color:#F4F0EA;border-color:var(--ink)}
+.dbody{padding:4px 24px 26px;border-top:1px solid var(--line)}
+.dbody h4{font:400 24px/1.2 var(--serif);margin:18px 0 6px}
+.dbody p{margin:0 0 14px;color:var(--muted)}
+.dbody ul{margin:0 0 18px;padding-left:20px}
+.dbody li{margin-bottom:6px}
+.dsw{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.dsw i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+@media (max-width:900px){.roomgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -66,7 +91,7 @@ footer{border-top:1px solid var(--line);background:rgba(255,253,250,.5);padding:
 <body>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><img src="lily.png" alt=""><span>Nook</span><i class="dot"></i></a>
-  <nav><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
+  <nav><a href="#rooms">Rooms</a><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
 </header>
 
 <main id="top">
@@ -116,6 +141,12 @@ footer{border-top:1px solid var(--line);background:rgba(255,253,250,.5);padding:
     </div>
   </div>
 
+  <section class="rooms" id="rooms">
+    <h2>Shop by room</h2>
+    <p class="sub">Pick a room to see what to plan, item by item.</p>
+    <div class="roomgrid" id="roomgrid"></div>
+  </section>
+
   <section class="detail">
     <div id="palette">
       <h2>Palette</h2>
@@ -138,6 +169,11 @@ footer{border-top:1px solid var(--line);background:rgba(255,253,250,.5);padding:
 </main>
 
 <footer><span>Nook.</span><span>Colors are starting points. Test swatches in your own light before you buy.</span></footer>
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dhead"><h3 id="dtitle"></h3><button class="close" id="dclose" aria-label="Close">&times;</button></div>
+  <div class="dtabs" id="dtabs" role="tablist"></div>
+  <div class="dbody" id="dbody" role="tabpanel"></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -199,6 +235,7 @@ function paint(name){
   ticked[name]=ticked[name]||{};
   $("check").innerHTML=d.list.map((it,i)=>`<label><input type="checkbox" data-i="${i}" ${ticked[name][i]?"checked":""}><span>${it}</span></label>`).join("");
   progress();
+  if(window.refreshModal)refreshModal();
 }
 function isLight(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150}
 function progress(){const n=S[current].list.length,k=Object.values(ticked[current]).filter(Boolean).length;$("progress").textContent=k===n?"All set. Time to shop.":`${k} of ${n} ticked`}
@@ -208,6 +245,54 @@ $("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 $("chips").addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;const hex=b.dataset.hex.toUpperCase();
   try{await navigator.clipboard.writeText(hex);toast("Copied "+hex)}catch(err){toast(hex+" – select and copy")}});
 $("check").addEventListener("change",e=>{if(e.target.matches("input")){ticked[current][e.target.dataset.i]=e.target.checked;progress()}});
+
+const R = {
+  "Living":[
+    ["Curtains","Hang the rod close to the ceiling and let the fabric touch the floor. It makes the room look taller.",["Lined linen or cotton blends","Width at least 2x the window","Sheers plus a heavier layer for control of light"]],
+    ["Sofa","Choose it before anything else. Every other color in the room follows from it.",["Seat depth you can sit in comfortably","Removable, washable covers","A frame that fits through your door"]],
+    ["Coffee table","Keep it about two thirds the length of the sofa and 40 cm from the seat.",["Rounded corners in tight rooms","Lower shelf for hidden storage","Matte finishes that hide marks"]],
+    ["Rugs","Front legs of the furniture should sit on the rug so the group feels connected.",["Wool or wool blend for durability","Low pile for easy cleaning","Tone close to the floor for a calm look"]],
+    ["Lighting","Use three light sources at different heights instead of one bright ceiling light.",["Warm bulbs, about 2700K","Dimmers on the main lights","A floor lamp for the dark corner"]]],
+  "Dining":[
+    ["Dining table","Allow 60 cm of width per person and 90 cm of clearance behind each chair.",["Round tables for small rooms","Solid wood or veneer over thin laminate","Extendable tops if you host often"]],
+    ["Chairs","Comfort decides whether guests stay at the table after eating.",["Seat height 45 cm for most tables","Upholstered seats for long dinners","Wipeable fabric or leather"]],
+    ["Cutlery","Buy one finish and stick with it so the table looks pulled together.",["Brushed or matte steel hides fingerprints","Sets of 24 pieces cover six people","Test the weight in your hand"]],
+    ["Tableware","Plain plates in one color let patterned linens and glasses stand out.",["Stoneware that is dishwasher safe","Stackable shapes to save cupboard space","Two sizes of bowls"]],
+    ["Cupboards","A sideboard or crockery cabinet keeps the table clear and gives you a display shelf.",["Glass doors for your best pieces","Adjustable shelves","Soft-close hinges"]]],
+  "Bedroom":[
+    ["Bed","The bed is the largest object in the room, so leave 60 cm of walking space on each side.",["Upholstered headboard for comfort","Storage drawers underneath","Slatted base for airflow"]],
+    ["Curtains","Use blackout lining for sleep and a sheer layer for daytime light.",["Floor-length panels","Wide rod to clear the window frame","Soft, quiet fabrics"]],
+    ["Wardrobe","Plan the inside first: hanging space, drawers and shelves for what you actually own.",["Sliding doors if floor space is tight","Internal lighting","Mirror on one door"]],
+    ["Bedside lamps","Place the lamp base level with your shoulder when you sit up in bed.",["Matching pair for a calm look","Warm, dimmable bulbs","Touch or switch within reach"]],
+    ["Bedding","Layer a fitted sheet, a duvet and a throw in tones close to each other.",["Cotton percale for hot sleepers","Two sets so one is always fresh","One textured throw for depth"]]],
+  "Balcony":[
+    ["Seating","Foldable or stackable pieces keep a small balcony flexible.",["Weatherproof cushions","Light frames that are easy to move","Two chairs and a small table fit most spaces"]],
+    ["Planters","Group pots in odd numbers at different heights instead of lining them up.",["Hardy plants that tolerate sun and wind","Saucers to protect the floor","Lightweight resin pots"]],
+    ["Lighting","String lights or a small lantern turn the balcony into a place to sit at night.",["Solar or rechargeable to avoid cables","Warm white only","Dimmable if possible"]],
+    ["Outdoor rug","A rug defines the space and makes the floor feel like part of the room.",["Polypropylene dries quickly","Fade-resistant colors","Flat weave so doors still open"]],
+    ["Screens","Bamboo or slatted screens add shade and privacy without blocking air.",["UV-resistant material","Clip-on fixings for rented homes","Light colors reflect heat"]]],
+  "Kitchen":[
+    ["Cupboards","Put daily items between waist and shoulder height and rarely used ones high up.",["Drawers over doors for pots","Soft-close hinges","Handles you can grip with wet hands"]],
+    ["Cutlery and utensils","Keep a drawer organizer so every tool has a place.",["Bamboo or steel tray inserts","Wooden spoons plus heatproof silicone","One good knife is better than a full block"]],
+    ["Countertops","Pick a surface that matches how you cook, not just how it looks.",["Quartz for stain resistance","Edge profiles that are easy to wipe","Matte finishes show fewer marks"]],
+    ["Storage jars","Matching jars on an open shelf look tidy and keep food fresh.",["Airtight lids","Glass for visibility","Labels you can wash off"]]]
+};
+let room=null,ri=0;
+const dlg=$("dlg");
+$("roomgrid").innerHTML=Object.keys(R).map(k=>`<button class="roomcard" data-r="${k}"><b>${k}</b><span>${R[k].length} things to plan</span></button>`).join("");
+function renderRoom(){
+  const items=R[room],it=items[ri],c=S[current].c;
+  $("dtitle").textContent=room;
+  $("dtabs").innerHTML=items.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===ri}">${x[0]}</button>`).join("");
+  const pool=[c.wall,c.sofa,c.accent,c.rug,c.floor,c.plant];
+  const sw=[0,1,2].map(n=>pool[(ri+n)%pool.length]);
+  $("dbody").innerHTML=`<h4>${it[0]}</h4><p>${it[1]}</p><b>Look for</b><ul>${it[2].map(l=>`<li>${l}</li>`).join("")}</ul><div class="dsw">Colors that work in ${current}: ${sw.map(h=>`<i style="background:${h}" title="${h.toUpperCase()}"></i>`).join("")}</div>`;
+}
+window.refreshModal=()=>{if(dlg.open)renderRoom()};
+$("roomgrid").addEventListener("click",e=>{const b=e.target.closest(".roomcard");if(!b)return;room=b.dataset.r;ri=0;renderRoom();dlg.showModal()});
+$("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ri=+b.dataset.i;renderRoom()}});
+$("dclose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 paint(current);
 </script>
 </body>
