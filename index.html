@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nook – Home styling studio</title>
+<meta name="claude:search" content="Nook is a home design and interior styling website. Pick a style such as Japandi, Quiet luxury or Parisian and watch an illustrated room repaint in that palette, then copy the colors, read the 60-30-10 split and follow a short shopping checklist. Soft, editorial look. Similar to a mood board or interior palette tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EEECF1; --surface:#F7F6F9; --ink:#2B2030; --muted:#6C6272; --line:#D9D4DE; --brass:#9A7A45;
+  --serif:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1722;--surface:#291F2E;--ink:#F0EBF3;--muted:#A99FB0;--line:#3C3043;--brass:#C9A66B}}
+:root[data-theme="dark"]{--bg:#1E1722;--surface:#291F2E;--ink:#F0EBF3;--muted:#A99FB0;--line:#3C3043;--brass:#C9A66B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px clamp(20px,5vw,64px)}
+.logo{font:italic 500 28px var(--serif);letter-spacing:.01em;text-decoration:none}
+nav{display:flex;gap:24px;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(16px,4vw,48px) clamp(20px,5vw,64px) 56px;max-width:1280px;margin:0 auto}
+h1{font:400 clamp(44px,6.4vw,86px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 20px}
+h1 em{font-style:italic}
+.lede{color:var(--muted);max-width:30em;margin:0 0 28px}
+.room-wrap{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+#room{display:block;width:100%;height:auto;border-radius:3px}
+#room *{transition:fill .7s ease,stroke .7s ease}
+.caption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding:10px 4px 2px}
+.styles{display:flex;flex-wrap:wrap;gap:8px}
+.styles button{font:500 15px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.styles button:hover{border-color:var(--ink)}
+.styles button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.detail{max-width:1280px;margin:0 auto;padding:24px clamp(20px,5vw,64px) 72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+h2{font:400 30px/1.15 var(--serif);margin:0 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.rule{display:flex;height:56px;border-radius:4px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.rule div{display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;transition:flex-basis .5s}
+.chips{display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip i{width:34px;height:34px;border-radius:3px;border:1px solid rgba(0,0,0,.12);flex:none}
+.chip small{margin-left:auto;color:var(--muted);font:400 13px var(--sans)}
+ul.tips{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ul.tips li{padding-bottom:14px;border-bottom:1px solid var(--line)}
+ul.tips b{display:block;font-weight:600}
+ul.tips span{color:var(--muted);font-size:15px}
+.check{display:grid;gap:4px}
+.check label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{accent-color:var(--brass);width:18px;height:18px}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+#progress{font-size:14px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid var(--line);padding:28px clamp(20px,5vw,64px);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Nook</a>
+  <nav><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>Find the room<br>you keep <em>picturing.</em></h1>
+      <p class="lede">Choose a style and the room repaints itself. Copy the colors, follow the styling notes and tick off what to buy.</p>
+      <div class="styles" id="styles" role="group" aria-label="Choose a style"></div>
+    </div>
+    <div class="room-wrap">
+      <svg id="room" viewBox="0 0 700 460" role="img" aria-label="Illustrated living room in the selected style">
+        <rect id="wall" x="0" y="0" width="700" height="320"/>
+        <rect id="floor" x="0" y="320" width="700" height="140"/>
+        <rect x="0" y="316" width="700" height="8" id="skirt"/>
+        <!-- window -->
+        <rect x="70" y="60" width="170" height="190" id="frame"/>
+        <rect x="80" y="70" width="150" height="170" id="glass"/>
+        <rect x="153" y="70" width="4" height="170" id="frame2"/>
+        <rect x="80" y="152" width="150" height="4" id="frame3"/>
+        <!-- art -->
+        <rect x="300" y="70" width="110" height="140" id="artframe"/>
+        <rect x="310" y="80" width="90" height="120" id="artbg"/>
+        <circle cx="355" cy="130" r="26" id="art1"/>
+        <path d="M310 200 Q355 150 400 200Z" id="art2"/>
+        <!-- rug -->
+        <ellipse cx="400" cy="395" rx="230" ry="42" id="rug"/>
+        <ellipse cx="400" cy="395" rx="190" ry="30" id="rug2"/>
+        <!-- sofa -->
+        <rect x="290" y="250" width="320" height="90" rx="26" id="sofaback"/>
+        <rect x="270" y="290" width="360" height="58" rx="18" id="sofa"/>
+        <rect x="262" y="276" width="40" height="76" rx="16" id="arm1"/>
+        <rect x="598" y="276" width="40" height="76" rx="16" id="arm2"/>
+        <rect x="320" y="262" width="62" height="52" rx="12" id="pillow1"/>
+        <rect x="508" y="268" width="56" height="46" rx="12" id="pillow2"/>
+        <rect x="290" y="348" width="10" height="22" id="leg1"/><rect x="600" y="348" width="10" height="22" id="leg2"/>
+        <!-- side table + lamp -->
+        <rect x="650" y="300" width="36" height="6" id="table"/>
+        <rect x="666" y="306" width="4" height="70" id="tleg"/>
+        <path d="M652 300 L684 300 L676 262 L660 262Z" id="shade"/>
+        <!-- plant -->
+        <path d="M120 400 L170 400 L162 340 L128 340Z" id="pot"/>
+        <path d="M145 340 Q110 290 128 240 Q150 290 145 340Z" id="leaf1"/>
+        <path d="M145 340 Q190 300 182 250 Q150 290 145 340Z" id="leaf2"/>
+        <path d="M145 340 Q160 270 150 220 Q132 280 145 340Z" id="leaf3"/>
+      </svg>
+      <div class="caption"><span id="capName"></span><span id="capMood"></span></div>
+    </div>
+  </div>
+
+  <section class="detail">
+    <div id="palette">
+      <h2>Palette</h2>
+      <p class="sub">Tap a color to copy its hex code.</p>
+      <div class="rule" id="rule" aria-label="60-30-10 split"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="tips">
+      <h2>Styling notes</h2>
+      <p class="sub" id="tipsSub"></p>
+      <ul class="tips" id="tipList"></ul>
+    </div>
+    <div id="list">
+      <h2>Shopping checklist</h2>
+      <p class="sub">Start with the pieces that set the tone.</p>
+      <div class="check" id="check"></div>
+      <div id="progress"></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Nook</span><span>Colors are starting points. Test swatches in your own light before you buy.</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const S = {
+  "Japandi": {mood:"Calm, low, natural", ratio:[60,30,10],
+    c:{wall:"#E4DFD6",floor:"#B79B7B",sofa:"#8C8A7A",rug:"#CFC6B6",accent:"#3E3A35",plant:"#6F8660",art:"#C9B79C",glass:"#EDF1F0"},
+    names:{wall:"Wall",sofa:"Sofa",accent:"Accent"},
+    tips:[["Keep the furniture low","Low sofas and platform beds make the ceiling feel taller."],["Limit materials to three","Pale oak, linen and one dark metal or ceramic is plenty."],["Leave empty space","One branch in a vase beats ten small objects."],["Choose handmade over perfect","Visible grain and uneven glaze add warmth."]],
+    list:["Low linen sofa","Oak coffee table","Paper or washi floor lamp","Wool rug in oatmeal","Stoneware vases"]},
+  "Quiet luxury": {mood:"Soft, tonal, expensive", ratio:[60,30,10],
+    c:{wall:"#D8D2CB",floor:"#8A7D70",sofa:"#EDE8E1",rug:"#BDB3A8",accent:"#9A7A45",plant:"#5E6B5A",art:"#A59B90",glass:"#E8ECF0"},
+    names:{wall:"Wall",sofa:"Sofa",accent:"Brass"},
+    tips:[["Stay in one color family","Layer greige, stone and ivory so texture does the talking."],["Spend on touch","Bouclé, wool, velvet and heavy linen make a room feel costly."],["Hide the clutter","Closed storage and cord-free surfaces keep it calm."],["Add one metal","Aged brass on a lamp or frame is enough."]],
+    list:["Bouclé or linen sofa","Full-length lined curtains","Stone or marble side table","Aged brass lamp","Large neutral art piece"]},
+  "Parisian": {mood:"Layered, romantic, lived-in", ratio:[60,30,10],
+    c:{wall:"#E9E3DA",floor:"#A07F5C",sofa:"#2F3E4E",rug:"#C9BBA5",accent:"#B4585C",plant:"#6B8264",art:"#D3A5A0",glass:"#E7EDF3"},
+    names:{wall:"Wall",sofa:"Sofa",accent:"Accent"},
+    tips:[["Mix eras","Pair an antique mirror with a clean modern sofa."],["Hang art generously","Lean frames on the mantel and overlap them a little."],["Use a rich anchor","A deep blue or green sofa grounds pale walls."],["Keep flowers fresh","A loose bunch in a jug adds life."]],
+    list:["Navy or green velvet sofa","Gilded or antique mirror","Vintage rug","Marble or brass side table","Gallery wall frames"]},
+  "Coastal": {mood:"Airy, bright, easy", ratio:[60,30,10],
+    c:{wall:"#EEF1F2",floor:"#C9B28F",sofa:"#F4F1EC",rug:"#A9BFCB",accent:"#4C7A94",plant:"#7A9A75",art:"#9FBBC9",glass:"#DCEBF4"},
+    names:{wall:"Wall",sofa:"Sofa",accent:"Accent"},
+    tips:[["Let light in","Sheer curtains and mirrors bounce daylight deeper into the room."],["Use blue sparingly","One or two shades from the sea are enough."],["Choose washable fabrics","Slipcovers and cotton rugs suit sandy feet."],["Add woven texture","Rattan, jute and driftwood stop white from feeling flat."]],
+    list:["Slipcovered sofa","Jute or flatweave rug","Rattan accent chair","Sheer linen curtains","Blue ceramic lamp"]},
+  "Maximalist": {mood:"Bold, collected, joyful", ratio:[40,40,20],
+    c:{wall:"#3F5A4B",floor:"#7B4B3A",sofa:"#C9604B",rug:"#D9A441",accent:"#E7B7C4",plant:"#9CC08B",art:"#E8C46A",glass:"#EAD9C0"},
+    names:{wall:"Wall",sofa:"Sofa",accent:"Accent"},
+    tips:[["Commit to a deep wall","Forest green or ink blue makes everything else glow."],["Repeat each color three times","Echo it in a cushion, a book and a vase so it feels planned."],["Mix pattern by scale","Pair one large print with a small one and a stripe."],["Light low and warm","Table lamps and sconces beat a ceiling light."]],
+    list:["Statement sofa in a bold color","Patterned rug","Gallery wall","Table lamps with colored shades","Velvet cushions in three prints"]}
+};
+const $ = id => document.getElementById(id);
+const map = {wall:["wall"],floor:["floor"],skirt:["skirt"],sofa:["sofa","sofaback","arm1","arm2"],rug:["rug"],rug2:["rug2"],plant:["leaf1","leaf2","leaf3"],art:["artbg"],glass:["glass"]};
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=(n>>8&255)+amt,b=(n&255)+amt;const k=v=>Math.max(0,Math.min(255,v));return "#"+((1<<24)+(k(r)<<16)+(k(g)<<8)+k(b)).toString(16).slice(1)}
+function fill(ids,c){ids.forEach(i=>{const e=$(i);if(e)e.setAttribute("fill",c)})}
+let current="Japandi", ticked={};
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
+
+function paint(name){
+  current=name;const d=S[name],c=d.c;
+  fill(["wall"],c.wall);fill(["floor"],c.floor);fill(["skirt"],shade(c.wall,-18));
+  fill(["sofa","arm1","arm2"],c.sofa);fill(["sofaback"],shade(c.sofa,-14));
+  fill(["rug"],c.rug);fill(["rug2"],shade(c.rug,-16));
+  fill(["pillow1","pillow2"],c.accent);fill(["shade"],c.accent);
+  fill(["leaf1","leaf2","leaf3"],c.plant);fill(["pot"],shade(c.floor,-30));
+  fill(["table","tleg","leg1","leg2"],shade(c.floor,-45));
+  fill(["frame","frame2","frame3"],shade(c.wall,-40));fill(["glass"],c.glass);
+  fill(["artframe"],c.accent);fill(["artbg"],shade(c.wall,10));fill(["art1"],c.art);fill(["art2"],shade(c.art,-30));
+  $("capName").textContent=name;$("capMood").textContent=d.mood;
+
+  document.querySelectorAll("#styles button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===name));
+
+  const roles=[["wall","Wall",d.ratio[0]],["sofa",d.names.sofa,d.ratio[1]],["accent",d.names.accent,d.ratio[2]]];
+  $("rule").innerHTML=roles.map(r=>`<div style="flex-basis:${r[2]}%;background:${c[r[0]]};color:${isLight(c[r[0]])?'#2B2030':'#fff'}">${r[2]}%</div>`).join("");
+  const chipList=[["Wall",c.wall],["Sofa",c.sofa],["Accent",c.accent],["Rug",c.rug],["Floor",c.floor],["Plant",c.plant]];
+  $("chips").innerHTML=chipList.map(x=>`<button class="chip" data-hex="${x[1]}"><i style="background:${x[1]}"></i>${x[0]}<small>${x[1].toUpperCase()}</small></button>`).join("");
+  $("tipsSub").textContent=`How to get the ${name} look at home.`;
+  $("tipList").innerHTML=d.tips.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
+  ticked[name]=ticked[name]||{};
+  $("check").innerHTML=d.list.map((it,i)=>`<label><input type="checkbox" data-i="${i}" ${ticked[name][i]?"checked":""}><span>${it}</span></label>`).join("");
+  progress();
+}
+function isLight(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150}
+function progress(){const n=S[current].list.length,k=Object.values(ticked[current]).filter(Boolean).length;$("progress").textContent=k===n?"All set. Time to shop.":`${k} of ${n} ticked`}
+
+$("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="false">${k}</button>`).join("");
+$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(b)paint(b.dataset.s)});
+$("chips").addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;const hex=b.dataset.hex.toUpperCase();
+  try{await navigator.clipboard.writeText(hex);toast("Copied "+hex)}catch(err){toast(hex+" – select and copy")}});
+$("check").addEventListener("change",e=>{if(e.target.matches("input")){ticked[current][e.target.dataset.i]=e.target.checked;progress()}});
+paint(current);
+</script>
+</body>
+</html>
