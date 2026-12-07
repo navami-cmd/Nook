@@ -143,7 +143,53 @@ html.locked{overflow:hidden}
 html.pre .rv{opacity:0;transform:translateY(22px)}
 .logo{transition:opacity .7s ease}
 html.prelogo .logo{opacity:0}
-@media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}nav{display:none}}
+
+:root{--gold:#B08D4F}
+nav{display:flex;align-items:center;gap:22px}
+.navbtn{font:500 15px var(--sans);border:1px solid var(--line);background:rgba(255,253,250,.6);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.navbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;border-radius:11px;background:var(--ink);color:#F4F0EA;font-size:12px;padding:0 6px}
+.top{max-width:900px;margin:0 auto;padding:clamp(12px,4vw,44px) clamp(20px,5vw,40px) 8px;text-align:center}
+.top h1{font-size:clamp(40px,6.2vw,76px);margin:0 auto 4px;max-width:12em}
+.top .lede{margin:14px auto 0;max-width:34em}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:26px 0 22px;font-size:11px}
+.orn::before,.orn::after{content:'';width:70px;height:1px;background:var(--gold);opacity:.55}
+.top .styles{justify-content:center}
+.pal{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px 0 0;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.pal button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.tiles{max-width:1040px;margin:34px auto 80px;padding:0 clamp(20px,5vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(120px,22vw,168px);padding:clamp(14px,2vw,22px) clamp(16px,2vw,24px);border:0;border-radius:26px;color:#fff;text-align:left;cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 10px 24px -14px rgba(58,15,22,.45);text-shadow:0 1px 8px rgba(58,15,22,.28);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile:hover{transform:translateY(-4px)}
+.tile:nth-child(4n+1),.tile:nth-child(4n+4){background:linear-gradient(100deg,#BE8F91 0%,#D6B1B1 55%,#E4C7C5 100%)}
+.tile:nth-child(4n+2),.tile:nth-child(4n+3){background:linear-gradient(100deg,#968A77 0%,#B2A692 55%,#C7BCA8 100%)}
+.tile .em{font-size:clamp(30px,4vw,40px);line-height:1;text-shadow:none}
+.tile .ct{position:absolute;top:clamp(10px,1.6vw,18px);right:clamp(16px,2vw,24px);font:600 clamp(30px,4vw,44px)/1 var(--sans)}
+.tile .nm{font:500 clamp(18px,2.4vw,25px)/1.15 var(--sans)}
+dialog{width:min(760px,calc(100vw - 20px));border-radius:24px}
+.dsub{margin:0;padding:0 28px 14px;color:var(--muted);font-size:15px}
+.dhead{padding:26px 28px 6px}
+.dhead h3{text-transform:capitalize}
+.item{padding:18px 28px 4px;border-top:1px solid var(--line)}
+.item h4{font:400 26px/1.2 var(--serif);margin:0 0 2px}
+.item p{margin:0;color:var(--muted);font-size:15px}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 20px}
+.o{position:relative;text-align:left;padding:8px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.75);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.o:hover{border-color:var(--gold)}
+.o.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.o.sel::after{content:'\2713';position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:13px}
+.o .art svg{display:block;width:100%;height:auto;border-radius:10px}
+.o .sw{aspect-ratio:6/5;border-radius:10px;display:grid;place-items:center;font-size:42px}
+.o b{display:block;margin:9px 4px 2px;font:400 19px/1.2 var(--serif)}
+.o span.d{display:block;margin:0 4px 6px;font-size:13px;line-height:1.4;color:var(--muted)}
+.dfoot{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px;background:#FBF8F4;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.dfoot button{font:500 15px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#F4F0EA;cursor:pointer}
+.dfoot button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrow span{color:var(--muted)}
+.lrow button{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.empty{padding:6px 0 26px;color:var(--muted)}
+@media (min-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile:nth-child(odd){background:linear-gradient(100deg,#BE8F91 0%,#D6B1B1 55%,#E4C7C5 100%)}.tile:nth-child(even){background:linear-gradient(100deg,#968A77 0%,#B2A692 55%,#C7BCA8 100%)}}
+@media (max-width:900px){nav a{display:none}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -163,92 +209,32 @@ html.prelogo .logo{opacity:0}
 </div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><img src="lily.png" alt=""><span>Nook</span><i class="dot"></i></a>
-  <nav class="rv"><a href="#rooms">Rooms</a><a href="#palette">Palette</a><a href="#tips">Styling</a><a href="#list">Checklist</a></nav>
+  <nav class="rv"><a href="#tiles">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div>
-      <h1 class="rv">Find the room<br>you keep <em>picturing.</em></h1>
-      <p class="lede rv">Choose a style and the room repaints itself. Copy the colors, follow the styling notes and tick off what to buy.</p>
-      <div class="styles rv" id="styles" role="group" aria-label="Choose a style"></div>
-    </div>
-    <div class="room-wrap rv">
-      <svg id="room" viewBox="0 0 700 460" role="img" aria-label="Illustrated living room in the selected style">
-        <rect id="wall" x="0" y="0" width="700" height="320"/>
-        <rect id="floor" x="0" y="320" width="700" height="140"/>
-        <rect x="0" y="316" width="700" height="8" id="skirt"/>
-        <!-- window -->
-        <rect x="70" y="60" width="170" height="190" id="frame"/>
-        <rect x="80" y="70" width="150" height="170" id="glass"/>
-        <rect x="153" y="70" width="4" height="170" id="frame2"/>
-        <rect x="80" y="152" width="150" height="4" id="frame3"/>
-        <!-- art -->
-        <rect x="300" y="70" width="110" height="140" id="artframe"/>
-        <rect x="310" y="80" width="90" height="120" id="artbg"/>
-        <circle cx="355" cy="130" r="26" id="art1"/>
-        <path d="M310 200 Q355 150 400 200Z" id="art2"/>
-        <!-- rug -->
-        <ellipse cx="400" cy="395" rx="230" ry="42" id="rug"/>
-        <ellipse cx="400" cy="395" rx="190" ry="30" id="rug2"/>
-        <!-- sofa -->
-        <rect x="290" y="250" width="320" height="90" rx="26" id="sofaback"/>
-        <rect x="270" y="290" width="360" height="58" rx="18" id="sofa"/>
-        <rect x="262" y="276" width="40" height="76" rx="16" id="arm1"/>
-        <rect x="598" y="276" width="40" height="76" rx="16" id="arm2"/>
-        <rect x="320" y="262" width="62" height="52" rx="12" id="pillow1"/>
-        <rect x="508" y="268" width="56" height="46" rx="12" id="pillow2"/>
-        <rect x="290" y="348" width="10" height="22" id="leg1"/><rect x="600" y="348" width="10" height="22" id="leg2"/>
-        <!-- side table + lamp -->
-        <rect x="650" y="300" width="36" height="6" id="table"/>
-        <rect x="666" y="306" width="4" height="70" id="tleg"/>
-        <path d="M652 300 L684 300 L676 262 L660 262Z" id="shade"/>
-        <!-- plant -->
-        <path d="M120 400 L170 400 L162 340 L128 340Z" id="pot"/>
-        <path d="M145 340 Q110 290 128 240 Q150 290 145 340Z" id="leaf1"/>
-        <path d="M145 340 Q190 300 182 250 Q150 290 145 340Z" id="leaf2"/>
-        <path d="M145 340 Q160 270 150 220 Q132 280 145 340Z" id="leaf3"/>
-      </svg>
-      <div class="caption"><span id="capName"></span><span id="capMood"></span></div>
-    </div>
-  </div>
-
-  <section class="rooms" id="rooms">
-    <h2>Shop by room</h2>
-    <p class="sub">Pick a room to see what to plan, item by item.</p>
-    <div class="roomgrid" id="roomgrid"></div>
+  <section class="top">
+    <h1 class="rv">Design a home that feels like you.</h1>
+    <p class="lede rv">Choose a room, see the options and tap what you love. Your picks gather into one list to take shopping.</p>
+    <div class="orn rv">&#9670;</div>
+    <div class="styles rv" id="styles" role="group" aria-label="Choose a style"></div>
+    <div class="pal rv" id="pal"></div>
   </section>
-
-  <section class="detail">
-    <div id="palette">
-      <h2>Palette</h2>
-      <p class="sub">Tap a color to copy its hex code.</p>
-      <div class="rule" id="rule" aria-label="60-30-10 split"></div>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div id="tips">
-      <h2>Styling notes</h2>
-      <p class="sub" id="tipsSub"></p>
-      <ul class="tips" id="tipList"></ul>
-    </div>
-    <div id="list">
-      <h2>Shopping checklist</h2>
-      <p class="sub">Start with the pieces that set the tone.</p>
-      <div class="check" id="check"></div>
-      <div id="progress"></div>
-    </div>
-  </section>
+  <div class="tiles rv" id="tiles"></div>
 </main>
 
 <footer><span>Nook.</span><span>Colors are starting points. Test swatches in your own light before you buy.</span></footer>
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="dhead"><h3 id="dtitle"></h3><button class="close" id="dclose" aria-label="Close">&times;</button></div>
-  <div class="dtabs" id="dtabs" role="tablist"></div>
-  <div class="dbody" id="dbody" role="tabpanel"></div>
+  <p class="dsub" id="dsub"></p>
+  <div id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const $=id=>document.getElementById(id);
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=(n>>8&255)+amt,b=(n&255)+amt;const k=v=>Math.max(0,Math.min(255,v));return "#"+((1<<24)+(k(r)<<16)+(k(g)<<8)+k(b)).toString(16).slice(1)}
 const S = {
   "Japandi": {mood:"Calm, low, natural", ratio:[60,30,10],
     c:{wall:"#E4DFD6",floor:"#B79B7B",sofa:"#8C8A7A",rug:"#CFC6B6",accent:"#3E3A35",plant:"#6F8660",art:"#C9B79C",glass:"#EDF1F0"},
@@ -276,82 +262,7 @@ const S = {
     tips:[["Commit to a deep wall","Forest green or ink blue makes everything else glow."],["Repeat each color three times","Echo it in a cushion, a book and a vase so it feels planned."],["Mix pattern by scale","Pair one large print with a small one and a stripe."],["Light low and warm","Table lamps and sconces beat a ceiling light."]],
     list:["Statement sofa in a bold color","Patterned rug","Gallery wall","Table lamps with colored shades","Velvet cushions in three prints"]}
 };
-const $ = id => document.getElementById(id);
-const map = {wall:["wall"],floor:["floor"],skirt:["skirt"],sofa:["sofa","sofaback","arm1","arm2"],rug:["rug"],rug2:["rug2"],plant:["leaf1","leaf2","leaf3"],art:["artbg"],glass:["glass"]};
-function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=(n>>8&255)+amt,b=(n&255)+amt;const k=v=>Math.max(0,Math.min(255,v));return "#"+((1<<24)+(k(r)<<16)+(k(g)<<8)+k(b)).toString(16).slice(1)}
-function fill(ids,c){ids.forEach(i=>{const e=$(i);if(e)e.setAttribute("fill",c)})}
-let current="Japandi", ticked={};
-
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
-
-function paint(name){
-  current=name;const d=S[name],c=d.c;
-  fill(["wall"],c.wall);fill(["floor"],c.floor);fill(["skirt"],shade(c.wall,-18));
-  fill(["sofa","arm1","arm2"],c.sofa);fill(["sofaback"],shade(c.sofa,-14));
-  fill(["rug"],c.rug);fill(["rug2"],shade(c.rug,-16));
-  fill(["pillow1","pillow2"],c.accent);fill(["shade"],c.accent);
-  fill(["leaf1","leaf2","leaf3"],c.plant);fill(["pot"],shade(c.floor,-30));
-  fill(["table","tleg","leg1","leg2"],shade(c.floor,-45));
-  fill(["frame","frame2","frame3"],shade(c.wall,-40));fill(["glass"],c.glass);
-  fill(["artframe"],c.accent);fill(["artbg"],shade(c.wall,10));fill(["art1"],c.art);fill(["art2"],shade(c.art,-30));
-  $("capName").textContent=name;$("capMood").textContent=d.mood;
-
-  document.querySelectorAll("#styles button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===name));
-
-  const roles=[["wall","Wall",d.ratio[0]],["sofa",d.names.sofa,d.ratio[1]],["accent",d.names.accent,d.ratio[2]]];
-  $("rule").innerHTML=roles.map(r=>`<div style="flex-basis:${r[2]}%;background:${c[r[0]]};color:${isLight(c[r[0]])?'#2B2030':'#fff'}">${r[2]}%</div>`).join("");
-  const chipList=[["Wall",c.wall],["Sofa",c.sofa],["Accent",c.accent],["Rug",c.rug],["Floor",c.floor],["Plant",c.plant]];
-  $("chips").innerHTML=chipList.map(x=>`<button class="chip" data-hex="${x[1]}"><i style="background:${x[1]}"></i>${x[0]}<small>${x[1].toUpperCase()}</small></button>`).join("");
-  $("tipsSub").textContent=`How to get the ${name} look at home.`;
-  $("tipList").innerHTML=d.tips.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("");
-  ticked[name]=ticked[name]||{};
-  $("check").innerHTML=d.list.map((it,i)=>`<label><input type="checkbox" data-i="${i}" ${ticked[name][i]?"checked":""}><span>${it}</span></label>`).join("");
-  progress();
-  if(window.refreshModal)refreshModal();
-}
-function isLight(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))>150}
-function progress(){const n=S[current].list.length,k=Object.values(ticked[current]).filter(Boolean).length;$("progress").textContent=k===n?"All set. Time to shop.":`${k} of ${n} ticked`}
-
-$("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="false">${k}</button>`).join("");
-$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(b)paint(b.dataset.s)});
-$("chips").addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;const hex=b.dataset.hex.toUpperCase();
-  try{await navigator.clipboard.writeText(hex);toast("Copied "+hex)}catch(err){toast(hex+" – select and copy")}});
-$("check").addEventListener("change",e=>{if(e.target.matches("input")){ticked[current][e.target.dataset.i]=e.target.checked;progress()}});
-
-const R = {
-  "Living":[
-    ["Curtains","Hang the rod close to the ceiling and let the fabric touch the floor. It makes the room look taller.",["Lined linen or cotton blends","Width at least 2x the window","Sheers plus a heavier layer for control of light"]],
-    ["Sofa","Choose it before anything else. Every other color in the room follows from it.",["Seat depth you can sit in comfortably","Removable, washable covers","A frame that fits through your door"]],
-    ["Coffee table","Keep it about two thirds the length of the sofa and 40 cm from the seat.",["Rounded corners in tight rooms","Lower shelf for hidden storage","Matte finishes that hide marks"]],
-    ["Rugs","Front legs of the furniture should sit on the rug so the group feels connected.",["Wool or wool blend for durability","Low pile for easy cleaning","Tone close to the floor for a calm look"]],
-    ["Lighting","Use three light sources at different heights instead of one bright ceiling light.",["Warm bulbs, about 2700K","Dimmers on the main lights","A floor lamp for the dark corner"]]],
-  "Dining":[
-    ["Dining table","Allow 60 cm of width per person and 90 cm of clearance behind each chair.",["Round tables for small rooms","Solid wood or veneer over thin laminate","Extendable tops if you host often"]],
-    ["Chairs","Comfort decides whether guests stay at the table after eating.",["Seat height 45 cm for most tables","Upholstered seats for long dinners","Wipeable fabric or leather"]],
-    ["Cutlery","Buy one finish and stick with it so the table looks pulled together.",["Brushed or matte steel hides fingerprints","Sets of 24 pieces cover six people","Test the weight in your hand"]],
-    ["Tableware","Plain plates in one color let patterned linens and glasses stand out.",["Stoneware that is dishwasher safe","Stackable shapes to save cupboard space","Two sizes of bowls"]],
-    ["Cupboards","A sideboard or crockery cabinet keeps the table clear and gives you a display shelf.",["Glass doors for your best pieces","Adjustable shelves","Soft-close hinges"]]],
-  "Bedroom":[
-    ["Bed","The bed is the largest object in the room, so leave 60 cm of walking space on each side.",["Upholstered headboard for comfort","Storage drawers underneath","Slatted base for airflow"]],
-    ["Curtains","Use blackout lining for sleep and a sheer layer for daytime light.",["Floor-length panels","Wide rod to clear the window frame","Soft, quiet fabrics"]],
-    ["Wardrobe","Plan the inside first: hanging space, drawers and shelves for what you actually own.",["Sliding doors if floor space is tight","Internal lighting","Mirror on one door"]],
-    ["Bedside lamps","Place the lamp base level with your shoulder when you sit up in bed.",["Matching pair for a calm look","Warm, dimmable bulbs","Touch or switch within reach"]],
-    ["Bedding","Layer a fitted sheet, a duvet and a throw in tones close to each other.",["Cotton percale for hot sleepers","Two sets so one is always fresh","One textured throw for depth"]]],
-  "Balcony":[
-    ["Seating","Foldable or stackable pieces keep a small balcony flexible.",["Weatherproof cushions","Light frames that are easy to move","Two chairs and a small table fit most spaces"]],
-    ["Planters","Group pots in odd numbers at different heights instead of lining them up.",["Hardy plants that tolerate sun and wind","Saucers to protect the floor","Lightweight resin pots"]],
-    ["Lighting","String lights or a small lantern turn the balcony into a place to sit at night.",["Solar or rechargeable to avoid cables","Warm white only","Dimmable if possible"]],
-    ["Outdoor rug","A rug defines the space and makes the floor feel like part of the room.",["Polypropylene dries quickly","Fade-resistant colors","Flat weave so doors still open"]],
-    ["Screens","Bamboo or slatted screens add shade and privacy without blocking air.",["UV-resistant material","Clip-on fixings for rented homes","Light colors reflect heat"]]],
-  "Kitchen":[
-    ["Cupboards","Put daily items between waist and shoulder height and rarely used ones high up.",["Drawers over doors for pots","Soft-close hinges","Handles you can grip with wet hands"]],
-    ["Cutlery and utensils","Keep a drawer organizer so every tool has a place.",["Bamboo or steel tray inserts","Wooden spoons plus heatproof silicone","One good knife is better than a full block"]],
-    ["Countertops","Pick a surface that matches how you cook, not just how it looks.",["Quartz for stain resistance","Edge profiles that are easy to wipe","Matte finishes show fewer marks"]],
-    ["Storage jars","Matching jars on an open shelf look tidy and keep food fresh.",["Airtight lids","Glass for visibility","Labels you can wash off"]]]
-};
-let room=null,ri=0;
-const dlg=$("dlg");
-
+let current="Japandi";
 const SV=(c,x)=>`<svg viewBox="0 0 120 100" aria-hidden="true"><rect width="120" height="100" fill="${c.wall}"/>${x}</svg>`;
 const wood=c=>shade(c.floor,12),dk=c=>shade(c.floor,-45);
 const floorR=(c,y=78)=>`<rect y="${y}" width="120" height="${100-y}" fill="${c.floor}"/>`;
@@ -393,32 +304,75 @@ const V={
  "Cupboards":[["Glass-door cabinet","Shows off your best crockery.",cup('glass')],["Sideboard","Low storage with a surface for lamps and flowers.",cup('side')],["Open shelves","Light and airy. Keep it styled.",cup('open')],["Tall wardrobe","Maximum hidden storage.",cup('tall')]],
  "Rugs":[["Round","Softens square rooms and sits well under a table.",rug('round')],["Rectangle","Anchors a seating area or bed.",rug('rect')],["Runner","For hallways and narrow kitchens.",rug('runner')],["Shaggy","Deep pile for a cozy, soft feel.",rug('shaggy')]]
 };
-const vkey=n=>n=="Cutlery and utensils"?"Cutlery":n;
-function roomIcon(k,c){const w=wood(c),d=dk(c);let t=floorR(c,52);
- if(k=="Living")t+=`<rect x="26" y="28" width="68" height="24" rx="8" fill="${c.sofa}"/><rect x="18" y="34" width="14" height="20" rx="6" fill="${c.sofa}"/><rect x="88" y="34" width="14" height="20" rx="6" fill="${c.sofa}"/><rect x="40" y="30" width="14" height="12" rx="4" fill="${c.accent}"/>`;
- if(k=="Dining")t+=`<rect x="26" y="34" width="68" height="5" fill="${w}"/><rect x="30" y="39" width="4" height="18" fill="${d}"/><rect x="86" y="39" width="4" height="18" fill="${d}"/><rect x="12" y="32" width="9" height="22" rx="3" fill="${c.sofa}"/><rect x="99" y="32" width="9" height="22" rx="3" fill="${c.sofa}"/>`;
- if(k=="Bedroom")t+=`<rect x="22" y="14" width="76" height="32" rx="4" fill="${c.accent}"/><rect x="16" y="38" width="88" height="16" rx="5" fill="${c.sofa}"/><rect x="28" y="30" width="24" height="10" rx="4" fill="#fff" opacity=".7"/><rect x="68" y="30" width="24" height="10" rx="4" fill="#fff" opacity=".7"/>`;
- if(k=="Balcony")t+=`<rect x="8" y="22" width="104" height="3" fill="${d}"/>`+[16,32,48,64,80,96].map(x=>`<rect x="${x}" y="25" width="2" height="27" fill="${d}"/>`).join("")+`<path d="M86 58L92 40H104L110 58z" fill="${w}"/><circle cx="98" cy="32" r="9" fill="${c.plant}"/><circle cx="26" cy="48" r="8" fill="${c.sofa}"/>`;
- if(k=="Kitchen")t+=`<rect x="12" y="8" width="96" height="18" fill="${w}"/><rect x="12" y="34" width="96" height="22" fill="${c.sofa}"/><rect x="12" y="32" width="96" height="3" fill="${d}"/><path d="M44 8V26M76 8V26M44 35V56M76 35V56" stroke="${d}" stroke-width="1.2"/>`;
- return `<svg viewBox="0 0 120 70" aria-hidden="true"><rect width="120" height="70" fill="${c.wall}"/>${t}</svg>`}
-function renderCards(){const c=S[current].c;$("roomgrid").innerHTML=Object.keys(R).map(k=>`<button class="roomcard" data-r="${k}">${roomIcon(k,c)}<b>${k}</b><span>${R[k].length} things to plan</span></button>`).join("")}
-function renderRoom(){
-  const items=R[room],it=items[ri],c=S[current].c,v=V[vkey(it[0])];
-  $("dtitle").textContent=room;
-  $("dtabs").innerHTML=items.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===ri}">${x[0]}</button>`).join("");
-  const pool=[c.wall,c.sofa,c.accent,c.rug,c.floor,c.plant];
-  const sw=[0,1,2].map(n=>pool[(ri+n)%pool.length]);
-  const opts=v?`<div class="opts">${v.map((o,i)=>`<button class="opt${i==0?" sel":""}" data-o="${i}">${o[2](c)}<b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div>`:"";
-  $("dbody").innerHTML=`<h4>${it[0]}</h4><p>${it[1]}</p>${opts}<b>Look for</b><ul>${it[2].map(l=>`<li>${l}</li>`).join("")}</ul><div class="dsw">Colors that work in ${current}: ${sw.map(h=>`<i style="background:${h}" title="${h.toUpperCase()}"></i>`).join("")}</div>`;
+const vkey=n=>({"Outdoor rug":"Rugs"})[n]||n;
+
+const EM={"Sofa":"🛋️","Coffee table":"☕","Lighting":"💡","Chairs":"🪑","Tableware":"🍽️","Bed":"🛏️","Wardrobe":"🚪","Bedside lamps":"💡","Bedding":"🛌","Seating":"🪑","Planters":"🪴","Screens":"🎋","Countertops":"🪨","Storage jars":"🫙"};
+const O={
+ "Sofa":[["Linen three-seater","Relaxed and easy to wash."],["Velvet sofa","Rich color with a soft touch."],["L-shaped sectional","Seats a crowd and defines the room."]],
+ "Coffee table":[["Round wood","Soft edges, good for tight spaces."],["Marble top","Cool, elegant and heavy."],["Nesting set","Two tables that split up when needed."]],
+ "Lighting":[["Floor lamp","Adds height and a warm corner."],["Pendant","Hangs over a table or seating."],["Wall sconce","Saves floor space, gives soft light."]],
+ "Chairs":[["Upholstered","Comfortable for long dinners."],["Solid wood","Timeless and sturdy."],["Cane back","Light and airy in look."]],
+ "Tableware":[["Stoneware","Hardy and everyday friendly."],["Bone china","Fine, light and formal."],["Handmade ceramic","Each piece a little different."]],
+ "Bed":[["Upholstered","Soft headboard for reading."],["Wooden frame","Clean lines, lasts for years."],["Storage bed","Drawers underneath save space."]],
+ "Wardrobe":[["Sliding doors","Best when floor space is tight."],["Hinged doors","Full access to everything."],["Open walk-in","Rails and shelves on display."]],
+ "Bedside lamps":[["Ceramic base","Soft glow and a handmade feel."],["Brass","Warm metal, classic shape."],["Linen shade","Diffused, calm light."]],
+ "Bedding":[["Cotton percale","Crisp and cool."],["Washed linen","Relaxed, gets softer over time."],["Sateen","Smooth with a gentle sheen."]],
+ "Seating":[["Bistro set","Two chairs and a small table."],["Lounge chairs","Low and made for long evenings."],["Hanging chair","A cozy statement piece."]],
+ "Planters":[["Terracotta","Classic, breathable clay."],["Hanging pots","Frees up floor space."],["Tall floor planters","Adds height and greenery."]],
+ "Screens":[["Bamboo","Natural shade and privacy."],["Wooden slats","Structured and modern."],["Sheer shade","Filters sun and softens the view."]],
+ "Countertops":[["Quartz","Hard to stain and easy to clean."],["Marble","Beautiful, needs a little care."],["Butcher block","Warm wood, good for prep."]],
+ "Storage jars":[["Glass","See what is inside."],["Ceramic","Pretty on an open shelf."],["Steel tins","Light-proof and durable."]]
+};
+const ROOMS=[
+ ["living room","🛋️",[["Curtains","Hang the rod high so the room feels taller."],["Sofa","Choose this first. Other colors follow it."],["Coffee table","Keep it about two thirds of the sofa length."],["Rugs","Front legs of furniture should sit on the rug."],["Lighting","Mix three light sources at different heights."]]],
+ ["dining hall","🍽️",[["Dining table","Allow 60 cm of width for each person."],["Chairs","Comfort decides how long guests stay."],["Cutlery","Pick one finish so the table looks pulled together."],["Tableware","Plain plates let linens and glasses shine."],["Cupboards","A sideboard keeps the table clear."]]],
+ ["kitchen","🍳",[["Cupboards","Daily items between waist and shoulder height."],["Cutlery","A matching set looks calm in an open drawer."],["Countertops","Choose for how you cook, not just looks."],["Storage jars","Matching jars keep an open shelf tidy."]]],
+ ["bedroom","🛏️",[["Bed","Leave about 60 cm to walk on each side."],["Curtains","Blackout for sleep, sheer for daytime."],["Wardrobe","Plan the inside before the outside."],["Bedside lamps","Warm, dimmable light you can reach."],["Bedding","Layer tones that sit close together."]]],
+ ["balcony","🪴",[["Seating","Foldable pieces keep a small balcony flexible."],["Planters","Group pots in odd numbers."],["Lighting","Warm string lights make it an evening room."],["Outdoor rug","A rug turns the floor into part of the room."],["Screens","Shade and privacy without blocking air."]]]
+];
+let P={};try{P=JSON.parse(localStorage.getItem("nook.picks")||"{}")}catch(e){}
+const savePicks=()=>{try{localStorage.setItem("nook.picks",JSON.stringify(P))}catch(e){}};
+const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:o[2]})):(O[it]||[]).map(o=>({n:o[0],b:o[1]}));
+let view=null;const dlg=$("dlg");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
+const nPicks=()=>Object.keys(P).length;
+function renderTiles(){
+ const t=ROOMS.map((r,i)=>`<button class="tile" data-r="${r[0]}"><span class="em">${r[1]}</span><span class="ct">${r[2].length}</span><span class="nm">${r[0]}</span></button>`);
+ t.push(`<button class="tile" data-r="__list"><span class="em">✨</span><span class="ct">${nPicks()}</span><span class="nm">my list</span></button>`);
+ $("tiles").innerHTML=t.join("");$("navn").textContent=nPicks();
 }
-window.refreshModal=()=>{renderCards();if(dlg.open)renderRoom()};
-$("dbody").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b))});
-$("roomgrid").addEventListener("click",e=>{const b=e.target.closest(".roomcard");if(!b)return;room=b.dataset.r;ri=0;renderRoom();dlg.showModal()});
-$("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ri=+b.dataset.i;renderRoom()}});
+function renderPal(){const c=S[current].c;$("pal").innerHTML=`<span>${current} palette</span>`+["wall","sofa","accent","rug","floor","plant"].map(k=>`<button style="background:${c[k]}" data-hex="${c[k]}" aria-label="Copy ${c[k].toUpperCase()}" title="${c[k].toUpperCase()}"></button>`).join("")}
+function renderDlg(){
+ const c=S[current].c,pool=[c.wall,c.rug,c.sofa,c.floor,c.plant,c.art];
+ if(view==="__list"){
+  $("dtitle").textContent="My list";$("dsub").textContent="Everything you picked, ready to take shopping.";
+  const rows=ROOMS.map(r=>{const ks=r[2].filter(x=>P[r[0]+"|"+x[0]]);return ks.length?`<h4 style="font:400 22px var(--serif);margin:16px 0 0;text-transform:capitalize">${r[0]}</h4>`+ks.map(x=>`<div class="lrow"><div>${x[0]}<br><span>${P[r[0]+"|"+x[0]]}</span></div><button data-rm="${r[0]}|${x[0]}" aria-label="Remove ${x[0]}">&times;</button></div>`).join(""):""}).join("");
+  $("dbody").innerHTML=`<div class="item">${rows||'<p class="empty">Nothing here yet. Open a room and tap the options you like.</p>'}</div>`;
+  $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button id="cpy">Copy list</button></div>`;return}
+ const r=ROOMS.find(x=>x[0]===view);
+ $("dtitle").textContent=r[0];$("dsub").textContent="Tap the options you like. You can change your mind any time.";
+ $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${o.art?`<div class="art">${o.art(c)}</div>`:`<div class="sw" style="background:linear-gradient(135deg,${pool[(ii+oi)%6]},${pool[(ii+oi+2)%6]})"><span>${EM[x[0]]||"✦"}</span></div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
+ const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length;
+ $("dfoot").innerHTML=`<span>${n} of ${r[2].length} chosen</span><button id="gol">View my list</button>`;
+}
+function openDlg(v){view=v;renderDlg();if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)openDlg(b.dataset.r)});
+$("navlist").addEventListener("click",()=>openDlg("__list"));
 $("dclose").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-paint(current);
-
+dlg.addEventListener("click",async e=>{
+ const o=e.target.closest(".o"),rm=e.target.closest("[data-rm]");
+ if(o){const st=dlg.scrollTop;if(P[o.dataset.k]===o.dataset.n)delete P[o.dataset.k];else P[o.dataset.k]=o.dataset.n;savePicks();renderDlg();dlg.scrollTop=st;renderTiles();return}
+ if(rm){delete P[rm.dataset.rm];savePicks();renderDlg();renderTiles();return}
+ if(e.target.id==="gol"){openDlg("__list");return}
+ if(e.target.id==="clr"){P={};savePicks();renderDlg();renderTiles();return}
+ if(e.target.id==="cpy"){let t="My Nook list\n";ROOMS.forEach(r=>{const ks=r[2].filter(x=>P[r[0]+"|"+x[0]]);if(ks.length){t+="\n"+r[0]+"\n"+ks.map(x=>"- "+x[0]+": "+P[r[0]+"|"+x[0]]).join("\n")+"\n"}});
+  try{await navigator.clipboard.writeText(t);toast("List copied")}catch(err){toast("Could not copy")}}
+});
+$("pal").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex.toUpperCase());toast("Copied "+b.dataset.hex.toUpperCase())}catch(err){toast(b.dataset.hex.toUpperCase())}});
+$("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k===current}">${k}</button>`).join("");
+$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();if(dlg.open)renderDlg()});
+renderTiles();renderPal();
 (function(){
   const intro=$("intro"),st=$("stage"),tag=$("itag"),mark=$("mark"),H=document.documentElement;
   const text="Style your space. Find your nook.";
