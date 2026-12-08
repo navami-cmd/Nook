@@ -189,6 +189,21 @@ dialog{width:min(760px,calc(100vw - 20px));border-radius:24px}
 .empty{padding:6px 0 26px;color:var(--muted)}
 @media (min-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile:nth-child(odd){background:linear-gradient(100deg,#BE8F91 0%,#D6B1B1 55%,#E4C7C5 100%)}.tile:nth-child(even){background:linear-gradient(100deg,#968A77 0%,#B2A692 55%,#C7BCA8 100%)}}
 @media (max-width:900px){nav a{display:none}}
+
+.tiles{max-width:1100px}
+.tiles .tile{position:relative;display:block;aspect-ratio:4/3;min-height:0;padding:0;overflow:hidden;border-radius:22px;background:#d8cfc4;text-shadow:none;box-shadow:0 12px 28px -16px rgba(58,15,22,.5);transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+.tiles .tile:nth-child(n){background:#d8cfc4}
+.tiles .tile:hover,.tiles .tile:focus-visible{transform:scale(1.06);z-index:3;box-shadow:0 30px 60px -22px rgba(58,15,22,.6)}
+.tile .sc,.tile .ph{position:absolute;inset:0}
+.tile .sc svg{display:block;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile .ph{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .sc svg,.tile:hover .ph,.tile:focus-visible .sc svg{transform:scale(1.08)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(40,16,24,.58),rgba(40,16,24,0) 42%);pointer-events:none}
+.tile .nm{position:absolute;left:clamp(14px,2vw,22px);bottom:clamp(12px,1.8vw,20px);z-index:2;font:400 clamp(20px,2.8vw,32px)/1 var(--serif);color:#fff;text-transform:capitalize;letter-spacing:.01em}
+.dtop{position:sticky;top:0;height:0;z-index:6;display:flex;justify-content:flex-end}
+.dtop .close{margin:14px 14px 0 0;background:rgba(255,253,250,.92)}
+.dban{position:relative;height:clamp(160px,30vw,270px);overflow:hidden}
+.dban svg,.dban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -225,7 +240,9 @@ dialog{width:min(760px,calc(100vw - 20px));border-radius:24px}
 
 <footer><span>Nook.</span><span>Colors are starting points. Test swatches in your own light before you buy.</span></footer>
 <dialog id="dlg" aria-labelledby="dtitle">
-  <div class="dhead"><h3 id="dtitle"></h3><button class="close" id="dclose" aria-label="Close">&times;</button></div>
+  <div class="dtop"><button class="close" id="dclose" aria-label="Close">&times;</button></div>
+  <div class="dban" id="dban"></div>
+  <div class="dhead"><h3 id="dtitle"></h3></div>
   <p class="dsub" id="dsub"></p>
   <div id="dbody"></div>
   <div class="dfoot" id="dfoot"></div>
@@ -324,33 +341,130 @@ const O={
  "Storage jars":[["Glass","See what is inside."],["Ceramic","Pretty on an open shelf."],["Steel tins","Light-proof and durable."]]
 };
 const ROOMS=[
- ["living room","🛋️",[["Curtains","Hang the rod high so the room feels taller."],["Sofa","Choose this first. Other colors follow it."],["Coffee table","Keep it about two thirds of the sofa length."],["Rugs","Front legs of furniture should sit on the rug."],["Lighting","Mix three light sources at different heights."]]],
- ["dining hall","🍽️",[["Dining table","Allow 60 cm of width for each person."],["Chairs","Comfort decides how long guests stay."],["Cutlery","Pick one finish so the table looks pulled together."],["Tableware","Plain plates let linens and glasses shine."],["Cupboards","A sideboard keeps the table clear."]]],
- ["kitchen","🍳",[["Cupboards","Daily items between waist and shoulder height."],["Cutlery","A matching set looks calm in an open drawer."],["Countertops","Choose for how you cook, not just looks."],["Storage jars","Matching jars keep an open shelf tidy."]]],
- ["bedroom","🛏️",[["Bed","Leave about 60 cm to walk on each side."],["Curtains","Blackout for sleep, sheer for daytime."],["Wardrobe","Plan the inside before the outside."],["Bedside lamps","Warm, dimmable light you can reach."],["Bedding","Layer tones that sit close together."]]],
- ["balcony","🪴",[["Seating","Foldable pieces keep a small balcony flexible."],["Planters","Group pots in odd numbers."],["Lighting","Warm string lights make it an evening room."],["Outdoor rug","A rug turns the floor into part of the room."],["Screens","Shade and privacy without blocking air."]]]
+ ["living room","",[["Curtains","Hang the rod high so the room feels taller."],["Sofa","Choose this first. Other colors follow it."],["Coffee table","Keep it about two thirds of the sofa length."],["Rugs","Front legs of furniture should sit on the rug."],["Lighting","Mix three light sources at different heights."]]],
+ ["dining","",[["Dining table","Allow 60 cm of width for each person."],["Chairs","Comfort decides how long guests stay."],["Cutlery","Pick one finish so the table looks pulled together."],["Tableware","Plain plates let linens and glasses shine."],["Cupboards","A sideboard keeps the table clear."]]],
+ ["kitchen","",[["Cupboards","Daily items between waist and shoulder height."],["Cutlery","A matching set looks calm in an open drawer."],["Countertops","Choose for how you cook, not just looks."],["Storage jars","Matching jars keep an open shelf tidy."]]],
+ ["bedroom","",[["Bed","Leave about 60 cm to walk on each side."],["Curtains","Blackout for sleep, sheer for daytime."],["Wardrobe","Plan the inside before the outside."],["Bedside lamps","Warm, dimmable light you can reach."],["Bedding","Layer tones that sit close together."]]],
+ ["hall","",[["Console table","Slim enough to walk past, long enough to hold essentials."],["Mirror","The last check before leaving. It also brightens the space."],["Shoe storage","Give shoes a place so the hall stays calm."],["Rugs","A runner guides the eye down the hall."],["Lighting","Warm light makes a first impression."]]],
+ ["balcony","",[["Seating","Foldable pieces keep a small balcony flexible."],["Planters","Group pots in odd numbers."],["Lighting","Warm string lights make it an evening room."],["Outdoor rug","A rug turns the floor into part of the room."],["Screens","Shade and privacy without blocking air."]]]
 ];
+Object.assign(O,{
+ "Console table":[["Solid wood","Warm and classic."],["Marble top","Elegant and cool."],["Slim metal","Light and modern."]],
+ "Shoe storage":[["Bench with shelf","Sit down to put shoes on."],["Closed cabinet","Hides the clutter."],["Open rack","Easy to grab and go."]]
+});
+Object.assign(EM,{"Console table":"🪞","Shoe storage":"👟"});
+
+const R_=(x,y,w,h,f,rx=0,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" opacity="${o}"/>`;
+const E_=(x,y,rx,ry,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${o}"/>`;
+const P_=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+const L_=(d,st,w=1.5,o=1)=>`<path d="${d}" stroke="${st}" stroke-width="${w}" fill="none" opacity="${o}"/>`;
+const sdw=(x,y,r)=>E_(x,y,r,r/8,"#000",.15);
+const defs=k=>`<defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient><linearGradient id="b${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+const base=(c,k,fy)=>R_(0,0,400,300,c.wall)+R_(0,fy,400,300-fy,c.floor)+R_(0,fy-4,400,5,shade(c.wall,-16))+`<rect width="400" height="${fy}" fill="url(#g${k})"/>`+`<rect y="${fy}" width="400" height="${300-fy}" fill="url(#g${k})" opacity=".5"/>`;
+const folds=(x,w,y,h,col)=>[1,2,3].map(i=>L_(`M${x+i*w/4} ${y}V${y+h}`,col,1.4,.55)).join("");
+const wd=wood;
+const SC={
+"living room":c=>{const w=wd(c),d=dk(c),f=shade(c.wall,-30),cu=shade(c.wall,-22),cf=shade(c.wall,-40);return base(c,"l",210)+
+ R_(30,36,120,130,f)+R_(36,42,108,118,c.glass)+R_(88,42,4,118,f)+R_(36,98,108,4,f)+
+ `<polygon points="40,170 150,170 310,300 110,300" fill="url(#bl)"/>`+
+ R_(14,26,28,164,cu)+folds(14,28,26,164,cf)+R_(144,26,28,164,cu)+folds(144,28,26,164,cf)+R_(8,22,170,4,c.accent,2)+
+ R_(215,44,76,54,c.accent)+R_(221,50,64,42,shade(c.wall,10))+E_(253,70,14,14,c.art)+P_("M221 92Q253 62 285 92Z",shade(c.art,-30))+R_(302,58,40,56,c.accent)+R_(307,63,30,46,c.art)+
+ E_(250,264,150,24,c.rug)+E_(250,264,118,16,shade(c.rug,-14))+sdw(265,206,120)+
+ R_(172,116,190,62,shade(c.sofa,-12),16)+R_(160,156,212,46,c.sofa,12)+R_(150,138,30,66,c.sofa,13)+R_(352,138,30,66,c.sofa,13)+R_(188,128,48,42,c.accent,10)+R_(298,132,42,38,c.art,10)+R_(176,200,8,12,d)+R_(348,200,8,12,d)+
+ sdw(262,254,52)+E_(262,236,50,11,w)+R_(260,244,5,12,d)+R_(250,214,12,24,c.art,5)+E_(256,208,10,8,c.plant)+
+ P_("M366 264L396 264L392 230L370 230Z",shade(c.floor,-30))+P_("M381 230Q352 198 366 162Q386 198 381 230Z",c.plant)+P_("M381 230Q408 202 400 170Q378 198 381 230Z",shade(c.plant,-14))+
+ sdw(120,208,18)+R_(118,112,3,96,d)+P_("M104 112L135 112L128 136L111 136Z",c.accent)+E_(119,208,12,2.5,d)},
+"dining":c=>{const w=wd(c),d=dk(c),f=shade(c.wall,-30),cu=shade(c.wall,-22);return base(c,"d",215)+
+ R_(296,40,88,118,f)+R_(302,46,76,106,c.glass)+R_(338,46,3,106,f)+R_(284,32,22,150,cu)+R_(374,32,22,150,cu)+R_(280,28,120,4,c.accent,2)+
+ `<polygon points="300,160 384,160 330,300 170,300" fill="url(#bd)"/>`+
+ R_(40,48,64,88,c.accent)+R_(46,54,52,76,c.art)+E_(72,84,14,14,c.wall)+P_("M46 130Q72 100 98 130Z",shade(c.art,-30))+
+ R_(24,150,120,60,w,3)+R_(22,146,124,6,d,2)+L_("M64 154V208M104 154V208",d,1)+R_(34,208,6,8,d)+R_(128,208,6,8,d)+R_(72,118,14,30,c.art,6)+L_("M79 118Q70 96 62 88M79 118Q90 96 98 90",c.plant,2)+E_(62,88,6,6,c.plant)+E_(98,90,6,6,c.plant)+
+ L_("M200 0V52",d,1.2)+R_(150,52,100,4,d,2)+[165,200,235].map(x=>L_(`M${x} 56V66`,d,1)+E_(x,78,26,24,"#FFE7A8",.22)+E_(x,78,11,11,"#FFF3D0")).join("")+
+ E_(200,264,168,22,c.rug)+
+ [92,177,262].map(x=>R_(x,118,46,70,c.sofa,10)+R_(x+6,124,34,58,shade(c.sofa,-10),8)).join("")+
+ sdw(200,248,150)+R_(70,168,260,12,w,3)+R_(82,180,9,66,d)+R_(309,180,9,66,d)+R_(70,178,260,4,d,2)+
+ [112,288].map(x=>E_(x,167,18,4,"#fff")+E_(x,166,10,2.4,c.rug)).join("")+R_(194,142,12,26,c.art,5)+E_(197,136,7,7,c.accent)+E_(206,132,6,6,shade(c.accent,18))+E_(200,126,6,6,c.art)},
+"kitchen":c=>{const d=dk(c),cab=c.sofa,cd=shade(c.sofa,-24),h=c.accent;return base(c,"k",258)+
+ R_(0,104,400,76,shade(c.wall,10))+L_([...Array(15)].map((_,i)=>`M${i*28} 104V180`).join("")+[0,1,2,3].map(i=>`M0 ${124+i*20}H400`).join(""),shade(c.wall,-16),.8)+
+ R_(16,26,150,72,cab,3)+R_(234,26,150,72,cab,3)+L_("M91 26V98M309 26V98",cd,1.5)+R_(84,66,2,16,h)+R_(96,66,2,16,h)+R_(302,66,2,16,h)+R_(314,66,2,16,h)+
+ P_("M172 30L228 30L218 100L182 100Z","#8E8E95")+R_(190,0,20,30,"#74747B")+
+ R_(0,178,400,10,shade(c.rug,8))+R_(0,188,400,70,shade(cab,-8))+L_("M66 188V258M132 188V258M268 188V258M334 188V258",cd,1.4)+[[50,206],[116,206],[284,206],[350,206]].map(p=>R_(p[0],p[1],2,14,h)).join("")+R_(0,254,400,4,d)+
+ R_(168,172,64,86,"#4B4B53",2)+R_(174,196,52,40,"#2E2E34",3)+R_(180,200,40,30,"#6E6E78",2)+[182,194,206,218].map(x=>E_(x,184,3,3,"#B9BCC2")).join("")+R_(178,150,44,22,"#B9BCC2",3)+R_(176,148,48,4,"#8E8E95",2)+
+ R_(30,152,16,26,c.glass,4)+R_(52,148,16,30,c.art,4)+R_(74,156,14,22,c.rug,4)+
+ E_(282,176,22,5,c.accent)+E_(274,170,6,6,"#E7B24A")+E_(286,169,6,6,"#C9604B")+
+ R_(330,156,26,22,shade(c.floor,-20),3)+P_("M343 156Q322 132 332 112Q348 134 343 156Z",c.plant)+P_("M343 156Q366 132 358 110Q338 132 343 156Z",shade(c.plant,-12))},
+"bedroom":c=>{const w=wd(c),d=dk(c),cu=shade(c.wall,-20);return base(c,"b",222)+
+ R_(142,16,50,38,c.accent)+R_(147,21,40,28,c.art)+R_(208,16,50,38,c.accent)+R_(213,21,40,28,shade(c.art,-18))+
+ R_(0,0,34,236,cu)+folds(0,34,0,236,shade(c.wall,-40))+R_(366,0,34,236,cu)+folds(366,34,0,236,shade(c.wall,-40))+
+ R_(88,66,224,110,c.accent,12)+[0,1,2,3,4].map(i=>R_(100+i*42,78,34,86,shade(c.accent,-10),8)).join("")+
+ E_(200,268,170,22,c.rug)+sdw(200,250,150)+R_(74,160,252,86,shade(c.sofa,-14),8)+R_(70,172,260,60,c.sofa,10)+R_(70,204,260,26,c.accent,6,.9)+
+ R_(104,142,84,36,"#fff",16,.88)+R_(212,142,84,36,"#fff",16,.88)+R_(126,150,40,24,c.art,10)+R_(234,150,40,24,c.rug,10)+R_(80,246,8,10,d)+R_(312,246,8,10,d)+
+ [28,328].map(x=>R_(x,188,44,56,w,3)+R_(x+4,200,36,2,d)+R_(x+19,168,6,20,d)+P_(`M${x+6} 144L${x+38} 144L${x+32} 170L${x+12} 170Z`,"#FFF1D0")+E_(x+22,170,38,28,"#FFE7A8",.14)).join("")},
+"hall":c=>{const w=wd(c),d=dk(c),m=shade(c.wall,-20);return base(c,"h",226)+
+ R_(0,150,400,76,shade(c.wall,-7))+R_(0,148,400,3,m)+[16,104].map(x=>`<rect x="${x}" y="162" width="76" height="52" fill="none" stroke="${m}" stroke-width="1.5"/>`).join("")+
+ R_(318,30,64,196,shade(c.sofa,-10),3)+R_(326,40,48,76,shade(c.sofa,-22),2)+R_(326,126,48,88,shade(c.sofa,-22),2)+E_(366,140,3.5,3.5,c.accent)+
+ R_(26,66,64,5,d,2)+[36,56,76].map(x=>E_(x,76,3,3,c.accent)).join("")+P_("M42 74L38 136L70 136L66 74Z",c.accent,.9)+
+ [98,300].map(x=>R_(x,90,8,24,d)+P_(`M${x-8} 82L${x+16} 82L${x+12} 94L${x-4} 94Z`,"#FFF1D0")+E_(x+4,98,26,22,"#FFE7A8",.14)).join("")+
+ P_("M154 170V88Q154 34 200 34Q246 34 246 88V170Z",c.accent)+P_("M161 166V90Q161 42 200 42Q239 42 239 90V166Z",c.glass)+`<polygon points="176,166 200,166 232,52 214,50" fill="#fff" opacity=".3"/>`+
+ P_("M150 300L250 300L228 234L172 234Z",c.rug)+P_("M158 296L242 296L224 240L176 240Z",shade(c.rug,-14))+L_("M164 282H236M171 264H229",c.accent,2)+
+ sdw(200,230,90)+R_(112,172,176,9,w,2)+R_(122,181,6,46,d)+R_(272,181,6,46,d)+R_(128,208,144,5,d)+R_(240,160,32,12,c.art)+R_(244,152,24,8,c.accent)+
+ R_(138,150,5,22,d)+P_("M128 128L154 128L148 152L134 152Z","#FFF1D0")+R_(196,154,12,18,c.art,5)+L_("M202 154Q194 134 188 128M202 154Q212 136 218 130",c.plant,2)+
+ P_("M44 226L72 226L68 196L48 196Z",shade(c.floor,-30))+P_("M58 196Q34 170 46 140Q64 168 58 196Z",c.plant)+P_("M58 196Q84 170 76 142Q54 168 58 196Z",shade(c.plant,-14))},
+"balcony":c=>{const w=wd(c),d=dk(c);return `<defs><linearGradient id="ska" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c.glass,-6)}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`+
+ R_(0,0,400,300,"url(#ska)")+E_(320,62,28,28,"#fff",.65)+
+ [[10,100,36],[52,80,28],[84,112,40],[130,70,30],[170,96,36],[250,90,34],[300,104,44],[350,76,34]].map(b=>R_(b[0],150-b[1],b[2],b[1],shade(c.glass,-18),0,.5)).join("")+
+ L_("M0 22Q100 62 200 26T400 30",d,1.2)+[[40,40],[100,52],[160,44],[220,28],[290,36],[350,30]].map(p=>E_(p[0],p[1],11,11,"#FFE7A8",.25)+E_(p[0],p[1],4,4,"#FFF3D0")).join("")+
+ R_(0,148,400,6,d)+[...Array(26)].map((_,i)=>R_(i*16+4,154,3,76,d)).join("")+R_(0,228,400,6,d)+
+ R_(0,234,400,66,c.floor)+L_("M0 252H400M0 272H400M0 292H400",shade(c.floor,-22),1,.6)+
+ `<path d="M360 0V58" stroke="${d}" stroke-width="1"/>`+R_(346,58,28,18,shade(c.floor,-20),4)+P_("M360 60Q336 76 342 100Q360 82 360 60Z",c.plant)+P_("M360 60Q386 78 380 102Q360 82 360 60Z",shade(c.plant,-12))+
+ P_("M18 300L58 300L54 264L22 264Z",shade(c.floor,-30))+P_("M38 264Q6 232 18 196Q42 232 38 264Z",c.plant)+P_("M38 264Q70 236 62 198Q36 232 38 264Z",shade(c.plant,-14))+P_("M38 264Q52 220 40 180Q26 230 38 264Z",c.plant)+
+ sdw(200,290,64)+E_(200,262,38,8,w)+R_(198,268,4,22,d)+E_(200,291,16,3,d)+E_(190,258,5,2,"#fff")+
+ [[92,0],[258,0]].map(p=>R_(p[0]+4,206,50,48,c.sofa,12)+R_(p[0],246,58,18,shade(c.sofa,-8),8)+R_(p[0]+6,264,4,16,d)+R_(p[0]+48,264,4,16,d)).join("")}
+};
+const scene=(k,c)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k]?defs(k[0]):""}${SC[k]?SC[k](c):""}</svg>`;
+const slug=k=>k.replace(/ /g,"-");
+const lamp=k=>c=>{const d=dk(c);let t="";
+ if(k=="floor")t=R_(58,24,3,54,d)+P_("M44 24L76 24L70 44L50 44Z",c.accent)+E_(60,78,14,3,d);
+ if(k=="pend")t=L_("M60 0V30",d,1)+P_("M38 56Q60 22 82 56Z",c.accent)+E_(60,60,26,18,"#FFE7A8",.25)+E_(60,58,6,5,"#FFF1C9");
+ if(k=="sconce")t=E_(60,34,28,20,"#FFE7A8",.22)+R_(52,24,16,30,d,3)+P_("M42 24L78 24L72 8L48 8Z",c.accent);
+ if(k=="table")t=R_(26,66,68,6,wd(c),2)+R_(32,72,4,10,d)+R_(84,72,4,10,d)+R_(57,56,6,10,d)+P_("M48 56Q46 40 60 38Q74 40 72 56Z",c.art)+P_("M44 38L76 38L70 20L50 20Z",c.accent);
+ return SV(c,floorR(c)+t)};
+const sofaA=k=>c=>{const d=dk(c),col=k=="velvet"?c.accent:c.sofa,bk=shade(col,-14);let t=R_(20,44,80,28,bk,10)+R_(14,60,92,18,col,6)+R_(10,52,14,28,col,6)+R_(96,52,14,28,col,6)+R_(20,78,4,8,d)+R_(96,78,4,8,d);
+ if(k=="linen")t+=L_("M45 62V76M72 62V76",shade(col,-22),1.2);
+ if(k=="velvet")t+=[34,50,66,82].map(x=>E_(x,54,1.6,1.6,shade(col,-34))).join("")+[34,50,66,82].map(x=>E_(x,66,1.6,1.6,shade(col,-34))).join("");
+ if(k=="sect")t=R_(8,44,100,28,bk,10)+R_(4,60,110,18,col,6)+R_(4,52,14,28,col,6)+R_(74,68,40,16,shade(col,8),6)+R_(12,78,4,8,d)+R_(104,84,4,6,d)+L_("M40 62V76M70 62V76",shade(col,-22),1.2);
+ return SV(c,floorR(c)+t)};
+const mirA=k=>c=>{let t="";
+ if(k=="arch")t=P_("M38 82V40Q38 12 60 12Q82 12 82 40V82Z",c.accent)+P_("M43 80V42Q43 18 60 18Q77 18 77 42V80Z",c.glass);
+ if(k=="round")t=E_(60,46,30,30,c.accent)+E_(60,46,25,25,c.glass);
+ if(k=="full")t=R_(42,8,36,78,c.accent,3)+R_(47,13,26,68,c.glass,2);
+ return SV(c,floorR(c)+t+`<polygon points="52,70 60,70 70,26 62,24" fill="#fff" opacity=".35"/>`)};
+Object.assign(V,{
+ "Lighting":[["Floor lamp","Adds height and a warm corner.",lamp("floor")],["Pendant","Hangs over a table or seating.",lamp("pend")],["Wall sconce","Saves floor space, soft light.",lamp("sconce")],["Table lamp","Easy to move and restyle.",lamp("table")]],
+ "Sofa":[["Linen three-seater","Relaxed and easy to wash.",sofaA("linen")],["Velvet sofa","Rich color with a soft touch.",sofaA("velvet")],["L-shaped sectional","Seats a crowd and defines the room.",sofaA("sect")]],
+ "Mirror":[["Arched","Soft and modern.",mirA("arch")],["Round","Brightens a small wall.",mirA("round")],["Full-length","The last look before you leave.",mirA("full")]]
+});
 let P={};try{P=JSON.parse(localStorage.getItem("nook.picks")||"{}")}catch(e){}
 const savePicks=()=>{try{localStorage.setItem("nook.picks",JSON.stringify(P))}catch(e){}};
 const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:o[2]})):(O[it]||[]).map(o=>({n:o[0],b:o[1]}));
 let view=null;const dlg=$("dlg");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
-const nPicks=()=>Object.keys(P).length;
+const nPicks=()=>Object.keys(P).filter(k=>ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k))).length;
 function renderTiles(){
- const t=ROOMS.map((r,i)=>`<button class="tile" data-r="${r[0]}"><span class="em">${r[1]}</span><span class="ct">${r[2].length}</span><span class="nm">${r[0]}</span></button>`);
- t.push(`<button class="tile" data-r="__list"><span class="em">✨</span><span class="ct">${nPicks()}</span><span class="nm">my list</span></button>`);
- $("tiles").innerHTML=t.join("");$("navn").textContent=nPicks();
+ const c=S[current].c;
+ $("tiles").innerHTML=ROOMS.map(r=>`<button class="tile" data-r="${r[0]}" aria-label="${r[0]}"><span class="sc">${scene(r[0],c)}</span><img class="ph" src="images/${slug(r[0])}.jpg" alt="" onerror="this.remove()"><span class="nm">${r[0]}</span></button>`).join("");
+ $("navn").textContent=nPicks();
 }
 function renderPal(){const c=S[current].c;$("pal").innerHTML=`<span>${current} palette</span>`+["wall","sofa","accent","rug","floor","plant"].map(k=>`<button style="background:${c[k]}" data-hex="${c[k]}" aria-label="Copy ${c[k].toUpperCase()}" title="${c[k].toUpperCase()}"></button>`).join("")}
 function renderDlg(){
  const c=S[current].c,pool=[c.wall,c.rug,c.sofa,c.floor,c.plant,c.art];
  if(view==="__list"){
-  $("dtitle").textContent="My list";$("dsub").textContent="Everything you picked, ready to take shopping.";
+  $("dtitle").textContent="My list";$("dban").style.display="none";$("dsub").textContent="Everything you picked, ready to take shopping.";
   const rows=ROOMS.map(r=>{const ks=r[2].filter(x=>P[r[0]+"|"+x[0]]);return ks.length?`<h4 style="font:400 22px var(--serif);margin:16px 0 0;text-transform:capitalize">${r[0]}</h4>`+ks.map(x=>`<div class="lrow"><div>${x[0]}<br><span>${P[r[0]+"|"+x[0]]}</span></div><button data-rm="${r[0]}|${x[0]}" aria-label="Remove ${x[0]}">&times;</button></div>`).join(""):""}).join("");
   $("dbody").innerHTML=`<div class="item">${rows||'<p class="empty">Nothing here yet. Open a room and tap the options you like.</p>'}</div>`;
   $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button id="cpy">Copy list</button></div>`;return}
  const r=ROOMS.find(x=>x[0]===view);
- $("dtitle").textContent=r[0];$("dsub").textContent="Tap the options you like. You can change your mind any time.";
+ $("dtitle").textContent=r[0];$("dban").style.display="block";$("dban").innerHTML=scene(r[0],c).replace("viewBox=\"0 0 400 300\"","viewBox=\"0 40 400 200\"")+`<img src="images/${slug(r[0])}.jpg" alt="" onerror="this.remove()">`;$("dsub").textContent="Tap the options you like. You can change your mind any time.";
  $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${o.art?`<div class="art">${o.art(c)}</div>`:`<div class="sw" style="background:linear-gradient(135deg,${pool[(ii+oi)%6]},${pool[(ii+oi+2)%6]})"><span>${EM[x[0]]||"✦"}</span></div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
  const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length;
  $("dfoot").innerHTML=`<span>${n} of ${r[2].length} chosen</span><button id="gol">View my list</button>`;
@@ -371,7 +485,7 @@ dlg.addEventListener("click",async e=>{
 });
 $("pal").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex.toUpperCase());toast("Copied "+b.dataset.hex.toUpperCase())}catch(err){toast(b.dataset.hex.toUpperCase())}});
 $("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k===current}">${k}</button>`).join("");
-$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();if(dlg.open)renderDlg()});
+$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();renderTiles();if(dlg.open)renderDlg()});
 renderTiles();renderPal();
 (function(){
   const intro=$("intro"),st=$("stage"),tag=$("itag"),mark=$("mark"),H=document.documentElement;
