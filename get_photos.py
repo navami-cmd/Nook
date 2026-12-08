@@ -12,7 +12,7 @@ Photo credits are saved in images/CREDITS.txt (please keep them).
 """
 import os, sys, json, time, urllib.request, urllib.parse, urllib.error
 
-KEY = "PASTE_YOUR_UNSPLASH_ACCESS_KEY_HERE"
+KEY = "VH32XdF84XGAN6nzQ5fEVycXAbYVQCIjD36yYWNZ6LE"
 
 ROOMS = {"living-room": "living room", "dining": "dining room", "kitchen": "kitchen",
          "bedroom": "bedroom", "hall": "entryway hallway", "balcony": "apartment balcony"}
