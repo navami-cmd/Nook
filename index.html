@@ -272,6 +272,31 @@ footer .fseal{width:58px;height:58px;border-radius:50%;border:1px solid var(--go
 footer .fb{font:italic 400 36px/1 var(--serif);color:#F4ECE0}
 footer .fn{font-size:13px;letter-spacing:.04em;max-width:34em}
 @media (max-width:900px){.h2-in{grid-template-columns:1fr;padding-top:110px;text-align:left}.h2-art{order:-1}.h2-lily{width:min(260px,70%)}.steps{grid-template-columns:1fr}.hero2{border-radius:0 0 32px 32px}.h2-stats li{padding:0 16px}}
+
+.fcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:26px auto 0}
+.fcard{position:relative;text-align:left;padding:28px 26px 24px;border:1px solid rgba(201,166,107,.65);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#4A121C 0%,#240305 60%,#170103 100%);color:#F4ECE0;cursor:pointer;font:inherit;overflow:hidden;box-shadow:0 18px 36px -22px rgba(30,0,4,.7);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.fcard:hover{transform:translateY(-5px);box-shadow:0 28px 50px -22px rgba(30,0,4,.85)}
+.fcard{display:flex;flex-direction:column;height:100%}.fcard .go{margin-top:auto}.fcard svg{width:42px;height:42px;display:block;margin-bottom:16px}
+.fcard h3{font:400 26px/1.15 var(--serif);margin:0 0 8px;color:#F4ECE0}
+.fcard p{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:#CDBB9D}
+.fcard .go{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#C9A66B}
+.fchoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 0 20px}
+.fprog{height:2px;background:var(--line);margin:4px 0 22px;border-radius:2px;overflow:hidden}.fprog i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.fq{font:400 28px/1.2 var(--serif);margin:0 0 16px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:20px}
+.qopt{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.75);color:var(--ink);font:500 16px var(--sans);text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.qopt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.drop{display:grid;place-items:center;gap:8px;padding:44px 20px;margin-bottom:20px;border:1.5px dashed var(--gold);border-radius:18px;background:rgba(255,255,255,.6);cursor:pointer;text-align:center;color:var(--muted)}
+.drop b{font:400 24px var(--serif);color:var(--ink)}
+.fphoto{display:flex;gap:16px;align-items:center;margin:4px 0 18px}
+.fphoto img{width:120px;height:90px;object-fit:cover;border-radius:12px}
+.fpal{display:flex;gap:6px;flex-wrap:wrap}.fpal i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.fres{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.fres .sw{display:flex;height:26px;border-radius:7px;overflow:hidden;grid-column:1/-1}.fres .sw i{flex:1}
+.fres b{font:400 22px var(--serif)}.fres span.m{font-size:13px;color:var(--muted)}
+.fres .pc{font:italic 400 28px var(--serif);color:var(--gold);grid-row:2;grid-column:2}
+.fres button{grid-column:1/-1;justify-self:start;margin-top:4px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#F4ECE0;font:500 13px var(--sans);cursor:pointer}
+@media (max-width:640px){.fcards,.fchoice,.qgrid{grid-template-columns:1fr}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -291,7 +316,7 @@ footer .fn{font-size:13px;letter-spacing:.04em;max-width:34em}
 </div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><span class="seal"><img src="lily-seal.jpg" alt=""></span><span>Nook</span><i class="dot"></i></a>
-  <nav class="rv"><a href="#tiles">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
+  <nav class="rv"><a href="#find">Find my style</a><a href="#tiles">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
 </header>
 
 <main>
@@ -302,15 +327,24 @@ footer .fn{font-size:13px;letter-spacing:.04em;max-width:34em}
         <h1 class="rv">Design a home that <em>feels like you.</em></h1>
         <p class="lede rv">Pick a style, walk through every room and choose each piece. Your favourites gather into one list to take shopping.</p>
         <div class="h2-cta rv"><a class="btn" href="#styles-s">Start designing</a><a class="btn ghost" href="#how">How it works</a></div>
-        <ul class="h2-stats rv"><li><b>6</b>rooms</li><li><b>14</b>styles</li><li><b>70+</b>pieces</li></ul>
+        <ul class="h2-stats rv"><li><b>6</b>rooms</li><li><b>25</b>styles</li><li><b>70+</b>pieces</li></ul>
       </div>
       <div class="h2-art rv"><div class="h2-lily"><img src="lily-dark.jpg" alt=""><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/></svg></div></div>
     </div>
   </section>
+  <section class="sec" id="find">
+    <p class="kick rv">Not sure where to start?</p>
+    <h2 class="th2 rv">Find your style</h2>
+    <p class="sub rv">Upload a photo you love or answer four quick questions. We match you to one of twenty-five styles.</p>
+    <div class="fcards rv">
+      <button class="fcard" data-f="photo" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="4"/><circle cx="24" cy="25" r="7"/><path d="M17 12l3-4h8l3 4"/></svg><h3>Match from a photo</h3><p>Upload a room or mood image. We read its colours and find your closest styles. Your photo never leaves your device.</p><span class="go">Choose a photo &rarr;</span></button>
+      <button class="fcard" data-f="quiz" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3"/><circle cx="24" cy="33" r=".8"/></svg><h3>Take the quiz</h3><p>Four quick questions about mood, colour, material and era. It takes under a minute.</p><span class="go">Start the quiz &rarr;</span></button>
+    </div>
+  </section>
   <section class="sec" id="styles-s">
-    <p class="kick rv">01 · Style</p>
+    <p class="kick rv">Or browse every style</p>
     <h2 class="th2 rv">Pick your style</h2>
-    <p class="sub rv">Fourteen looks. Each one changes the colours and the suggested pieces.</p>
+    <p class="sub rv">Twenty-five looks. Each one changes the colours and the suggested pieces.</p>
     <div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
   </section>
   <section class="sec" id="rooms-h">
@@ -323,7 +357,7 @@ footer .fn{font-size:13px;letter-spacing:.04em;max-width:34em}
     <p class="kick">03 · Your list</p>
     <h2 class="th2">How it works</h2>
     <div class="steps">
-      <div><b>01</b><h3>Pick a style</h3><p>Choose from fourteen looks, from Japandi to Royal classic.</p></div>
+      <div><b>01</b><h3>Pick a style</h3><p>Choose from twenty-five looks, from Japandi to Gothic romantic.</p></div>
       <div><b>02</b><h3>Open a room</h3><p>See each piece with options to compare, and suggestions that fit your style.</p></div>
       <div><b>03</b><h3>Collect your list</h3><p>Tap what you love, then copy the list and take it shopping.</p></div>
     </div>
@@ -358,7 +392,18 @@ const S = {
  "Industrial":{mood:"Raw, urban, moody",c:{wall:"#B7B3AD",floor:"#6C5D50",sofa:"#5A4636",rug:"#8D857C",accent:"#2B2B2D",plant:"#5F6B55",art:"#9A9288",glass:"#D6DBDD"}},
  "Farmhouse":{mood:"Rustic and welcoming",c:{wall:"#F3EEE5",floor:"#A98D6B",sofa:"#E6E0D2",rug:"#CBB79A",accent:"#6E8B6B",plant:"#6C8D58",art:"#B5A88C",glass:"#EEF3EE"}},
  "Mediterranean":{mood:"Sun, terracotta, sea",c:{wall:"#F1E6D3",floor:"#C98A5B",sofa:"#EFE9DD",rug:"#7FA4B5",accent:"#2E6F8E",plant:"#6C8A4A",art:"#E0A458",glass:"#D6EAF4"}},
- "Maximalist":{mood:"Bold and collected",c:{wall:"#3F5A4B",floor:"#7B4B3A",sofa:"#C9604B",rug:"#D9A441",accent:"#E7B7C4",plant:"#9CC08B",art:"#E8C46A",glass:"#EAD9C0"}}
+ "Maximalist":{mood:"Bold and collected",c:{wall:"#3F5A4B",floor:"#7B4B3A",sofa:"#C9604B",rug:"#D9A441",accent:"#E7B7C4",plant:"#9CC08B",art:"#E8C46A",glass:"#EAD9C0"}},
+ "Hollywood glam":{mood:"Mirrors, velvet, sparkle",c:{wall:"#EDE6EA",floor:"#5A4A55",sofa:"#C7A7B8",rug:"#D9CFD6",accent:"#CDAF6A",plant:"#6B7F6C",art:"#B58EA3",glass:"#EFE9F0"}},
+ "Wabi-sabi":{mood:"Imperfect, earthy, serene",c:{wall:"#DDD3C3",floor:"#9A866E",sofa:"#B7A892",rug:"#C9BBA4",accent:"#5B4E40",plant:"#7A8268",art:"#A99880",glass:"#E7E3DA"}},
+ "Rustic cabin":{mood:"Warm timber, cozy fire",c:{wall:"#D8C7A8",floor:"#7A5236",sofa:"#8C5B3B",rug:"#B08D63",accent:"#3F4A3A",plant:"#55704A",art:"#A67B4F",glass:"#E6E1CF"}},
+ "Cottagecore":{mood:"Florals, soft and gentle",c:{wall:"#F2EBDD",floor:"#B89F7C",sofa:"#E5D4C2",rug:"#D7C3A5",accent:"#B76E79",plant:"#7C9A6B",art:"#E3B7B0",glass:"#F1F3E8"}},
+ "Moroccan":{mood:"Tiles, lanterns, jewel tones",c:{wall:"#EBD8BA",floor:"#A5603A",sofa:"#2E6F6C",rug:"#C0502F",accent:"#D49A2A",plant:"#5B7F4A",art:"#C8603A",glass:"#F0E1BF"}},
+ "Tropical":{mood:"Lush leaves and rattan",c:{wall:"#EAF0E2",floor:"#B08A5E",sofa:"#E9E2CF",rug:"#7FA65F",accent:"#E2813A",plant:"#2F7A4A",art:"#F0B84A",glass:"#DCEFE3"}},
+ "Biophilic":{mood:"Living green, natural light",c:{wall:"#E9EEE3",floor:"#A58B67",sofa:"#DAD6C6",rug:"#C5C8AE",accent:"#4F6B4D",plant:"#5F8A55",art:"#98AA86",glass:"#E2EEDF"}},
+ "Hamptons":{mood:"Crisp white and navy",c:{wall:"#F4F5F6",floor:"#C8B79B",sofa:"#FAFAF8",rug:"#BDC8D2",accent:"#1F3A5F",plant:"#7B9A7E",art:"#A9B8C7",glass:"#E6EEF5"}},
+ "Gothic romantic":{mood:"Dark, velvety, dramatic",c:{wall:"#2F2630",floor:"#1E1822",sofa:"#5B1F2E",rug:"#3E3340",accent:"#B8955A",plant:"#3F5A45",art:"#7A3B4B",glass:"#4A3F55"}},
+ "Retro 70s":{mood:"Orange, avocado, groovy",c:{wall:"#EBD9B8",floor:"#8A5A32",sofa:"#C8742A",rug:"#A8452C",accent:"#6B7A2E",plant:"#667B30",art:"#E0A32E",glass:"#F0E2B8"}},
+ "Bauhaus":{mood:"Primary colour, geometry",c:{wall:"#EFEBE3",floor:"#B9B0A2",sofa:"#D63A2E",rug:"#2B4A8C",accent:"#E8B923",plant:"#4D6E52",art:"#1E1E1E",glass:"#E9ECEF"}}
 };
 const REC_ITEMS=["Curtains","Sofa","Dining table","Cutlery","Cupboards","Rugs","Lighting"];
 const REC={
@@ -375,7 +420,18 @@ const REC={
  "Industrial":["Blackout","L-shaped sectional","Rectangular","Matte black","Open shelves","Rectangle","Pendant"],
  "Farmhouse":["Linen","Linen three-seater","Table and bench","Brushed steel","Glass-door cabinet","Runner","Pendant"],
  "Mediterranean":["Sheer","Linen three-seater","Round","Brushed gold","Open shelves","Round","Pendant"],
- "Maximalist":["Velvet","Velvet sofa","Oval","Brushed gold","Glass-door cabinet","Rectangle","Table lamp"]
+ "Maximalist":["Velvet","Velvet sofa","Oval","Brushed gold","Glass-door cabinet","Rectangle","Table lamp"],
+ "Hollywood glam":["Velvet","Velvet sofa","Oval","Brushed gold","Glass-door cabinet","Round","Pendant"],
+ "Wabi-sabi":["Linen","Linen three-seater","Round","Matte black","Open shelves","Shaggy","Floor lamp"],
+ "Rustic cabin":["Linen","L-shaped sectional","Table and bench","Matte black","Open shelves","Rectangle","Table lamp"],
+ "Cottagecore":["Sheer","Linen three-seater","Round","Rose gold","Glass-door cabinet","Round","Table lamp"],
+ "Moroccan":["Velvet","Velvet sofa","Round","Brushed gold","Open shelves","Rectangle","Pendant"],
+ "Tropical":["Sheer","Linen three-seater","Rectangular","Brushed gold","Open shelves","Round","Pendant"],
+ "Biophilic":["Sheer","Linen three-seater","Rectangular","Brushed steel","Open shelves","Shaggy","Floor lamp"],
+ "Hamptons":["Sheer","Linen three-seater","Rectangular","Brushed steel","Glass-door cabinet","Runner","Pendant"],
+ "Gothic romantic":["Blackout","Velvet sofa","Rectangular","Brushed gold","Tall wardrobe","Rectangle","Wall sconce"],
+ "Retro 70s":["Velvet","L-shaped sectional","Round","Brushed gold","Sideboard","Shaggy","Floor lamp"],
+ "Bauhaus":["Blackout","Linen three-seater","Rectangular","Matte black","Tall wardrobe","Rectangle","Floor lamp"]
 };
 const recFor=it=>{const i=REC_ITEMS.indexOf(it);return i<0?null:REC[current][i]};
 const USE_DRAWINGS=false;
@@ -570,6 +626,8 @@ function renderTiles(){
 }
 function renderPal(){}
 function renderDlg(){
+ if(view==="__find"){renderFind();return}
+ $("dfoot").style.display="flex";
  const c=S[current].c,pool=[c.wall,c.rug,c.sofa,c.floor,c.plant,c.art];
  if(view==="__list"){
   $("dtitle").textContent="My list";$("dban").style.display="none";$("dsub").textContent="Everything you picked, ready to take shopping.";
@@ -599,6 +657,58 @@ dlg.addEventListener("click",async e=>{
 });
 $("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k===current}"><span class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[k].c[n]}"></i>`).join("")}</span><b>${k}</b><span class="m">${S[k].mood}</span></button>`).join("");
 $("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();renderTiles();if(dlg.open)renderDlg()});
+
+const ATTR={"Japandi":["calm","light","wood","modern"],"Quiet luxury":["calm","light","gold","modern"],"Parisian":["glam","light","gold","classic"],"Royal classic":["glam","dark","gold","classic"],"Art deco":["glam","dark","gold","vintage"],"Coastal":["fresh","light","linen","modern"],"Scandinavian":["fresh","light","wood","modern"],"Boho":["cozy","earth","linen","eclectic"],"Modern minimal":["calm","dark","raw","modern"],"Mid-century":["cozy","earth","wood","vintage"],"Industrial":["bold","dark","raw","modern"],"Farmhouse":["cozy","light","wood","classic"],"Mediterranean":["fresh","earth","raw","classic"],"Maximalist":["bold","color","gold","eclectic"],"Hollywood glam":["glam","light","gold","vintage"],"Wabi-sabi":["calm","earth","raw","modern"],"Rustic cabin":["cozy","earth","wood","classic"],"Cottagecore":["cozy","light","linen","vintage"],"Moroccan":["bold","color","gold","classic"],"Tropical":["fresh","color","linen","eclectic"],"Biophilic":["fresh","earth","wood","modern"],"Hamptons":["fresh","light","linen","classic"],"Gothic romantic":["bold","dark","gold","vintage"],"Retro 70s":["bold","color","wood","vintage"],"Bauhaus":["bold","color","raw","modern"]};
+const QZ=[
+ ["What mood should the room give?","mood",[["calm","Calm and quiet"],["cozy","Warm and cozy"],["fresh","Fresh and airy"],["bold","Bold and lively"],["glam","Glamorous and grand"]]],
+ ["Which colours feel like you?","pal",[["light","Soft neutrals"],["earth","Earthy tones"],["dark","Deep and moody"],["color","Bright colours"]]],
+ ["Pick a favourite material","mat",[["wood","Natural wood"],["gold","Gold and marble"],["linen","Linen and rattan"],["raw","Stone and metal"]]],
+ ["Which era do you love?","era",[["modern","Modern"],["classic","Classic and traditional"],["vintage","Retro and vintage"],["eclectic","A bit of everything"]]]
+];
+const FK=["mood","pal","mat","era"],FW={mood:3,pal:2,mat:2,era:1};
+let fs={step:"home",q:0,ans:{},res:[],pal:[],img:""};
+const dist=(a,b)=>{const rm=(a[0]+b[0])/2,dr=a[0]-b[0],dg=a[1]-b[1],db=a[2]-b[2];return Math.sqrt((2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db)/3};
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgbs=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+function analyze(img){
+ const cv=document.createElement("canvas");cv.width=cv.height=72;const x=cv.getContext("2d");
+ const r=Math.max(72/img.width,72/img.height),w=img.width*r,h=img.height*r;x.drawImage(img,(72-w)/2,(72-h)/2,w,h);
+ const d=x.getImageData(0,0,72,72).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2]]);
+ const b={};px.forEach(p=>{const k=(p[0]>>4)+","+(p[1]>>4)+","+(p[2]>>4);const o=b[k]||(b[k]={n:0,r:0,g:0,b:0});o.n++;o.r+=p[0];o.g+=p[1];o.b+=p[2]});
+ const list=Object.values(b).sort((a,c)=>c.n-a.n).map(o=>[Math.round(o.r/o.n),Math.round(o.g/o.n),Math.round(o.b/o.n)]);
+ const pal=[];list.forEach(c=>{if(pal.length<6&&pal.every(p=>dist(p,c)>22))pal.push(c)});
+ const res=Object.keys(S).map(k=>{const cs=["wall","floor","sofa","rug","accent","plant"].map(n=>hex2rgb(S[k].c[n]));let t=0;px.forEach(p=>{let m=1e9;cs.forEach(c=>{const v=dist(p,c);if(v<m)m=v});t+=m});return [k,Math.round(100*Math.exp(-(t/px.length)/55))]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ return {pal,res};
+}
+function quizResult(){return Object.keys(S).map(k=>{let sc=0;FK.forEach((f,i)=>{if(ATTR[k][i]===fs.ans[f])sc+=FW[f]});return [k,Math.round(sc/8*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,3)}
+function setTheme(k){current=k;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderTiles();if(dlg.open)dlg.close();toast("Style set to "+k);const t=$("rooms-h");if(t)t.scrollIntoView()}
+function resCards(){return fs.res.map(r=>`<div class="fres"><b>${r[0]}</b><span class="pc">${r[1]}%</span><div class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[r[0]].c[n]}"></i>`).join("")}</div><span class="m">${S[r[0]].mood}</span><button data-use="${r[0]}">Use this style</button></div>`).join("")}
+function renderFind(){
+ $("dban").style.display="none";$("dtitle").textContent="Find your style";
+ let sub="",body="",foot="";
+ if(fs.step==="home"){sub="Match a photo you love, or answer four quick questions.";
+  body=`<div class="item" style="border:0"><div class="fchoice"><button class="fcard" data-f="photo"><h3>Match from a photo</h3><p>We read its colours and find your closest styles.</p><span class="go">Choose a photo &rarr;</span></button><button class="fcard" data-f="quiz"><h3>Take the quiz</h3><p>Four questions, under a minute.</p><span class="go">Start &rarr;</span></button></div></div>`}
+ if(fs.step==="photo"){sub="Pick a photo of a room or a mood you love. It stays on your device.";
+  body=`<div class="item" style="border:0"><label class="drop"><input type="file" accept="image/*" id="fpick" hidden><b>Choose a photo</b><span>JPG or PNG from your device</span></label></div>`;foot=`<span></span><button class="ghost" data-f="home">Back</button>`}
+ if(fs.step==="quiz"){const q=QZ[fs.q];sub=`Question ${fs.q+1} of ${QZ.length}`;
+  body=`<div class="item" style="border:0"><div class="fprog"><i style="width:${fs.q/QZ.length*100}%"></i></div><h4 class="fq">${q[0]}</h4><div class="qgrid">${q[2].map(o=>`<button class="qopt" data-qa="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;foot=`<span></span><button class="ghost" data-f="home">Back</button>`}
+ if(fs.step==="result"){sub="Your closest styles";
+  body=`<div class="item" style="border:0">${fs.img?`<div class="fphoto"><img src="${fs.img}" alt=""><div><div class="m" style="font-size:13px;color:var(--muted);margin-bottom:8px">Colours we found</div><div class="fpal">${fs.pal.map(c=>`<i style="background:${rgbs(c)}"></i>`).join("")}</div></div></div>`:""}${resCards()}</div>`;foot=`<span></span><button class="ghost" data-f="home">Start over</button>`}
+ $("dsub").textContent=sub;$("dbody").innerHTML=body;$("dfoot").innerHTML=foot;$("dfoot").style.display=foot?"flex":"none";
+}
+dlg.addEventListener("click",e=>{
+ const f=e.target.closest("[data-f]"),qa=e.target.closest("[data-qa]"),u=e.target.closest("[data-use]");
+ if(f){const k=f.dataset.f;fs={step:k,q:0,ans:{},res:[],pal:[],img:""};renderFind();dlg.scrollTop=0;return}
+ if(qa){fs.ans[FK[fs.q]]=qa.dataset.qa;fs.q++;if(fs.q>=QZ.length){fs.res=quizResult();fs.step="result"}renderFind();return}
+ if(u){setTheme(u.dataset.use)}
+});
+dlg.addEventListener("change",e=>{
+ if(e.target.id!=="fpick"||!e.target.files[0])return;
+ const url=URL.createObjectURL(e.target.files[0]),im=new Image();
+ im.onload=()=>{const a=analyze(im);fs={step:"result",q:0,ans:{},res:a.res,pal:a.pal,img:url};renderFind()};
+ im.onerror=()=>toast("Could not read that image");im.src=url;
+});
+$("find").addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(!f)return;fs={step:f.dataset.f,q:0,ans:{},res:[],pal:[],img:""};openDlg("__find")});
 renderTiles();renderPal();
 (function(){
   const intro=$("intro"),st=$("stage"),tag=$("itag"),H=document.documentElement;
