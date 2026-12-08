@@ -226,6 +226,52 @@ nav a{font-size:12px;letter-spacing:.22em;text-transform:uppercase}
 .tile::before{content:'';position:absolute;inset:10px;border:1px solid rgba(255,255,255,.5);border-radius:14px;z-index:1;pointer-events:none}
 footer{justify-content:center;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:13px;letter-spacing:.04em}
 footer span:first-child{font:italic 400 24px var(--serif);color:var(--ink)}
+
+html{scroll-behavior:smooth}
+header{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:26px}
+header .logo{color:#F4ECE0}
+header nav a{color:#D8C9B1}header nav a:hover{color:#fff}
+header .navbtn{background:rgba(255,255,255,.07);color:#F4ECE0;border-color:rgba(201,166,107,.8)}
+header .navbtn b{background:#C9A66B;color:#1a0508}
+.hero2{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;color:#F4ECE0;border-radius:0 0 44px 44px;overflow:hidden;background:radial-gradient(ellipse at 74% 45%,#4A121C 0%,#290101 55%,#150001 100%)}
+.hero2::before{content:'';position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.h2-in{position:relative;max-width:1200px;width:100%;margin:0 auto;padding:130px clamp(24px,6vw,72px) 90px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,64px);align-items:center}
+.kick{margin:0 0 14px;font:500 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.hero2 h1{font:400 clamp(44px,6vw,86px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 20px;color:#F4ECE0;max-width:none}
+.hero2 h1 em{color:#E3C48A}
+.hero2 .lede{color:#D3C4AD;max-width:30em;margin:0 0 30px;font-size:18px}
+.h2-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;background:#C9A66B;color:#1a0508;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:#DDBB82}
+.btn.ghost{background:transparent;color:#F4ECE0;border:1px solid rgba(244,236,224,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.h2-stats{list-style:none;display:flex;gap:0;margin:44px 0 0;padding:0}
+.h2-stats li{padding:0 26px;border-left:1px solid rgba(201,166,107,.45);font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#CDBB9D}
+.h2-stats li:first-child{padding-left:0;border:0}
+.h2-stats b{display:block;font:400 34px/1.1 var(--serif);letter-spacing:0;color:#F4ECE0;text-transform:none}
+.h2-art{display:grid;place-items:center}
+.h2-lily{position:relative;width:min(440px,100%);aspect-ratio:1}
+.h2-lily img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;transform:scale(1.42);-webkit-mask-image:radial-gradient(closest-side,#000 56%,transparent 100%);mask-image:radial-gradient(closest-side,#000 56%,transparent 100%);animation:drift 11s ease-in-out infinite}
+@keyframes drift{50%{transform:scale(1.48) rotate(3deg)}}
+.h2-lily svg{position:absolute;inset:-3%;width:106%;height:106%}
+.h2-lily circle{fill:none;stroke:#C9A66B;stroke-width:.6;opacity:.75}
+.sec{max-width:1100px;margin:0 auto;padding:84px clamp(20px,5vw,40px) 0;text-align:center}
+.sec .th2{margin:0 0 6px}
+.sec .sub{color:var(--muted);margin:0 0 24px}
+.tiles{margin-top:28px}
+.how{padding-bottom:96px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,48px);margin-top:36px;text-align:center}
+.steps b{display:block;font:italic 400 44px/1 var(--serif);color:var(--gold);margin-bottom:10px}
+.steps h3{font:400 24px/1.2 var(--serif);margin:0 0 8px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.tile .tone{background-repeat:no-repeat}
+.tile .sc .tone .ico,.dban .tone .ico{position:absolute;inset:auto;left:clamp(18px,2.2vw,26px);top:clamp(16px,2.2vw,24px);width:clamp(34px,4.4vw,50px);height:auto;opacity:.92;transform:none}
+.dban .tone .ico{left:28px;top:26px;width:56px;height:56px}
+footer{background:radial-gradient(ellipse at 50% 0%,#3A0D14 0%,#190205 70%);color:#CDBB9D;border:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 20px 52px;text-align:center}
+footer .fseal{width:58px;height:58px;border-radius:50%;border:1px solid var(--gold);object-fit:cover}
+footer .fb{font:italic 400 36px/1 var(--serif);color:#F4ECE0}
+footer .fn{font-size:13px;letter-spacing:.04em;max-width:34em}
+@media (max-width:900px){.h2-in{grid-template-columns:1fr;padding-top:110px;text-align:left}.h2-art{order:-1}.h2-lily{width:min(260px,70%)}.steps{grid-template-columns:1fr}.hero2{border-radius:0 0 32px 32px}.h2-stats li{padding:0 16px}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -248,20 +294,43 @@ footer span:first-child{font:italic 400 24px var(--serif);color:var(--ink)}
   <nav class="rv"><a href="#tiles">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
 </header>
 
-<main id="top">
-  <section class="top">
-    <h1 class="rv">Design a home that <em>feels like you.</em></h1>
-    <p class="lede rv">Choose a room, see the options and tap what you love. Your picks gather into one list to take shopping.</p>
-    <div class="orn rv">&#9670;</div>
-    </section>
-  <section class="top" style="padding-top:8px"><h2 class="th2 rv">Pick your style</h2><p class="sub rv">Fourteen looks. Each one changes the colors and the suggested pieces.</p><div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
-    
+<main>
+  <section class="hero2" id="top">
+    <div class="h2-in">
+      <div class="h2-copy">
+        <p class="kick rv">Home styling studio</p>
+        <h1 class="rv">Design a home that <em>feels like you.</em></h1>
+        <p class="lede rv">Pick a style, walk through every room and choose each piece. Your favourites gather into one list to take shopping.</p>
+        <div class="h2-cta rv"><a class="btn" href="#styles-s">Start designing</a><a class="btn ghost" href="#how">How it works</a></div>
+        <ul class="h2-stats rv"><li><b>6</b>rooms</li><li><b>14</b>styles</li><li><b>70+</b>pieces</li></ul>
+      </div>
+      <div class="h2-art rv"><div class="h2-lily"><img src="lily-dark.jpg" alt=""><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/></svg></div></div>
+    </div>
   </section>
-  <section class="top" style="padding:28px clamp(20px,5vw,40px) 0"><h2 class="th2 rv">Choose a room</h2><p class="sub rv">Tap a room to start picking pieces.</p></section>
+  <section class="sec" id="styles-s">
+    <p class="kick rv">01 · Style</p>
+    <h2 class="th2 rv">Pick your style</h2>
+    <p class="sub rv">Fourteen looks. Each one changes the colours and the suggested pieces.</p>
+    <div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
+  </section>
+  <section class="sec" id="rooms-h">
+    <p class="kick rv">02 · Rooms</p>
+    <h2 class="th2 rv">Choose a room</h2>
+    <p class="sub rv">Tap a room to see the pieces and make your picks.</p>
+  </section>
   <div class="tiles rv" id="tiles"></div>
+  <section class="sec how" id="how">
+    <p class="kick">03 · Your list</p>
+    <h2 class="th2">How it works</h2>
+    <div class="steps">
+      <div><b>01</b><h3>Pick a style</h3><p>Choose from fourteen looks, from Japandi to Royal classic.</p></div>
+      <div><b>02</b><h3>Open a room</h3><p>See each piece with options to compare, and suggestions that fit your style.</p></div>
+      <div><b>03</b><h3>Collect your list</h3><p>Tap what you love, then copy the list and take it shopping.</p></div>
+    </div>
+  </section>
 </main>
 
-<footer><span>Nook.</span><span>Colors are starting points. Test swatches in your own light before you buy.</span></footer>
+<footer><img class="fseal" src="lily-seal.jpg" alt=""><span class="fb">Nook.</span><span class="fn">Colours are starting points. Test swatches in your own light before you buy.</span></footer>
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="dtop"><button class="close" id="dclose" aria-label="Close">&times;</button></div>
   <div class="dban" id="dban"></div>
@@ -483,7 +552,15 @@ const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:o[2]})):(O[it]
 let view=null;const dlg=$("dlg");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
 const nPicks=()=>Object.keys(P).filter(k=>ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k))).length;
-const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.42),transparent 55%),linear-gradient(165deg,${c.wall} 0%,${shade(c.wall,-16)} 52%,${shade(c.floor,-6)} 100%)"></div>`;
+const ICON={
+ "living room":'<path d="M12 34v-8a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8"/><path d="M8 36a4 4 0 0 1 8 0v6h32v-6a4 4 0 0 1 8 0v10H8z"/><path d="M14 46v6M50 46v6"/>',
+ "dining":'<path d="M32 6v10"/><path d="M22 26a10 10 0 0 1 20 0z"/><path d="M10 42h44"/><path d="M16 42v14M48 42v14"/>',
+ "kitchen":'<path d="M16 30h32v16a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z"/><path d="M12 30h40M12 36h4M48 36h4"/><path d="M26 22c0-4 4-4 4-8M36 22c0-4 4-4 4-8"/>',
+ "bedroom":'<path d="M8 52V18M8 40h48v12M56 52V40"/><path d="M14 40v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6M36 40v-6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v6"/>',
+ "hall":'<path d="M20 50V26a12 12 0 0 1 24 0v24z"/><path d="M26 50V28a6 6 0 0 1 12 0v22"/><path d="M12 50h40M16 50v8M48 50v8"/>',
+ "balcony":'<path d="M8 32h48M8 54h48M14 32v22M26 32v22M38 32v22M50 32v22"/><path d="M32 22c-8-2-12-8-10-14 8 0 12 6 10 14zM32 22c8-2 12-8 10-14-8 0-12 6-10 14z"/>'
+};
+const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background-image:url(bg.jpg),radial-gradient(circle at 20% 10%,${shade(c.wall,-30)}99,transparent 60%),linear-gradient(160deg,${shade(c.floor,-4)} 0%,${shade(c.floor,-34)} 55%,${shade(c.floor,-58)} 100%);background-size:cover,auto,auto;background-position:${(k.length*29)%100}% ${(k.charCodeAt(0)*7)%100}%,0 0,0 0;background-blend-mode:multiply,normal,normal"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg></div>`;
 const ph=k=>`<img class="ph" src="images/${sl(current)}/${sl(k)}.jpg" data-t="1" data-g="images/${sl(k)}.jpg" alt="" onerror="phErr(this)">`;
 const oi_=(it,n)=>`<img class="op" src="images/options/${sl(it)}-${sl(n)}.jpg" alt="" onerror="this.remove()">`;
 function renderTiles(){
