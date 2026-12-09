@@ -653,7 +653,8 @@ Object.assign(V,{
 });
 let P={};try{P=JSON.parse(localStorage.getItem("nook.picks")||"{}")}catch(e){}
 const savePicks=()=>{try{localStorage.setItem("nook.picks",JSON.stringify(P))}catch(e){}};
-const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:o[2]})):(O[it]||[]).map(o=>({n:o[0],b:o[1]}));
+const OPT_DRAWINGS=false;
+const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:OPT_DRAWINGS?o[2]:null})):(O[it]||[]).map(o=>({n:o[0],b:o[1]}));
 let view=null;const dlg=$("dlg");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
 const nPicks=()=>Object.keys(P).filter(k=>ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k))).length;
@@ -667,7 +668,7 @@ const ICON={
 };
 const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background-image:url(bg.jpg),radial-gradient(circle at 20% 10%,${shade(c.wall,-30)}99,transparent 60%),linear-gradient(160deg,${shade(c.floor,-4)} 0%,${shade(c.floor,-34)} 55%,${shade(c.floor,-58)} 100%);background-size:cover,auto,auto;background-position:${(k.length*29)%100}% ${(k.charCodeAt(0)*7)%100}%,0 0,0 0;background-blend-mode:multiply,normal,normal"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg></div>`;
 const ph=k=>`<img class="ph" src="images/${sl(current)}/${sl(k)}.jpg" data-t="1" data-g="images/${sl(k)}.jpg" alt="" onerror="phErr(this)">`;
-const oi_=(it,n)=>`<img class="op" src="images/options/${sl(it)}-${sl(n)}.jpg" alt="" onerror="this.remove()">`;
+const oi_=(it,n)=>`<img class="op" src="images/options/${sl(vkey(it))}-${sl(n)}.jpg" alt="" onerror="this.remove()">`;
 function renderTiles(){
  const c=S[current].c;
  $("tiles").innerHTML=ROOMS.map(r=>`<button class="tile" data-r="${r[0]}" aria-label="${r[0]}"><span class="sc">${tone(r[0],c)}</span>${ph(r[0])}<span class="nm">${r[0]}</span></button>`).join("");
@@ -686,7 +687,7 @@ function renderDlg(){
   $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button id="cpy">Copy list</button></div>`;return}
  const r=ROOMS.find(x=>x[0]===view);
  $("dtitle").textContent=r[0];$("dban").style.display="block";$("dban").innerHTML=tone(r[0],c)+ph(r[0]);$("dsub").textContent="Tap the options you like. Pieces marked Suggested fit your "+current+" style.";
- $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${recFor(x[0])===o.n?'<span class="rec">Suggested</span>':""}${o.art?`<div class="art">${o.art(c)}${oi_(x[0],o.n)}</div>`:`<div class="sw" style="background:linear-gradient(135deg,${pool[(ii+oi)%6]},${pool[(ii+oi+2)%6]})"><span>${EM[x[0]]||"✦"}</span>${oi_(x[0],o.n)}</div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
+ $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${recFor(x[0])===o.n?'<span class="rec">Suggested</span>':""}${o.art?`<div class="art">${o.art(c)}${oi_(x[0],o.n)}</div>`:`<div class="sw" style="background-image:url(bg.jpg),linear-gradient(135deg,${shade(pool[(ii+oi)%6],-26)},${shade(pool[(ii+oi+2)%6],-52)});background-size:cover;background-position:${(oi*37+ii*19)%100}% ${(ii*23+oi*41)%100}%;background-blend-mode:multiply"><span></span>${oi_(x[0],o.n)}</div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
  const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length;
  $("dfoot").innerHTML=`<span>${n} of ${r[2].length} chosen</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="sug">Use ${current} picks</button><button id="gol">View my list</button></div>`;
 }
