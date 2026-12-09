@@ -315,6 +315,33 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
 .fres .pc{font:italic 400 28px var(--serif);color:var(--gold);grid-row:2;grid-column:2}
 .fres button{grid-column:1/-1;justify-self:start;margin-top:4px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#F4ECE0;font:500 13px var(--sans);cursor:pointer}
 @media (max-width:640px){.fcards,.fchoice,.qgrid{grid-template-columns:1fr}}
+
+.studio{padding:0 0 30px}
+.st-in{max-width:1240px;margin:0 auto;padding:88px clamp(20px,4vw,40px) 30px;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.st-themes{position:sticky;top:18px;text-align:left}
+.st-themes .th2,.st-head .th2{margin:0 0 6px}
+.st-themes .sub,.st-head .sub{margin:0;color:var(--muted)}
+.st-themes .themes{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(64vh,580px);overflow-y:auto;margin:18px 0 0;padding:4px 8px 6px 2px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.st-themes .themes button{padding:7px}
+.st-themes .themes .sw{height:26px;margin-bottom:6px}
+.st-themes .themes b{font-size:16px}
+.st-themes .themes .m{font-size:11px}
+.st-head{margin-bottom:20px;text-align:left}
+.st-head .th2{font-size:clamp(34px,4vw,52px);font-style:italic;transition:opacity .3s}
+.st-rooms .tiles{max-width:none;margin:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tiles .tile{animation:tileIn .55s ease backwards}
+.tiles .tile:nth-child(2){animation-delay:.05s}.tiles .tile:nth-child(3){animation-delay:.1s}.tiles .tile:nth-child(4){animation-delay:.15s}.tiles .tile:nth-child(5){animation-delay:.2s}.tiles .tile:nth-child(6){animation-delay:.25s}
+@keyframes tileIn{from{opacity:0}}
+.tile .sc{animation:scIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes scIn{from{transform:scale(1.07)}}
+@media (max-width:1000px){
+ .st-in{grid-template-columns:minmax(0,1fr);padding-top:64px}
+ .st-in>*{min-width:0}
+ .st-themes{position:static}
+ .st-themes .themes{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:10px;padding:4px 2px 10px}
+ .st-themes .themes button{flex:0 0 150px;scroll-snap-align:start}
+ .st-rooms .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -336,7 +363,7 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
 </div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><span class="seal"><img src="lily-seal.jpg" alt=""></span><span>Nook</span><i class="dot"></i></a>
-  <nav class="rv"><a href="#find">Find my style</a><a href="#tiles">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
+  <nav class="rv"><a href="#find">Find my style</a><a href="#studio">Rooms</a><button class="navbtn" id="navlist" type="button">My list<b id="navn">0</b></button></nav>
 </header>
 
 <main>
@@ -346,7 +373,7 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
         <p class="kick rv">Home styling studio</p>
         <h1 class="rv">Design a home that <em>feels like you.</em></h1>
         <p class="lede rv">Pick a style, walk through every room and choose each piece. Your favourites gather into one list to take shopping.</p>
-        <div class="h2-cta rv"><a class="btn" href="#styles-s">Start designing</a><a class="btn ghost" href="#how">How it works</a></div>
+        <div class="h2-cta rv"><a class="btn" href="#studio">Start designing</a><a class="btn ghost" href="#how">How it works</a></div>
         <ul class="h2-stats rv"><li><b>6</b>rooms</li><li><b>25</b>styles</li><li><b>70+</b>pieces</li></ul>
       </div>
       <div class="h2-art rv"><div class="h2-lily"><img src="lily-dark.jpg" alt=""><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/></svg></div></div>
@@ -361,18 +388,20 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
       <button class="fcard" data-f="quiz" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3"/><circle cx="24" cy="33" r=".8"/></svg><h3>Take the quiz</h3><p>Four quick questions about mood, colour, material and era. It takes under a minute.</p><span class="go">Start the quiz &rarr;</span></button>
     </div>
   </section>
-  <section class="sec" id="styles-s">
-    <p class="kick rv">Or browse every style</p>
-    <h2 class="th2 rv">Pick your style</h2>
-    <p class="sub rv">Twenty-five looks. Each one changes the colours and the suggested pieces.</p>
-    <div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
+  <section class="studio" id="studio">
+    <div class="st-in">
+      <aside class="st-themes" id="styles-s">
+        <p class="kick rv">Or browse every style</p>
+        <h2 class="th2 rv">Pick your style</h2>
+        <p class="sub rv">Twenty-five looks. Tap one and watch your rooms change.</p>
+        <div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
+      </aside>
+      <div class="st-rooms" id="rooms-h">
+        <div class="st-head rv"><p class="kick">Your rooms in</p><h2 class="th2" id="curName">Japandi</h2><p class="sub" id="curMood"></p></div>
+        <div class="tiles rv" id="tiles"></div>
+      </div>
+    </div>
   </section>
-  <section class="sec" id="rooms-h">
-    <p class="kick rv">02 · Rooms</p>
-    <h2 class="th2 rv">Choose a room</h2>
-    <p class="sub rv">Tap a room to see the pieces and make your picks.</p>
-  </section>
-  <div class="tiles rv" id="tiles"></div>
   <section class="sec how" id="how">
     <p class="kick">03 · Your list</p>
     <h2 class="th2">How it works</h2>
@@ -643,6 +672,7 @@ function renderTiles(){
  const c=S[current].c;
  $("tiles").innerHTML=ROOMS.map(r=>`<button class="tile" data-r="${r[0]}" aria-label="${r[0]}"><span class="sc">${tone(r[0],c)}</span>${ph(r[0])}<span class="nm">${r[0]}</span></button>`).join("");
  $("navn").textContent=nPicks();
+ $("curName").textContent=current;$("curMood").textContent=S[current].mood;
 }
 function renderPal(){}
 function renderDlg(){
@@ -701,7 +731,7 @@ function analyze(img){
  return {pal,res};
 }
 function quizResult(){return Object.keys(S).map(k=>{let sc=0;FK.forEach((f,i)=>{if(ATTR[k][i]===fs.ans[f])sc+=FW[f]});return [k,Math.round(sc/8*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,3)}
-function setTheme(k){current=k;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderTiles();if(dlg.open)dlg.close();toast("Style set to "+k);const t=$("rooms-h");if(t)t.scrollIntoView()}
+function setTheme(k){current=k;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderTiles();if(dlg.open)dlg.close();toast("Style set to "+k);const t=$("studio");if(t)t.scrollIntoView()}
 function resCards(){return fs.res.map(r=>`<div class="fres"><b>${r[0]}</b><span class="pc">${r[1]}%</span><div class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[r[0]].c[n]}"></i>`).join("")}</div><span class="m">${S[r[0]].mood}</span><button data-use="${r[0]}">Use this style</button></div>`).join("")}
 function renderFind(){
  $("dban").style.display="none";$("dtitle").textContent="Find your style";
