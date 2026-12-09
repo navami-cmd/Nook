@@ -66,3 +66,28 @@ images\boho\bedroom.jpg - Collov Home Design (https://unsplash.com/photos/white-
 images\boho\hall.jpg - MKMHomes Craft (https://unsplash.com/photos/colorful-braided-rug-with-circular-border-on-edge-XmR9coMtICk) via Unsplash
 images\boho\balcony.jpg - Ed Orozco (https://unsplash.com/photos/a-balcony-with-a-chair-and-a-potted-plant-on-it-uRyuWhB4o5A) via Unsplash
 images\modern-minimal\dining.jpg - Clay Banks (https://unsplash.com/photos/a-dining-room-with-a-table-and-chairs-aYjdg6wZrOU) via Unsplash
+images\options\curtains-sheer.jpg - the blowup (https://unsplash.com/photos/a-white-curtain-with-a-cat-sitting-on-top-of-it-7YHk02A1CBQ) via Unsplash
+images\options\curtains-blackout.jpg - Nick Wright (https://unsplash.com/photos/white-pillow-on-bed-near-window-G2rwqKGp1dE) via Unsplash
+images\options\curtains-linen.jpg - eduard (https://unsplash.com/photos/potted-plant-on-window-with-curtain-Q4PvX80itZ0) via Unsplash
+images\options\curtains-velvet.jpg - DJ Paine (https://unsplash.com/photos/closeup-photo-of-red-rod-pocket-curtain-4PxJ_9wEQyI) via Unsplash
+images\options\sofa-linen-three-seater.jpg - Spacejoy (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-x3mSC1WnWhc) via Unsplash
+images\options\sofa-velvet-sofa.jpg - Spacejoy (https://unsplash.com/photos/green-and-white-throw-pillows-on-green-sofa-ml2RSaDME-k) via Unsplash
+images\options\sofa-l-shaped-sectional.jpg - Sven Brandsma (https://unsplash.com/photos/light-candle-on-round-white-coffee-table-and-sectional-sofa-GZ5cKOgeIB0) via Unsplash
+images\options\coffee-table-round-wood.jpg - Mahbod Akhzami (https://unsplash.com/photos/brown-pine-cone-on-table-jc9dkaaEYr4) via Unsplash
+images\options\coffee-table-marble-top.jpg - Skiking Photos (https://unsplash.com/photos/a-pair-of-tables-with-marble-top-and-gold-legs-BcK00MSvjSU) via Unsplash
+images\options\coffee-table-nesting-set.jpg - Sophia Baboolal (https://unsplash.com/photos/white-ceramic-mug-on-brown-wooden-table-OBA5HarJh6E) via Unsplash
+images\options\rugs-round.jpg - Samuell Morgenstern (https://unsplash.com/photos/armchair-with-blanket-and-stool-on-rug-jDl18VbHwUY) via Unsplash
+images\options\rugs-rectangle.jpg - Francesca Tosolini (https://unsplash.com/photos/brown-couch-with-two-white-throw-pillows-lLDh9JppH2c) via Unsplash
+images\options\rugs-runner.jpg - MKMHomes Craft (https://unsplash.com/photos/a-patterned-runner-rug-on-a-wooden-floor-TLZ0OrNeR9A) via Unsplash
+images\options\rugs-shaggy.jpg - Xuancong Meng (https://unsplash.com/photos/a-close-up-of-a-sheeps-fur-on-a-bed-LQgWdnYcAB8) via Unsplash
+images\options\lighting-floor-lamp.jpg - Naomi Hébert (https://unsplash.com/photos/blue-fabric-loveseat-2dcYhvbHV-M) via Unsplash
+images\options\lighting-pendant.jpg - Reinaldo (https://unsplash.com/photos/three-drinking-glasses-on-brown-wooden-table-EQz1tZWS1hM) via Unsplash
+images\options\lighting-wall-sconce.jpg - mdreza jalali (https://unsplash.com/photos/close-up-of-a-vintage-wall-sconce-with-a-lit-bulb-9UwzOTCJQtM) via Unsplash
+images\options\lighting-table-lamp.jpg - Joel Henry (https://unsplash.com/photos/brown-and-white-table-lamp-with-light-pdIwPL3HU2s) via Unsplash
+images\options\dining-table-round.jpg - Andy Wang (https://unsplash.com/photos/elegant-dining-room-with-a-round-table-and-chairs-DKxbjOa4hd0) via Unsplash
+images\options\dining-table-rectangular.jpg - Liana Mikah (https://unsplash.com/photos/brown-wooden-table-with-chairs-dpv12vxg_aw) via Unsplash
+images\options\dining-table-oval.jpg - Franco Debartolo (https://unsplash.com/photos/dining-table-with-four-chairs-in-a-well-lit-room-GjGrTfKf_dE) via Unsplash
+images\options\dining-table-table-and-bench.jpg - Clay Banks (https://unsplash.com/photos/a-dining-room-with-a-table-and-a-bench-797UsFjOSC0) via Unsplash
+images\options\chairs-upholstered.jpg - Jez Timms (https://unsplash.com/photos/a-dining-room-table-with-chairs-and-a-vase-of-flowers-XMXuiLoZlFY) via Unsplash
+images\options\chairs-solid-wood.jpg - YU Carla (https://unsplash.com/photos/a-wooden-chair-on-a-yellow-background-Or3zn5zbgzE) via Unsplash
+images\options\chairs-cane-back.jpg - Paintit.ai Interior Design (https://unsplash.com/photos/dining-table-with-chairs-in-kitchen-DqGYRl0LVQc) via Unsplash
