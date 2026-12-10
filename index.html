@@ -392,6 +392,47 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
 .bbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.bbar i{display:block;height:100%;background:var(--gold)}.bbar i.over{background:#C0392B}
 .bnote{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 @media (max-width:900px){.tcards{grid-template-columns:1fr}.paint,.plan{grid-template-columns:1fr}}
+
+html{scroll-padding-top:74px}
+html.js .sr{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+html.js .sr.in{opacity:1;transform:none}
+#hbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:18px;padding:10px clamp(16px,3vw,36px);background:rgba(247,243,236,.85);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line);transform:translateY(-110%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+#hbar.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.b-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:italic 500 26px/1 var(--serif)}
+.b-logo .seal{width:34px;height:34px;border-radius:50%;overflow:hidden;border:1px solid var(--gold);flex:none}.b-logo .seal img{width:100%;height:100%;object-fit:cover;display:block}
+.b-style{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.65);font:500 13px var(--sans);color:var(--ink);cursor:pointer}
+.b-style i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.b-nav{margin-left:auto;display:flex;gap:22px}
+.b-nav a{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s}.b-nav a:hover{color:var(--ink)}
+#hbar .navbtn{color:var(--ink);background:rgba(255,255,255,.7)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8A6C3B,#E3C48A)}
+#topb{position:fixed;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,253,250,.92);color:var(--ink);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .35s,transform .35s,background .2s}
+#topb.show{opacity:1;pointer-events:auto;transform:none}#topb:hover{background:#fff}
+.tf{display:flex;flex-direction:column;gap:10px;margin:16px 0 0}
+.tf input{width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.8);font:inherit;font-size:14px;color:var(--ink)}
+.tf input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6);font:500 12px var(--sans);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#F4ECE0;border-color:var(--ink)}
+.st-themes .themes{margin-top:12px}
+.tile .bd{position:absolute;top:14px;right:16px;z-index:2;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.55);color:#fff;font:600 11px/1.4 var(--sans);letter-spacing:.08em}
+.tile .bd.done{background:#B08D4F;border-color:#B08D4F}
+.tile .ph,.dban .ph{opacity:0;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile .ph.on,.dban .ph.on{opacity:1}
+.o img.op{opacity:0;transition:opacity .7s ease}.o img.op.on{opacity:1}
+.pwrap{position:relative;line-height:0}
+#pcv0{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;pointer-events:none}
+.cmpH{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 12px rgba(0,0,0,.3);pointer-events:none;transform:translateX(-1px)}
+dialog[open]{animation:dlgIn .45s cubic-bezier(.2,.7,.2,1)}
+dialog[open]::backdrop{animation:bdIn .45s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(20px) scale(.985)}}
+@keyframes bdIn{from{opacity:0}}
+.toast{top:auto;right:auto;margin:0;border:0;width:max-content;max-width:90vw}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:800px){.b-nav{display:none}.b-style{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){html.js .sr{opacity:1!important;transform:none!important;transition:none!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -410,6 +451,13 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
   <div class="rod"></div>
   <div class="in-prog"></div>
   <button class="skip" id="skip" type="button">Skip</button>
+</div>
+<div id="hbar" role="navigation" aria-label="Quick navigation">
+  <a class="b-logo" href="#top"><span class="seal"><img src="lily-seal.jpg" alt=""></span><span>Nook</span></a>
+  <button class="b-style" id="bstyle" type="button"><i></i><span id="bname">Japandi</span></button>
+  <nav class="b-nav"><a href="#find">Find my style</a><a href="#studio">Rooms</a><a href="#tools">Tools</a></nav>
+  <button class="navbtn" id="navlist2" type="button">My list<b id="navn2">0</b></button>
+  <div class="prog"><i id="progi"></i></div>
 </div>
 <header>
   <a class="logo" href="#top" aria-label="Nook"><span class="seal"><img src="lily-seal.jpg" alt=""></span><span>Nook</span><i class="dot"></i></a>
@@ -430,10 +478,10 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
     </div>
   </section>
   <section class="sec" id="find">
-    <p class="kick rv">Not sure where to start?</p>
-    <h2 class="th2 rv">Find your style</h2>
-    <p class="sub rv">Upload a photo you love or answer four quick questions. We match you to one of twenty-five styles.</p>
-    <div class="fcards rv">
+    <p class="kick sr">Not sure where to start?</p>
+    <h2 class="th2 sr">Find your style</h2>
+    <p class="sub sr">Upload a photo you love or answer four quick questions. We match you to one of twenty-five styles.</p>
+    <div class="fcards sr">
       <button class="fcard" data-f="photo" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="26" rx="4"/><circle cx="24" cy="25" r="7"/><path d="M17 12l3-4h8l3 4"/></svg><h3>Match from a photo</h3><p>Upload a room or mood image. We read its colours and find your closest styles. Your photo never leaves your device.</p><span class="go">Choose a photo &rarr;</span></button>
       <button class="fcard" data-f="quiz" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.7-2 1.6-2 3"/><circle cx="24" cy="33" r=".8"/></svg><h3>Take the quiz</h3><p>Four quick questions about mood, colour, material and era. It takes under a minute.</p><span class="go">Start the quiz &rarr;</span></button>
     </div>
@@ -441,31 +489,32 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
   <section class="studio" id="studio">
     <div class="st-in">
       <aside class="st-themes" id="styles-s">
-        <p class="kick rv">Or browse every style</p>
-        <h2 class="th2 rv">Pick your style</h2>
-        <p class="sub rv">Twenty-five looks. Tap one and watch your rooms change.</p>
-        <div class="themes rv" id="styles" role="group" aria-label="Choose a style"></div>
+        <p class="kick sr">Or browse every style</p>
+        <h2 class="th2 sr">Pick your style</h2>
+        <p class="sub sr">Twenty-five looks. Tap one and watch your rooms change.</p>
+        <div class="tf sr"><input type="search" id="tq" placeholder="Search 25 styles" aria-label="Search styles"><div class="chips" id="tchips"></div></div>
+        <div class="themes sr" id="styles" role="group" aria-label="Choose a style"></div>
       </aside>
       <div class="st-rooms" id="rooms-h">
-        <div class="st-head rv"><p class="kick">Your rooms in</p><h2 class="th2" id="curName">Japandi</h2><p class="sub" id="curMood"></p></div>
-        <div class="tiles rv" id="tiles"></div>
+        <div class="st-head sr"><p class="kick">Your rooms in</p><h2 class="th2" id="curName">Japandi</h2><p class="sub" id="curMood"></p></div>
+        <div class="tiles sr" id="tiles"></div>
       </div>
     </div>
   </section>
   <section class="sec" id="tools">
-    <p class="kick rv">Go further</p>
-    <h2 class="th2 rv">Design tools</h2>
-    <p class="sub rv">Try colours on your own walls, plan a layout to scale, and turn your picks into a budget and a style card you can share.</p>
-    <div class="fcards tcards rv">
+    <p class="kick sr">Go further</p>
+    <h2 class="th2 sr">Design tools</h2>
+    <p class="sub sr">Try colours on your own walls, plan a layout to scale, and turn your picks into a budget and a style card you can share.</p>
+    <div class="fcards tcards sr">
       <button class="fcard" data-t="paint" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="26" height="12" rx="3"/><path d="M34 14h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H24v6"/><rect x="21" y="30" width="6" height="12" rx="2"/></svg><h3>Paint your walls</h3><p>Upload a photo of your room, tap a wall and try colours from your style. Light and shadow stay realistic.</p><span class="go">Open the painter &rarr;</span></button>
       <button class="fcard" data-t="plan" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="32" rx="2"/><rect x="12" y="26" width="16" height="8" rx="2"/><circle cx="34" cy="16" r="3.5"/><path d="M6 20h8"/></svg><h3>Plan your layout</h3><p>Drag real-size furniture around a floor plan. See overlaps and how much walking space you keep.</p><span class="go">Open the planner &rarr;</span></button>
       <button class="fcard" data-t="card" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A66B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="30" height="38" rx="3"/><circle cx="24" cy="18" r="5"/><path d="M15 31h18M15 36h12"/></svg><h3>Budget and style card</h3><p>Get a cost estimate for everything you picked, then download a style card to share.</p><span class="go">Open my list &rarr;</span></button>
     </div>
   </section>
   <section class="sec how" id="how">
-    <p class="kick">03 · Your list</p>
-    <h2 class="th2">How it works</h2>
-    <div class="steps">
+    <p class="kick sr">03 · Your list</p>
+    <h2 class="th2 sr">How it works</h2>
+    <div class="steps sr">
       <div><b>01</b><h3>Pick a style</h3><p>Choose from twenty-five looks, from Japandi to Gothic romantic.</p></div>
       <div><b>02</b><h3>Open a room</h3><p>See each piece with options to compare, and suggestions that fit your style.</p></div>
       <div><b>03</b><h3>Collect your list</h3><p>Tap what you love, then copy the list and take it shopping.</p></div>
@@ -487,7 +536,8 @@ footer .fr{color:#C9A66B;font:600 11px var(--sans);letter-spacing:.2em;text-tran
   <div id="dbody"></div>
   <div class="dfoot" id="dfoot"></div>
 </dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+<button id="topb" type="button" aria-label="Back to top">&uarr;</button>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -551,7 +601,7 @@ const recFor=it=>{const i=REC_ITEMS.indexOf(it);return i<0?null:REC[current][i]}
 const USE_DRAWINGS=false;
 const sl=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function phErr(i){if(i.dataset.t==="1"){i.dataset.t="2";i.src=i.dataset.g}else i.remove()}
-let current="Japandi";
+let current="Japandi";try{const t=localStorage.getItem("nook.theme");if(t&&S[t])current=t}catch(e){}
 const SV=(c,x)=>`<svg viewBox="0 0 120 100" aria-hidden="true"><rect width="120" height="100" fill="${c.wall}"/>${x}</svg>`;
 const wood=c=>shade(c.floor,12),dk=c=>shade(c.floor,-45);
 const floorR=(c,y=78)=>`<rect y="${y}" width="120" height="${100-y}" fill="${c.floor}"/>`;
@@ -721,7 +771,7 @@ const savePicks=()=>{try{localStorage.setItem("nook.picks",JSON.stringify(P))}ca
 const OPT_DRAWINGS=false;
 const opts=it=>V[vkey(it)]?V[vkey(it)].map(o=>({n:o[0],b:o[1],art:OPT_DRAWINGS?o[2]:null})):(O[it]||[]).map(o=>({n:o[0],b:o[1]}));
 let view=null;const dlg=$("dlg");
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)}
+function toast(m){const t=$("toast");t.textContent=m;try{if(!t.matches(":popover-open"))t.showPopover()}catch(e){}requestAnimationFrame(()=>t.classList.add("on"));clearTimeout(toast.t);toast.t=setTimeout(()=>{t.classList.remove("on");setTimeout(()=>{try{t.hidePopover()}catch(e){}},400)},1800)}
 const nPicks=()=>Object.keys(P).filter(k=>ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k))).length;
 const ICON={
  "living room":'<path d="M12 34v-8a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8"/><path d="M8 36a4 4 0 0 1 8 0v6h32v-6a4 4 0 0 1 8 0v10H8z"/><path d="M14 46v6M50 46v6"/>',
@@ -732,13 +782,13 @@ const ICON={
  "balcony":'<path d="M8 32h48M8 54h48M14 32v22M26 32v22M38 32v22M50 32v22"/><path d="M32 22c-8-2-12-8-10-14 8 0 12 6 10 14zM32 22c8-2 12-8 10-14-8 0-12 6-10 14z"/>'
 };
 const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background-image:url(bg.jpg),radial-gradient(circle at 20% 10%,${shade(c.wall,-30)}99,transparent 60%),linear-gradient(160deg,${shade(c.floor,-4)} 0%,${shade(c.floor,-34)} 55%,${shade(c.floor,-58)} 100%);background-size:cover,auto,auto;background-position:${(k.length*29)%100}% ${(k.charCodeAt(0)*7)%100}%,0 0,0 0;background-blend-mode:multiply,normal,normal"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg></div>`;
-const ph=k=>`<img class="ph" src="images/${sl(current)}/${sl(k)}.jpg" data-t="1" data-g="images/${sl(k)}.jpg" alt="" onerror="phErr(this)">`;
-const oi_=(it,n)=>`<img class="op" src="images/options/${sl(vkey(it))}-${sl(n)}.jpg" alt="" onerror="this.remove()">`;
+const ph=k=>`<img class="ph" src="images/${sl(current)}/${sl(k)}.jpg" data-t="1" data-g="images/${sl(k)}.jpg" alt="" onload="this.classList.add('on')" onerror="phErr(this)">`;
+const oi_=(it,n)=>`<img class="op" src="images/options/${sl(vkey(it))}-${sl(n)}.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()">`;
 function renderTiles(){
  const c=S[current].c;
- $("tiles").innerHTML=ROOMS.map(r=>`<button class="tile" data-r="${r[0]}" aria-label="${r[0]}"><span class="sc">${tone(r[0],c)}</span>${ph(r[0])}<span class="nm">${r[0]}</span></button>`).join("");
- $("navn").textContent=nPicks();
- $("curName").textContent=current;$("curMood").textContent=S[current].mood;
+ $("tiles").innerHTML=ROOMS.map(r=>{const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length,t=r[2].length;return `<button class="tile" data-r="${r[0]}" aria-label="${r[0]}, ${n} of ${t} chosen"><span class="sc">${tone(r[0],c)}</span>${ph(r[0])}<span class="bd${n===t?" done":""}">${n===t?"&#10003; done":n+" / "+t}</span><span class="nm">${r[0].replace(/\b\w/g,ch=>ch.toUpperCase())}</span></button>`}).join("");
+ $("navn").textContent=nPicks();$("navn2").textContent=nPicks();
+ $("curName").textContent=current;$("curMood").textContent=S[current].mood;$("bname").textContent=current;
 }
 function renderPal(){}
 function renderDlg(){
@@ -749,7 +799,7 @@ function renderDlg(){
   $("dtitle").textContent="My list";$("dban").style.display="none";$("dsub").textContent="Everything you picked, ready to take shopping.";
   const rows=ROOMS.map(r=>{const ks=r[2].filter(x=>P[r[0]+"|"+x[0]]);return ks.length?`<h4 style="font:400 22px var(--serif);margin:16px 0 0;text-transform:capitalize">${r[0]}</h4>`+ks.map(x=>`<div class="lrow"><div>${x[0]}<br><span>${P[r[0]+"|"+x[0]]}</span></div><div class="pr">${fmt(priceOf(x[0]))}</div><button data-rm="${r[0]}|${x[0]}" aria-label="Remove ${x[0]}">&times;</button></div>`).join(""):""}).join("");
   $("dbody").innerHTML=`<div class="item">${rows||'<p class="empty">Nothing here yet. Open a room and tap the options you like.</p>'}${budgetHTML()}</div>`;
-  $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button class="ghost" id="cpy">Copy list</button><button id="card">Style card</button></div>`;return}
+  $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button class="ghost" id="cpy">Copy list</button><button class="ghost" id="lnk">Copy link</button><button id="card">Style card</button></div>`;return}
  const r=ROOMS.find(x=>x[0]===view);
  $("dtitle").textContent=r[0];$("dban").style.display="block";$("dban").innerHTML=tone(r[0],c)+ph(r[0]);$("dsub").textContent="Tap the options you like. Pieces marked Suggested fit your "+current+" style.";
  $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${recFor(x[0])===o.n?'<span class="rec">Suggested</span>':""}${o.art?`<div class="art">${o.art(c)}${oi_(x[0],o.n)}</div>`:`<div class="sw" style="background-image:url(bg.jpg),linear-gradient(135deg,${shade(pool[(ii+oi)%6],-26)},${shade(pool[(ii+oi+2)%6],-52)});background-size:cover;background-position:${(oi*37+ii*19)%100}% ${(ii*23+oi*41)%100}%;background-blend-mode:multiply"><span></span>${oi_(x[0],o.n)}</div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
@@ -771,8 +821,7 @@ dlg.addEventListener("click",async e=>{
  if(e.target.id==="cpy"){let t="My Nook list\n";ROOMS.forEach(r=>{const ks=r[2].filter(x=>P[r[0]+"|"+x[0]]);if(ks.length){t+="\n"+r[0]+"\n"+ks.map(x=>"- "+x[0]+": "+P[r[0]+"|"+x[0]]).join("\n")+"\n"}});
   try{await navigator.clipboard.writeText(t);toast("List copied")}catch(err){toast("Could not copy")}}
 });
-$("styles").innerHTML=Object.keys(S).map(k=>`<button data-s="${k}" aria-pressed="${k===current}"><span class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[k].c[n]}"></i>`).join("")}</span><b>${k}</b><span class="m">${S[k].mood}</span></button>`).join("");
-$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();renderTiles();if(dlg.open)renderDlg()});
+$("styles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;current=b.dataset.s;saveTheme();document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderPal();renderTiles();if(dlg.open)renderDlg()});
 
 const ATTR={"Japandi":["calm","light","wood","modern"],"Quiet luxury":["calm","light","gold","modern"],"Parisian":["glam","light","gold","classic"],"Royal classic":["glam","dark","gold","classic"],"Art deco":["glam","dark","gold","vintage"],"Coastal":["fresh","light","linen","modern"],"Scandinavian":["fresh","light","wood","modern"],"Boho":["cozy","earth","linen","eclectic"],"Modern minimal":["calm","dark","raw","modern"],"Mid-century":["cozy","earth","wood","vintage"],"Industrial":["bold","dark","raw","modern"],"Farmhouse":["cozy","light","wood","classic"],"Mediterranean":["fresh","earth","raw","classic"],"Maximalist":["bold","color","gold","eclectic"],"Hollywood glam":["glam","light","gold","vintage"],"Wabi-sabi":["calm","earth","raw","modern"],"Rustic cabin":["cozy","earth","wood","classic"],"Cottagecore":["cozy","light","linen","vintage"],"Moroccan":["bold","color","gold","classic"],"Tropical":["fresh","color","linen","eclectic"],"Biophilic":["fresh","earth","wood","modern"],"Hamptons":["fresh","light","linen","classic"],"Gothic romantic":["bold","dark","gold","vintage"],"Retro 70s":["bold","color","wood","vintage"],"Bauhaus":["bold","color","raw","modern"]};
 const QZ=[
@@ -797,7 +846,7 @@ function analyze(img){
  return {pal,res};
 }
 function quizResult(){return Object.keys(S).map(k=>{let sc=0;FK.forEach((f,i)=>{if(ATTR[k][i]===fs.ans[f])sc+=FW[f]});return [k,Math.round(sc/8*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,3)}
-function setTheme(k){current=k;document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderTiles();if(dlg.open)dlg.close();toast("Style set to "+k);const t=$("studio");if(t)t.scrollIntoView()}
+function setTheme(k){current=k;saveTheme();document.querySelectorAll("#styles button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===current));renderTiles();if(dlg.open)dlg.close();toast("Style set to "+k);const t=$("studio");if(t)t.scrollIntoView()}
 function resCards(){return fs.res.map(r=>`<div class="fres"><b>${r[0]}</b><span class="pc">${r[1]}%</span><div class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[r[0]].c[n]}"></i>`).join("")}</div><span class="m">${S[r[0]].mood}</span><button data-use="${r[0]}">Use this style</button></div>`).join("")}
 function renderFind(){
  $("dban").style.display="none";$("dtitle").textContent="Find your style";
@@ -887,12 +936,12 @@ $("tools").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(
 const PV={orig:null,regions:[],color:"#D8C9B1"};
 function openPaint(){
  const c=S[current].c;PV.regions=[];PV.orig=null;PV.color=c.wall;
- $("ttitle").textContent="Paint your walls";$("tsub").textContent="Upload a photo of your room, tap a wall, then try colours from your "+current+" palette.";
+ tdlg.onkeydown=null;$("ttitle").textContent="Paint your walls";$("tsub").textContent="Upload a photo of your room, tap a wall, then try colours from your "+current+" palette.";
  const cols=[...new Set([...Object.values(c),"#FFFFFF","#F2EDE3","#D9C7B0","#9AA79B","#2F3E4E"])].slice(0,18);
- $("tbody").innerHTML=`<div class="paint"><div class="pv"><label class="drop" id="pdrop"><input type="file" accept="image/*" id="pfile" hidden><b>Choose a room photo</b><span>JPG or PNG. It stays on your device.</span></label><canvas id="pcv" hidden></canvas><p class="phint" id="phint" hidden>Tap a wall to repaint it. Tap other areas to paint more.</p></div><div class="pc"><h4>Colour</h4><div class="psw" id="psw">${cols.map(h=>`<button data-c="${h}" style="background:${h}" aria-label="${h}" title="${h}"></button>`).join("")}</div><label class="rng">Custom colour<input type="color" id="pcol" value="${c.wall}"></label><label class="rng">Sensitivity (how far the paint spreads)<input type="range" id="ptol" min="10" max="80" value="36"></label><label class="rng">Strength<input type="range" id="pstr" min="30" max="100" value="100"></label><div class="pbtns"><button id="pundo">Undo</button><button id="preset">Reset</button><button id="pcmp">Hold to compare</button><button id="pdl" class="solid">Download</button></div></div></div>`;
+ $("tbody").innerHTML=`<div class="paint"><div class="pv"><label class="drop" id="pdrop"><input type="file" accept="image/*" id="pfile" hidden><b>Choose a room photo</b><span>JPG or PNG. It stays on your device.</span></label><div class="pwrap"><canvas id="pcv" hidden></canvas><canvas id="pcv0" hidden></canvas><div class="cmpH" id="cmpH" hidden></div></div><p class="phint" id="phint" hidden>Tap a wall to repaint it. Tap other areas to paint more.</p></div><div class="pc"><h4>Colour</h4><div class="psw" id="psw">${cols.map(h=>`<button data-c="${h}" style="background:${h}" aria-label="${h}" title="${h}"></button>`).join("")}</div><label class="rng">Custom colour<input type="color" id="pcol" value="${c.wall}"></label><label class="rng">Sensitivity (how far the paint spreads)<input type="range" id="ptol" min="10" max="80" value="36"></label><label class="rng">Strength<input type="range" id="pstr" min="30" max="100" value="100"></label><label class="rng" id="cmpL" hidden>Before / after<input type="range" id="pcmpr" min="0" max="100" value="0"></label><div class="pbtns"><button id="pundo">Undo</button><button id="preset">Reset</button><button id="pdl" class="solid">Download</button></div></div></div>`;
  const cv=$("pcv"),ctx=cv.getContext("2d",{willReadFrequently:true});
  $("pfile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const k=Math.min(1,960/im.width,720/im.height);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);ctx.drawImage(im,0,0,cv.width,cv.height);PV.orig=ctx.getImageData(0,0,cv.width,cv.height);PV.regions=[];cv.hidden=false;$("pdrop").hidden=true;$("phint").hidden=false};
+  im.onload=()=>{const k=Math.min(1,960/im.width,720/im.height);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);ctx.drawImage(im,0,0,cv.width,cv.height);PV.orig=ctx.getImageData(0,0,cv.width,cv.height);PV.regions=[];cv.hidden=false;$("pdrop").hidden=true;$("phint").hidden=false;const c0=$("pcv0");c0.width=cv.width;c0.height=cv.height;c0.getContext("2d").putImageData(PV.orig,0,0);c0.style.clipPath="inset(0 100% 0 0)";c0.hidden=false;$("cmpL").hidden=false;$("pcmpr").value=0};
   im.onerror=()=>toast("Could not read that image");im.src=url});
  cv.addEventListener("click",e=>{if(!PV.orig)return;const r=cv.getBoundingClientRect();
   const reg=growRegion(Math.floor((e.clientX-r.left)*cv.width/r.width),Math.floor((e.clientY-r.top)*cv.height/r.height),+$("ptol").value);PV.regions.push({mask:reg.mask,lum:reg.lum,color:PV.color});paintNow(ctx)});
@@ -902,8 +951,7 @@ function openPaint(){
  $("pstr").addEventListener("input",()=>paintNow(ctx));
  $("pundo").addEventListener("click",()=>{PV.regions.pop();paintNow(ctx)});
  $("preset").addEventListener("click",()=>{PV.regions=[];paintNow(ctx)});
- const cmp=$("pcmp"),showO=()=>{if(PV.orig)ctx.putImageData(PV.orig,0,0)};
- ["mousedown","touchstart"].forEach(ev=>cmp.addEventListener(ev,showO));["mouseup","mouseleave","touchend"].forEach(ev=>cmp.addEventListener(ev,()=>paintNow(ctx)));
+ $("pcmpr").addEventListener("input",e=>{const v=+e.target.value;$("pcv0").style.clipPath=`inset(0 ${100-v}% 0 0)`;$("cmpH").style.left=v+"%";$("cmpH").hidden=v===0});
  $("pdl").addEventListener("click",()=>{if(!PV.orig){toast("Upload a photo first");return}cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-painted-room.png";a.click()})});
 }
 function growRegion(sx,sy,tol){
@@ -930,12 +978,13 @@ function paintNow(ctx){
 /* ---------- floor plan studio ---------- */
 const FUR=[["sofa","Sofa",2.2,.95],["arm","Armchair",.85,.85],["coff","Coffee table",1.1,.6],["tv","TV unit",1.6,.4],["rug","Rug",2.4,1.7],["dtab","Dining table",1.8,.9],["chair","Chair",.45,.45],["bed","Double bed",1.6,2],["kbed","King bed",1.8,2],["side","Bedside",.45,.4],["ward","Wardrobe",1.2,.6],["desk","Desk",1.4,.7],["plant","Plant",.45,.45],["door","Door",.9,.14],["win","Window",1.2,.14]];
 const PL={w:5,l:4,items:[],sel:null,uid:1,drag:null};
+try{const j=JSON.parse(localStorage.getItem("nook.plan")||"null");if(j&&Array.isArray(j.items)){PL.w=j.w||5;PL.l=j.l||4;PL.items=j.items;PL.uid=j.uid||100}}catch(e){}
 const fdef=k=>FUR.find(f=>f[0]===k);
 const pdims=it=>{const f=fdef(it.k);return it.r%180?[f[3],f[2]]:[f[2],f[3]]};
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v)),snap=v=>Math.round(v*20)/20;
 function openPlan(){
  $("ttitle").textContent="Plan your layout";$("tsub").textContent="Set your room size, add real-size furniture and drag it into place.";
- $("tbody").innerHTML=`<div class="plan"><div class="pl-side"><div class="pl-row"><label>Width (m)<input type="number" id="plw" min="2" max="12" step=".1" value="${PL.w}"></label><label>Length (m)<input type="number" id="pll" min="2" max="12" step=".1" value="${PL.l}"></label></div><h4>Add furniture</h4><div class="pl-items" id="plitems">${FUR.map(f=>`<button data-add="${f[0]}">${f[1]}<i>${f[2]} × ${f[3]} m</i></button>`).join("")}</div><h4>Quick layouts</h4><div class="pl-pre"><button data-pre="living">Living room</button><button data-pre="bedroom">Bedroom</button><button data-pre="dining">Dining</button><button data-pre="clear">Clear</button></div><div class="pl-info" id="plinfo"></div><div class="pl-act"><button id="plrot">Rotate</button><button id="pldel">Delete</button><button id="plpng" class="solid">Download PNG</button></div></div><div class="pl-main"><svg id="plsvg" xmlns="http://www.w3.org/2000/svg"></svg></div></div>`;
+ $("tbody").innerHTML=`<div class="plan"><div class="pl-side"><div class="pl-row"><label>Width (m)<input type="number" id="plw" min="2" max="12" step=".1" value="${PL.w}"></label><label>Length (m)<input type="number" id="pll" min="2" max="12" step=".1" value="${PL.l}"></label></div><h4>Add furniture</h4><div class="pl-items" id="plitems">${FUR.map(f=>`<button data-add="${f[0]}">${f[1]}<i>${f[2]} × ${f[3]} m</i></button>`).join("")}</div><h4>Quick layouts</h4><div class="pl-pre"><button data-pre="living">Living room</button><button data-pre="bedroom">Bedroom</button><button data-pre="dining">Dining</button><button data-pre="clear">Clear</button></div><div class="pl-info" id="plinfo"></div><div class="pl-act"><button id="plrot">Rotate</button><button id="pldup">Duplicate</button><button id="pldel">Delete</button><button id="plpng" class="solid">Download PNG</button></div></div><div class="pl-main"><svg id="plsvg" xmlns="http://www.w3.org/2000/svg"></svg></div></div>`;
  const svg=$("plsvg");
  const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=p.matrixTransform(svg.getScreenCTM().inverse());return [m.x,m.y]};
  svg.addEventListener("pointerdown",e=>{const g=e.target.closest("[data-u]");if(!g){PL.sel=null;planRender();return}
@@ -944,6 +993,14 @@ function openPlan(){
   it.x=clampN(snap(p[0]+PL.drag.dx),d[0]/2,PL.w-d[0]/2);it.y=clampN(snap(p[1]+PL.drag.dy),d[1]/2,PL.l-d[1]/2);planRender()});
  svg.addEventListener("pointerup",()=>{PL.drag=null});
  const fit=()=>{PL.items.forEach(it=>{const d=pdims(it);it.x=clampN(it.x,d[0]/2,PL.w-d[0]/2);it.y=clampN(it.y,d[1]/2,PL.l-d[1]/2)})};
+ const dupe=()=>{const it=PL.items.find(i=>i.u===PL.sel);if(!it)return toast("Tap a piece first");const n={...it,u:PL.uid++,x:it.x+.3,y:it.y+.3};PL.items.push(n);PL.sel=n.u;fit();planRender()};
+ $("pldup").addEventListener("click",dupe);
+ tdlg.onkeydown=e=>{if(!$("plsvg")||/INPUT|SELECT/.test(e.target.tagName))return;const it=PL.items.find(i=>i.u===PL.sel);if(!it)return;
+  const st=e.shiftKey?.25:.05;let used=true;
+  if(e.key==="ArrowLeft")it.x-=st;else if(e.key==="ArrowRight")it.x+=st;else if(e.key==="ArrowUp")it.y-=st;else if(e.key==="ArrowDown")it.y+=st;
+  else if(e.key==="Delete"||e.key==="Backspace"){PL.items=PL.items.filter(i=>i.u!==it.u);PL.sel=null}
+  else if(e.key==="r"||e.key==="R")it.r=it.r?0:90;else if(e.key==="d"||e.key==="D")dupe();else used=false;
+  if(used){e.preventDefault();fit();planRender()}};
  $("plw").addEventListener("change",e=>{PL.w=clampN(+e.target.value||5,2,12);e.target.value=PL.w;fit();planRender()});
  $("pll").addEventListener("change",e=>{PL.l=clampN(+e.target.value||4,2,12);e.target.value=PL.l;fit();planRender()});
  $("plitems").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const it={u:PL.uid++,k:b.dataset.add,x:PL.w/2,y:PL.l/2,r:0};PL.items.push(it);PL.sel=it.u;planRender()});
@@ -984,6 +1041,7 @@ function planRender(){
  });
  svg.setAttribute("viewBox",`-.5 -.45 ${w+1} ${l+.9}`);svg.innerHTML=h;
  const fp=PL.items.filter(i=>!["rug","door","win"].includes(i.k)).reduce((a,i)=>{const d=pdims(i);return a+d[0]*d[1]},0),area=w*l;
+ try{localStorage.setItem("nook.plan",JSON.stringify({w:PL.w,l:PL.l,items:PL.items,uid:PL.uid}))}catch(e){}
  $("plinfo").innerHTML=`<b>${(area).toFixed(1)} m²</b> room · furniture covers <b>${Math.round(fp/area*100)}%</b><br>${fp/area>.4?"Quite full. Aim to leave 60% free for walking.":"Good walking space."}${hit.size?`<br><span style="color:#C0392B">${hit.size} pieces overlap. Move them apart.</span>`:""}`;
 }
 function planPng(){
@@ -993,14 +1051,51 @@ function planPng(){
   try{cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-floor-plan.png";a.click()})}catch(e){toast("Download is not available here")}};
  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(cl));
 }
-renderTiles();renderPal();
+
+document.documentElement.classList.add("js");
+function saveTheme(){try{localStorage.setItem("nook.theme",current)}catch(e){}}
+const TF={m:"all",q:""};
+const MOODS=[["all","All"],["calm","Calm"],["cozy","Cozy"],["fresh","Fresh"],["bold","Bold"],["glam","Glam"]];
+function renderChips(){$("tchips").innerHTML=MOODS.map(m=>`<button data-m="${m[0]}" aria-pressed="${TF.m===m[0]}">${m[1]}</button>`).join("")}
+function renderThemes(){
+ const q=TF.q.trim().toLowerCase();
+ const list=Object.keys(S).filter(k=>(TF.m==="all"||ATTR[k][0]===TF.m)&&(!q||(k+" "+S[k].mood).toLowerCase().includes(q)));
+ $("styles").innerHTML=list.length?list.map(k=>`<button data-s="${k}" aria-pressed="${k===current}"><span class="sw">${["wall","sofa","accent","rug","floor"].map(n=>`<i style="background:${S[k].c[n]}"></i>`).join("")}</span><b>${k}</b><span class="m">${S[k].mood}</span></button>`).join(""):'<p class="empty" style="grid-column:1/-1;padding:18px 4px">No styles match. Try another word.</p>';
+}
+$("tchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;TF.m=b.dataset.m;renderChips();renderThemes()});
+$("tq").addEventListener("input",e=>{TF.q=e.target.value;renderThemes()});
+/* sticky bar, progress, back to top */
+const hbar=$("hbar"),progi=$("progi"),topb=$("topb");let tick=false;
+function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;hbar.classList.toggle("show",y>innerHeight*.7);progi.style.width=(max>0?y/max*100:0)+"%";topb.classList.toggle("show",y>1100);tick=false}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+$("navlist2").addEventListener("click",()=>openDlg("__list"));
+$("bstyle").addEventListener("click",()=>$("studio").scrollIntoView());
+topb.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+/* scroll reveal */
+(function(){const els=[...document.querySelectorAll(".sr")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+ els.forEach(el=>io.observe(el));
+ document.querySelectorAll(".fcards .fcard,.steps>div").forEach((el,i)=>{el.style.setProperty("--i",i%3)});
+ setTimeout(()=>els.forEach(el=>el.classList.add("in")),9000);
+})();
+/* share link */
+function shareURL(){return location.href.split("#")[0]+"#d="+btoa(unescape(encodeURIComponent(JSON.stringify({t:current,p:P}))))}
+async function copyLink(){try{await navigator.clipboard.writeText(shareURL());toast("Link copied. Anyone can open your list.")}catch(e){toast("Could not copy the link")}}
+dlg.addEventListener("click",e=>{if(e.target.id==="lnk")copyLink()});
+let SHARED=false;
+(function(){if(!/^#d=/.test(location.hash))return;try{const j=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));if(j.t&&S[j.t])current=j.t;
+ if(j.p&&typeof j.p==="object"){const ok={};Object.keys(j.p).forEach(k=>{if(ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k)))ok[k]=String(j.p[k]).slice(0,40)});P=ok;savePicks()}SHARED=true;saveTheme()}catch(e){}})();
+function countUp(){document.querySelectorAll(".h2-stats b").forEach(b=>{const t=b.dataset.t||b.textContent;b.dataset.t=t;const n=parseInt(t),suf=t.replace(/[0-9]/g,""),s0=performance.now();
+ const f=now=>{const k=Math.min(1,(now-s0)/1300);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+renderChips();renderThemes();renderTiles();renderPal();onScroll();
+if(SHARED){const w=setInterval(()=>{if(!$("intro")){clearInterval(w);openDlg("__list");toast("Loaded a shared list");history.replaceState(null,"",location.pathname+location.search)}},500)}
 (function(){
   const intro=$("intro"),st=$("stage"),H=document.documentElement;
   let ended=false,timers=[];
   const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
   const rv=[...document.querySelectorAll(".rv")];
   const mark=()=>{try{sessionStorage.setItem("nook.seen","1")}catch(e){}};
-  function reveal(){rv.forEach((el,i)=>el.style.transitionDelay=(i*.12)+"s");H.classList.remove("pre");setTimeout(()=>rv.forEach(el=>el.style.transitionDelay=""),2600)}
+  function reveal(){rv.forEach((el,i)=>el.style.transitionDelay=(i*.12)+"s");H.classList.remove("pre");setTimeout(countUp,500);setTimeout(()=>rv.forEach(el=>el.style.transitionDelay=""),2600)}
   function land(fast){
     if(ended)return;ended=true;timers.forEach(clearTimeout);scrollTo(0,0);mark();
     intro.style.transitionDuration=fast?".8s":"1.4s";intro.classList.add("out");

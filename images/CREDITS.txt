@@ -116,3 +116,47 @@ images\options\wardrobe-hinged-doors.jpg - Alex Tyson (https://unsplash.com/phot
 images\options\wardrobe-open-walk-in.jpg - Chastity Cortijo (https://unsplash.com/photos/white-wooden-shelf-with-assorted-items-oOfuQYniREA) via Unsplash
 images\options\bedside-lamps-ceramic-base.jpg - Andy Bob (https://unsplash.com/photos/a-glowing-lamp-sits-next-to-a-vase-and-books--Gem15xQAE4) via Unsplash
 images\options\bedside-lamps-brass.jpg - ubeyonroad (https://unsplash.com/photos/bedside-lamp-illuminates-a-wooden-stump-table-dV-7TJl-x2Y) via Unsplash
+images\options\bedside-lamps-linen-shade.jpg - Rosemary Media (https://unsplash.com/photos/a-lamp-on-a-table--QrJeaADUBM) via Unsplash
+images\options\bedding-cotton-percale.jpg - Nika Benedictova (https://unsplash.com/photos/a-close-up-of-a-white-flower-LoNfl2iIMK0) via Unsplash
+images\options\bedding-washed-linen.jpg - Jacinta Christos (https://unsplash.com/photos/white-textile-in-close-up-photography-BDJy8J3R4GY) via Unsplash
+images\options\console-table-solid-wood.jpg - Clay Banks (https://unsplash.com/photos/cozy-living-room-with-sofas-and-television-YruTk_dHKzk) via Unsplash
+images\options\console-table-marble-top.jpg - DP Singh Bhullar (https://unsplash.com/photos/hallway-with-marble-floors-and-doors-YANVlJb8hN0) via Unsplash
+images\options\console-table-slim-metal.jpg - Ali Mkumbwa (https://unsplash.com/photos/a-green-wall-with-a-painting-on-it-mNVQyMK7lFY) via Unsplash
+images\options\mirror-arched.jpg - Kristiina Klaas (https://unsplash.com/photos/reflection-of-palm-leaves-in-a-white-ornate-mirror-fvW5UFQ_ukA) via Unsplash
+images\options\mirror-round.jpg - Suhyeon Choi (https://unsplash.com/photos/green-leafed-plant-ZUS1xCxoQCA) via Unsplash
+images\options\mirror-full-length.jpg - Inc inductgroup (https://unsplash.com/photos/woman-in-purple-dress-with-mirror-ya25MdfhwO4) via Unsplash
+images\options\shoe-storage-bench-with-shelf.jpg - Collov Home Design (https://unsplash.com/photos/brown-wooden-coffee-table-near-white-wooden-door-xJ14RuLV9zI) via Unsplash
+images\options\shoe-storage-closed-cabinet.jpg - Priscilla Du Preez 🇨🇦 (https://unsplash.com/photos/white-and-blue-shoes-in-rack-inside-room-gIk3ekcetd0) via Unsplash
+images\options\shoe-storage-open-rack.jpg - Jose Fontano (https://unsplash.com/photos/vans-shoes-lot-In7yZnoPFy8) via Unsplash
+images\options\seating-bistro-set.jpg - Omar Hakeem (https://unsplash.com/photos/outdoor-patio-with-a-colorful-table-and-two-black-chairs-E0b7NtaLT9A) via Unsplash
+images\options\seating-lounge-chairs.jpg - Benjamin Taman (https://unsplash.com/photos/contemporary-white-outdoor-seating-on-sunlit-terrace-with-palms-4udgQjVsb6c) via Unsplash
+images\options\seating-hanging-chair.jpg - Aalo Lens (https://unsplash.com/photos/modern-balcony-with-city-view-and-hanging-chair-iqGUN6GIl78) via Unsplash
+images\options\planters-terracotta.jpg - Kara Eads (https://unsplash.com/photos/green-snake-plant-on-table-nvo7jmzDDew) via Unsplash
+images\options\planters-hanging-pots.jpg - Aleksey Cherenkevich (https://unsplash.com/photos/green-plant-on-white-ceramic-pot-hyXD0-carj8) via Unsplash
+images\options\planters-tall-floor-planters.jpg - Drew Beamer (https://unsplash.com/photos/potted-dumb-cane-plant-near-furniture-ehBB9G7qbss) via Unsplash
+images\options\screens-bamboo.jpg - Denis Agati (https://unsplash.com/photos/brown-bamboo-fence-xKy_9mID07o) via Unsplash
+images\options\screens-wooden-slats.jpg - Scott Webb (https://unsplash.com/photos/two-brown-wooden-wall-decors-5xXKOWWUu7I) via Unsplash
+images\options\screens-sheer-shade.jpg - Sinjin Thomas (https://unsplash.com/photos/white-and-brown-chair-beside-brown-wooden-wall-asgkk81e4UU) via Unsplash
+images\modern-minimal\kitchen.jpg - Kam Idris (https://unsplash.com/photos/a-kitchen-with-a-table-and-chairs-3-GXEUE_sCc) via Unsplash
+images\modern-minimal\bedroom.jpg - POOJAN THANEKAR (https://unsplash.com/photos/modern-bedroom-with-wooden-accents-and-soft-lighting-u-RIsXlI8Q8) via Unsplash
+images\modern-minimal\hall.jpg - Alvaro Riestra (https://unsplash.com/photos/modern-hallway-with-decorative-wall-hangings-and-plants-BxvZD5UMskc) via Unsplash
+images\modern-minimal\balcony.jpg - izabelle wilding (https://unsplash.com/photos/two-oval-mirrors-hang-on-a-wall-near-plants-HcyFtJqiT-0) via Unsplash
+images\mid-century\dining.jpg - Point3D Commercial Imaging Ltd. (https://unsplash.com/photos/rectangular-white-table-with-chairs-jm7HYtcW2VM) via Unsplash
+images\mid-century\kitchen.jpg - roam in color (https://unsplash.com/photos/four-brown-stools-RryFk4n-vOs) via Unsplash
+images\mid-century\bedroom.jpg - Spacejoy (https://unsplash.com/photos/bedroom-with-bed-and-wall-art-XM-miHibz64) via Unsplash
+images\mid-century\hall.jpg - Clay Banks (https://unsplash.com/photos/wooden-entryway-with-staircase-and-slate-Gsb1OKFCGWw) via Unsplash
+images\mid-century\balcony.jpg - Tamara B (https://unsplash.com/photos/modern-lounge-area-with-chairs-tables-and-green-plants-NtmheMV9n_Q) via Unsplash
+images\industrial\dining.jpg - Clay Banks (https://unsplash.com/photos/a-dining-room-with-a-clock-on-the-wall-SJM99IAjWWE) via Unsplash
+images\industrial\kitchen.jpg - MAHZA D'BRATA (https://unsplash.com/photos/a-large-kitchen-with-a-large-island-in-the-middle-of-it-mSONSYarAq4) via Unsplash
+images\industrial\bedroom.jpg - Anca Luchit (https://unsplash.com/photos/red-padded-sofa-beside-window-ZS-bjjijXRc) via Unsplash
+images\industrial\hall.jpg - Jakub Żerdzicki (https://unsplash.com/photos/a-long-hallway-with-white-walls-and-a-black-ceiling-t3XjTc1zTLQ) via Unsplash
+images\industrial\balcony.jpg - Irsyad Rifqi (https://unsplash.com/photos/black-metal-railing-by-window-2Ke1WG3FLeA) via Unsplash
+images\farmhouse\dining.jpg - Clay Banks (https://unsplash.com/photos/a-kitchen-with-a-table-and-chairs-in-it-gbplWlQZMco) via Unsplash
+images\farmhouse\kitchen.jpg - Clay Banks (https://unsplash.com/photos/a-kitchen-with-a-clock-on-the-wall-YcbgAwf7mkc) via Unsplash
+images\farmhouse\bedroom.jpg - Clay Banks (https://unsplash.com/photos/spacious-bedroom-with-large-bed-and-cozy-seating-area-UrvtBb0-YEw) via Unsplash
+images\farmhouse\hall.jpg - Jonathan Cosens Photography (https://unsplash.com/photos/hallway-with-a-door-piano-and-artwork-TlYJlUWYi2M) via Unsplash
+images\farmhouse\balcony.jpg - Caroline Badran (https://unsplash.com/photos/wooden-chairs-on-balcony-overlooking-green-hills-at-sunset-mhmgOGLql8Q) via Unsplash
+images\mediterranean\dining.jpg - Clay Banks (https://unsplash.com/photos/dining-room-with-rustic-wooden-table-and-chairs-lGWmTzCyEB8) via Unsplash
+images\mediterranean\kitchen.jpg - Frames For Your Heart (https://unsplash.com/photos/brown-wooden-kitchen-cabinet-JDBVXignFdA) via Unsplash
+images\mediterranean\bedroom.jpg - Monideepa ♾️ Gupta (https://unsplash.com/photos/three-wooden-wall-hangings-above-a-bed-g-pXJbjb6GM) via Unsplash
+images\mediterranean\hall.jpg - Art Institute of Chicago (https://unsplash.com/photos/a-hallway-with-a-staircase-and-two-chairs-gky_jZNw0_E) via Unsplash
