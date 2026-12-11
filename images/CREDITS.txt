@@ -160,3 +160,55 @@ images\mediterranean\dining.jpg - Clay Banks (https://unsplash.com/photos/dining
 images\mediterranean\kitchen.jpg - Frames For Your Heart (https://unsplash.com/photos/brown-wooden-kitchen-cabinet-JDBVXignFdA) via Unsplash
 images\mediterranean\bedroom.jpg - Monideepa ♾️ Gupta (https://unsplash.com/photos/three-wooden-wall-hangings-above-a-bed-g-pXJbjb6GM) via Unsplash
 images\mediterranean\hall.jpg - Art Institute of Chicago (https://unsplash.com/photos/a-hallway-with-a-staircase-and-two-chairs-gky_jZNw0_E) via Unsplash
+images\mediterranean\balcony.jpg - Lucas de Moura (https://unsplash.com/photos/a-hammock-hanging-from-a-window-next-to-a-potted-plant-OSH31Pe9ocY) via Unsplash
+images\maximalist\dining.jpg - Thamy N. (https://unsplash.com/photos/whimsical-green-cafe-interior-with-eclectic-decor-4dpyu39QivA) via Unsplash
+images\maximalist\kitchen.jpg - Faris Mohammed (https://unsplash.com/photos/rustic-kitchen-with-checkered-tablecloth-and-brick-walls-PybabIlP3cw) via Unsplash
+images\maximalist\bedroom.jpg - Baubauwall Wallpapers (https://unsplash.com/photos/a-dining-room-with-a-table-and-chairs-DrLAEE-r2Xo) via Unsplash
+images\maximalist\hall.jpg - Héctor J. Rivas (https://unsplash.com/photos/colorful-graffiti-art-adorns-a-hallway-with-stairs-EXFUvfiw7K4) via Unsplash
+images\hollywood-glam\kitchen.jpg - Brian Zajac (https://unsplash.com/photos/a-kitchen-with-a-center-island-and-a-sink-ynVu56fpbN8) via Unsplash
+images\hollywood-glam\hall.jpg - Алан Албегов (https://unsplash.com/photos/a-bathroom-with-a-large-mirror-and-a-black-door-YP1kUv0rUzA) via Unsplash
+images\hollywood-glam\balcony.jpg - Andrew Willoughby (https://unsplash.com/photos/a-woman-standing-on-a-balcony-overlooking-a-city-Ac5dboUr8mo) via Unsplash
+images\wabi-sabi\kitchen.jpg - Amy Harrison (https://unsplash.com/photos/a-picture-of-a-bird-and-a-bowl-on-a-table-VEnwUhl8Vx4) via Unsplash
+images\wabi-sabi\bedroom.jpg - Margo Evardson (https://unsplash.com/photos/dried-grass-in-a-wooden-vase-on-a-bedside-table-NRLYAOmqd_c) via Unsplash
+images\wabi-sabi\hall.jpg - sangsang pic (https://unsplash.com/photos/a-room-with-a-door-and-a-vase-on-the-floor-spfvuncKgV8) via Unsplash
+images\rustic-cabin\dining.jpg - Rohit Tandon (https://unsplash.com/photos/a-dining-room-table-set-with-place-settings-and-candles-OyH-ig78YO8) via Unsplash
+images\rustic-cabin\kitchen.jpg - Clay Banks (https://unsplash.com/photos/a-wooden-table-and-chairs-in-a-room-Uoh1UV2cAEs) via Unsplash
+images\rustic-cabin\bedroom.jpg - Clay Banks (https://unsplash.com/photos/a-bedroom-with-two-beds-and-a-desk-rP0OTFdVaak) via Unsplash
+images\rustic-cabin\hall.jpg - Annie Spratt (https://unsplash.com/photos/hallway-with-staircase-mirror-and-cabinet-ajueN_8Yxm4) via Unsplash
+images\rustic-cabin\balcony.jpg - Clay Banks (https://unsplash.com/photos/cozy-bedroom-with-wood-paneled-walls-and-a-view-0v7DOW9cT_o) via Unsplash
+images\cottagecore\dining.jpg - Clay Banks (https://unsplash.com/photos/a-dining-room-with-a-wooden-table-and-a-chandelier-KLPARZr59Vs) via Unsplash
+images\cottagecore\kitchen.jpg - Clay Banks (https://unsplash.com/photos/cozy-kitchen-scene-with-sink-shelf-and-groceries-rLQwcbZjrcU) via Unsplash
+images\cottagecore\bedroom.jpg - Clay Banks (https://unsplash.com/photos/a-cozy-bedroom-has-drinks-on-a-table-ghN8sI7MDpM) via Unsplash
+images\cottagecore\hall.jpg - Clay Banks (https://unsplash.com/photos/cozy-living-room-with-elegant-furniture-and-decor-AO6BYTEnlMo) via Unsplash
+images\moroccan\dining.jpg - sour moha (https://unsplash.com/photos/a-table-with-food-on-it-4Tgjeh1fWCc) via Unsplash
+images\moroccan\kitchen.jpg - Oleksandr Kurchev (https://unsplash.com/photos/kitchen-filled-with-cooking-pans-and-kitchen-utensils-9gtiGV76NnM) via Unsplash
+images\moroccan\bedroom.jpg - Samuel Mwamburi (https://unsplash.com/photos/a-balcony-with-a-bench-and-a-potted-plant-31t_7irv6DQ) via Unsplash
+images\moroccan\hall.jpg - Maud Bocquillod (https://unsplash.com/photos/beige-concrete-house-interior-m5FmplkcMeM) via Unsplash
+images\moroccan\balcony.jpg - Zhen Yao (https://unsplash.com/photos/ornate-balcony-with-tiled-panels-and-wooden-door-UM63ZQHOdLY) via Unsplash
+images\tropical\dining.jpg - Spacejoy (https://unsplash.com/photos/green-and-white-wooden-dining-table-and-chairs-AAy5l4-oFuw) via Unsplash
+images\tropical\kitchen.jpg - Sanju Pandita (https://unsplash.com/photos/a-kitchen-with-a-wooden-table-surrounded-by-chairs-_yynzKwlZOw) via Unsplash
+images\tropical\bedroom.jpg - Hemant Kanojiya (https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-ceiling-fan-gFq5pVpXzf8) via Unsplash
+images\tropical\hall.jpg - Luis Redondo (https://unsplash.com/photos/modern-and-luxurious-shower-room-with-tropical-plants-zC0vac1R3vc) via Unsplash
+images\tropical\balcony.jpg - Sebastian Schuster (https://unsplash.com/photos/balcony-with-chair-table-and-potted-palm-tree-kXzc-NFwquY) via Unsplash
+images\biophilic\dining.jpg - Evgenii Dzhivelikian (https://unsplash.com/photos/modern-restaurant-interior-with-green-wall-art-and-warm-lights-VWRnaRn4fSQ) via Unsplash
+images\biophilic\kitchen.jpg - Christian Mackie (https://unsplash.com/photos/grey-pendant-lamp-SxBca4GcC9k) via Unsplash
+images\biophilic\bedroom.jpg - Luisa Brimble (https://unsplash.com/photos/a-bedroom-with-a-bed-plants-and-a-picture-on-the-wall-free3W2D_Ms) via Unsplash
+images\biophilic\hall.jpg - jason hu (https://unsplash.com/photos/hallway-with-white-walls-and-painting-BI3EB22Wwng) via Unsplash
+images\hamptons\dining.jpg - Rebecca Chandler (https://unsplash.com/photos/a-dining-room-table-with-chairs-around-it-fE3kcMhB1oc) via Unsplash
+images\hamptons\kitchen.jpg - Cameron Smith (https://unsplash.com/photos/white-wooden-kitchen-cabinet-near-white-wooden-door-3gMTVySU4rs) via Unsplash
+images\hamptons\bedroom.jpg - Point3D Commercial Imaging Ltd. (https://unsplash.com/photos/white-and-gray-bed-linen-JHidVK7VclY) via Unsplash
+images\hamptons\hall.jpg - Alex Tyson (https://unsplash.com/photos/a-vase-with-a-plant-in-it-sitting-on-a-shelf-TL9YqViWnTM) via Unsplash
+images\gothic-romantic\dining.jpg - Patrick Pahlke (https://unsplash.com/photos/a-dining-room-table-is-set-with-wine-glasses-and-place-settings-bj3fW8xuZ28) via Unsplash
+images\gothic-romantic\kitchen.jpg - Darren Ahmed Arceo (https://unsplash.com/photos/a-dining-room-with-a-table-and-chairs-jqyXMfuCBqs) via Unsplash
+images\gothic-romantic\bedroom.jpg - Jp Valery (https://unsplash.com/photos/table-lamp-turned-on-near-bed-DE9MM2voqKc) via Unsplash
+images\gothic-romantic\hall.jpg - Franco Debartolo (https://unsplash.com/photos/modern-entryway-with-console-table-and-mirror-O-8VMFGgG_A) via Unsplash
+images\gothic-romantic\balcony.jpg - Mạnh Ngô (https://unsplash.com/photos/warm-sunlight-enters-a-dark-room-through-an-open-balcony-7X-Cw-5WN9Q) via Unsplash
+images\retro-70s\dining.jpg - Minha Baek (https://unsplash.com/photos/brown-wooden-table-with-chairs-HaU6PimvBQw) via Unsplash
+images\retro-70s\kitchen.jpg - Bruno Vega (https://unsplash.com/photos/a-kitchen-with-a-checkered-floor-and-a-stove-top-oven-qvfxNLa5EE0) via Unsplash
+images\retro-70s\bedroom.jpg - POOJAN THANEKAR (https://unsplash.com/photos/cozy-bedroom-with-artistic-decoration-and-plants--H9PHALS2xU) via Unsplash
+images\retro-70s\hall.jpg - Clay Banks (https://unsplash.com/photos/wooden-staircase-in-mid-century-home-XV3lz-JmdEI) via Unsplash
+images\retro-70s\balcony.jpg - Budi Puspa Wijaya (https://unsplash.com/photos/a-couple-of-chairs-sitting-on-top-of-a-balcony-3Xw3fAIVFQQ) via Unsplash
+images\bauhaus\kitchen.jpg - Clay Banks (https://unsplash.com/photos/a-kitchen-with-a-stove-top-oven-next-to-a-window-4zlQ3CCoIyo) via Unsplash
+images\bauhaus\bedroom.jpg - D5 Render (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window--_eNaluvWv0) via Unsplash
+images\bauhaus\hall.jpg - Alex Tyson (https://unsplash.com/photos/a-room-with-a-shelf-with-vases-on-it-ve7QWfG4cHM) via Unsplash
+images\bauhaus\balcony.jpg - Johnny Ho (https://unsplash.com/photos/two-chairs-and-table-overlook-ocean-view-J24R8RLPj1A) via Unsplash
