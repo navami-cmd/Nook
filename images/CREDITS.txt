@@ -212,3 +212,27 @@ images\bauhaus\kitchen.jpg - Clay Banks (https://unsplash.com/photos/a-kitchen-w
 images\bauhaus\bedroom.jpg - D5 Render (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window--_eNaluvWv0) via Unsplash
 images\bauhaus\hall.jpg - Alex Tyson (https://unsplash.com/photos/a-room-with-a-shelf-with-vases-on-it-ve7QWfG4cHM) via Unsplash
 images\bauhaus\balcony.jpg - Johnny Ho (https://unsplash.com/photos/two-chairs-and-table-overlook-ocean-view-J24R8RLPj1A) via Unsplash
+images\options\curtains-eyelet.jpg - Deconovo (https://unsplash.com/photos/white-throw-pillow-on-white-couch-uKBSq6O1BMw) via Unsplash
+images\options\curtains-double-layer.jpg - J Shim (https://unsplash.com/photos/white-window-curtain-during-daytime-UHhlWF-hVE4) via Unsplash
+images\options\curtains-roman-shade.jpg - Franco Debartolo (https://unsplash.com/photos/a-cozy-bedroom-with-a-queen-size-bed-and-window-xbgq_lL7lzI) via Unsplash
+images\options\curtains-roller-blind.jpg - Babak Eshaghian (https://unsplash.com/photos/venetian-blind-mechanism-with-exposed-wiring-3x9Vh9igdZE) via Unsplash
+images\options\curtains-wooden-blinds.jpg - Mike Cox (https://unsplash.com/photos/white-and-black-striped-window-curtain-JXZ3bA_qLM4) via Unsplash
+images\options\sofa-chesterfield.jpg - Hal Gatewood (https://unsplash.com/photos/brown-leather-chesterfield-sofa-Vfml26Iy4mI) via Unsplash
+images\options\sofa-boucl.jpg - Clay Banks (https://unsplash.com/photos/cozy-living-room-with-brick-fireplace-PN8bxi3zZ_4) via Unsplash
+images\options\sofa-leather.jpg - Tarik Haiga (https://unsplash.com/photos/brown-leather-sofa-P7Zb-sF62x0) via Unsplash
+images\options\sofa-modular.jpg - mk. s (https://unsplash.com/photos/a-couch-with-a-coffee-table-and-a-vase-with-flowers-on-it-OnKP7oGZbaY) via Unsplash
+images\options\sofa-loveseat.jpg - Spacejoy (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-fire-place-EVjqpcn79AM) via Unsplash
+images\options\sofa-sofa-bed.jpg - Rakib Khan (https://unsplash.com/photos/hotel-room-with-sofa-and-chairs-aFtZj8nDPho) via Unsplash
+images\options\accent-chair-wingback.jpg - Boitumelo (https://unsplash.com/photos/a-red-leather-chair-sitting-in-a-living-room-7epWmeTPIiU) via Unsplash
+images\options\accent-chair-barrel.jpg - Donald Teel (https://unsplash.com/photos/outdoor-dining-tables-and-chairs-on-brick-patio-oc4XWKM9UPI) via Unsplash
+images\options\accent-chair-lounge-chair.jpg - Jason Wang (https://unsplash.com/photos/grey-armchair-in-dark-green-room-NxAwryAbtIw) via Unsplash
+images\options\accent-chair-swivel.jpg - Bhautik Patel (https://unsplash.com/photos/a-modern-orange-armchair-on-a-dark-background-WjCNfeMdtu0) via Unsplash
+images\options\accent-chair-rattan.jpg - Franco Debartolo (https://unsplash.com/photos/living-room-with-marble-fireplace-rbxEN33wzik) via Unsplash
+images\options\accent-chair-slipper-chair.jpg - Oscar Yap (https://unsplash.com/photos/a-group-of-three-chairs-sitting-next-to-each-other-zPkyHp1-m0s) via Unsplash
+images\options\coffee-table-glass-top.jpg - Nam Quach (https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-wooden-table-Ct2cfPKSnTQ) via Unsplash
+images\options\coffee-table-rattan.jpg - taufiq triadi (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-fire-place-qDXEyuRuZbs) via Unsplash
+images\options\coffee-table-metal-frame.jpg - Matt Hoffman (https://unsplash.com/photos/brown-wooden-surface-close-up-photography-BzLu0Za4_hs) via Unsplash
+images\options\coffee-table-stone-slab.jpg - Caroline Badran (https://unsplash.com/photos/dirty-dishes-and-coffee-cups-on-a-stylish-table-zYL32-TbqVA) via Unsplash
+images\options\tv-unit-floating.jpg - Wemax Projectors (https://unsplash.com/photos/a-room-with-a-tv-and-shelves-UZfddycAnDE) via Unsplash
+images\options\tv-unit-low-media-console.jpg - Spacejoy (https://unsplash.com/photos/white-and-gray-sofa-chair-near-window-Kh4tedFdHz4) via Unsplash
+images\options\tv-unit-wall-unit.jpg - nuddle (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-flat-screen-tv-GcSQT8UFP7s) via Unsplash
