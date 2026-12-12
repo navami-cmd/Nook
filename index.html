@@ -435,6 +435,71 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .h2-lily img{transition:opacity 1.4s ease .5s}
 .h2-lily svg{transition:opacity 1.4s ease .7s}
 html.pre .h2-lily img,html.pre .h2-lily svg{opacity:0}
+
+.psamp{margin-top:16px;font-size:13px;color:var(--muted)}
+.psamp>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.psamp button{width:96px;height:66px;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer;background:#eee;transition:transform .25s,border-color .25s}
+.psamp button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.psamp img{width:100%;height:100%;object-fit:cover;display:block}
+.arch{position:relative;margin:2px 0 20px;padding:26px 24px;border-radius:20px;text-align:center;color:#F4ECE0;border:1px solid rgba(201,166,107,.7);background:radial-gradient(ellipse at 50% 0%,#4A121C 0%,#240305 70%)}
+.arch .kk{display:block;font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#C9A66B;margin-bottom:12px}
+.arch h4{font:italic 400 clamp(30px,4vw,42px)/1.1 var(--serif);margin:0 0 8px;color:#F4ECE0}
+.arch p{margin:0 auto 12px;max-width:30em;color:#D3C4AD;font-size:15px}
+.arch .st{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#E3C48A}
+
+::selection{background:#C9A66B;color:#1a0508}
+html{scrollbar-width:thin;scrollbar-color:#B08D4F #EFE8DC}
+h1,h2,.sub,.lede{text-wrap:balance}
+.cue{position:absolute;left:50%;bottom:26px;width:24px;height:40px;border:1px solid rgba(244,236,224,.5);border-radius:14px;transform:translateX(-50%);opacity:.85}
+.cue i{position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:2px;background:#C9A66B;transform:translateX(-50%);animation:cue 1.9s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+/* studio panel */
+.studio{padding:30px clamp(12px,3vw,40px) 0}
+.st-in{max-width:1240px;padding:clamp(24px,4vw,52px);background:rgba(255,253,250,.6);border:1px solid rgba(176,141,79,.28);border-radius:34px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 36px 80px -56px rgba(58,15,22,.55)}
+.st-themes{top:84px}
+.st-themes .themes{max-height:min(60vh,540px)}
+.themes button{position:relative}
+.themes button[aria-pressed="true"]::after{content:'\2713';position:absolute;top:9px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* dark tools band */
+#tools{max-width:none;margin:90px clamp(10px,2vw,28px) 0;padding:96px clamp(20px,5vw,48px) 100px;border-radius:44px;position:relative;overflow:hidden;color:#F4ECE0;background:radial-gradient(ellipse at 82% 0%,#4A121C 0%,#240305 55%,#150001 100%)}
+#tools::before{content:'';position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#tools>*{position:relative;max-width:1100px;margin-left:auto;margin-right:auto}
+#tools .th2{color:#F4ECE0}#tools .sub{color:#CDBB9D}
+#tools .tcards .fcard{background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(201,166,107,.42);box-shadow:none}
+#tools .tcards .fcard:hover{background:rgba(255,255,255,.09);border-color:#C9A66B;box-shadow:0 28px 54px -28px rgba(0,0,0,.85)}
+/* dialogs */
+dialog{border-radius:30px;border:1px solid rgba(201,166,107,.4);box-shadow:0 44px 120px -34px rgba(20,0,4,.65)}
+dialog::backdrop{background:rgba(24,2,8,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dhead{padding:30px 32px 4px}.thead{padding:30px 32px 8px}
+.dhead h3,.thead h3{font-size:clamp(30px,3.6vw,40px);text-transform:none}
+.dhead h3::after,.thead h3::after{content:'';display:block;width:46px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--gold),transparent)}
+.dsub{padding:10px 32px 16px!important}
+.item{padding:20px 32px 4px}
+.dfoot{padding:16px 32px}
+#tbody{padding:8px 32px 32px}
+.o{border-radius:18px}
+.o:hover{box-shadow:0 16px 30px -20px rgba(58,15,22,.55);transform:translateY(-2px)}
+.o,.themes button{transition:border-color .25s,box-shadow .25s,transform .3s cubic-bezier(.2,.7,.2,1)}
+.fres,.lrow{transition:background .25s}
+/* tiles */
+.tiles .tile{box-shadow:0 18px 36px -22px rgba(30,6,12,.7)}
+.tile .nm{text-shadow:0 2px 14px rgba(20,4,8,.45);font-size:clamp(18px,2.2vw,28px)}
+/* footer nav */
+.fnav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.fnav a{font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#C9A66B;padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .25s,color .25s}
+.fnav a:hover{border-color:rgba(201,166,107,.7);color:#E3C48A}
+@media (max-width:1000px){.st-themes{top:auto}.st-in{padding:22px}#tools{border-radius:32px;padding:72px 20px 76px}}
+
+.st-note{margin-top:18px;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.62);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;text-align:left}
+.sn-pal{display:grid;grid-template-columns:repeat(3,46px);gap:9px}
+.sn-pal button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.14);cursor:pointer;padding:0;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.sn-pal button:hover{transform:scale(1.12);box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.sn-txt .kk{display:block;font:italic 400 26px/1.15 var(--serif);color:var(--ink);margin-bottom:4px}
+.sn-txt p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.sn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sn-chips span{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.75);font:500 11px/1.3 var(--sans);letter-spacing:.02em;color:var(--muted)}
+.sn-chips b{margin-left:6px;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.st-note{grid-template-columns:1fr}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}section.detail{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -473,11 +538,12 @@ html.pre .h2-lily img,html.pre .h2-lily svg{opacity:0}
         <p class="kick rv">Home styling studio</p>
         <h1 class="rv">Design a home that <em>feels like you.</em></h1>
         <p class="lede rv">Pick a style, walk through every room and choose each piece. Your favourites gather into one list to take shopping.</p>
-        <div class="h2-cta rv"><a class="btn" href="#studio">Start designing</a><a class="btn ghost" href="#how">How it works</a></div>
+        <div class="h2-cta rv"><a class="btn" href="#find" id="heroQuiz">Find my style &middot; 30 sec</a><a class="btn ghost" href="#studio">Browse styles</a></div>
         <ul class="h2-stats rv"><li><b>6</b>rooms</li><li><b>25</b>styles</li><li><b>70+</b>pieces</li></ul>
       </div>
       <div class="h2-art"><div class="h2-lily"><img src="lily-dark.jpg" alt=""><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/></svg></div></div>
     </div>
+    <a class="cue" href="#find" aria-label="Scroll down"><i></i></a>
   </section>
   <section class="sec" id="find">
     <p class="kick sr">Not sure where to start?</p>
@@ -500,6 +566,7 @@ html.pre .h2-lily img,html.pre .h2-lily svg{opacity:0}
       <div class="st-rooms" id="rooms-h">
         <div class="st-head sr"><p class="kick">Your rooms in</p><h2 class="th2" id="curName">Japandi</h2><p class="sub" id="curMood"></p></div>
         <div class="tiles sr" id="tiles"></div>
+        <div class="st-note sr" id="stnote"></div>
       </div>
     </div>
   </section>
@@ -524,7 +591,7 @@ html.pre .h2-lily img,html.pre .h2-lily svg{opacity:0}
   </section>
 </main>
 
-<footer><img class="fseal" src="lily-seal.jpg" alt=""><span class="fb">Nook.</span><span class="fn">Colours are starting points. Test swatches in your own light before you buy.</span><a class="fr" href="?intro">Replay intro</a></footer>
+<footer><img class="fseal" src="lily-seal.jpg" alt=""><span class="fb">Nook.</span><span class="fn">Colours are starting points. Test swatches in your own light before you buy.</span><nav class="fnav"><a href="#find">Find my style</a><a href="#studio">Rooms</a><a href="#tools">Tools</a><a href="?intro">Replay intro</a></nav></footer>
 <dialog id="tdlg" class="tool" aria-labelledby="ttitle">
   <div class="dtop"><button class="close" id="tclose" aria-label="Close">&times;</button></div>
   <div class="thead"><h3 id="ttitle"></h3><p class="dsub" id="tsub" style="padding:4px 0 0"></p></div>
@@ -783,13 +850,16 @@ const ICON={
  "hall":'<path d="M20 50V26a12 12 0 0 1 24 0v24z"/><path d="M26 50V28a6 6 0 0 1 12 0v22"/><path d="M12 50h40M16 50v8M48 50v8"/>',
  "balcony":'<path d="M8 32h48M8 54h48M14 32v22M26 32v22M38 32v22M50 32v22"/><path d="M32 22c-8-2-12-8-10-14 8 0 12 6 10 14zM32 22c8-2 12-8 10-14-8 0-12 6-10 14z"/>'
 };
-const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background-image:url(bg.jpg),radial-gradient(circle at 20% 10%,${shade(c.wall,-30)}99,transparent 60%),linear-gradient(160deg,${shade(c.floor,-4)} 0%,${shade(c.floor,-34)} 55%,${shade(c.floor,-58)} 100%);background-size:cover,auto,auto;background-position:${(k.length*29)%100}% ${(k.charCodeAt(0)*7)%100}%,0 0,0 0;background-blend-mode:multiply,normal,normal"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg></div>`;
+const cap=t=>t.replace(/\b\w/g,ch=>ch.toUpperCase());
+const deep=h=>{const [r,g,b]=hex2rgb(h),l=.299*r+.587*g+.114*b,k=l>105?105/l:1;return `rgb(${Math.round(r*k)},${Math.round(g*k)},${Math.round(b*k)})`};
+const tone=(k,c)=>USE_DRAWINGS?scene(k,c):`<div class="tone" style="background-image:url(bg.jpg),radial-gradient(circle at 18% 8%,rgba(255,255,255,.3),transparent 55%),linear-gradient(145deg,${deep(c.sofa)} 0%,${deep(c.floor)} 52%,${deep(c.accent)} 100%);background-size:cover,auto,auto;background-position:${(k.length*29)%100}% ${(k.charCodeAt(0)*7)%100}%,0 0,0 0;background-blend-mode:multiply,normal,normal"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg></div>`;
 const ph=k=>`<img class="ph" src="images/${sl(current)}/${sl(k)}.jpg" data-t="1" data-g="images/${sl(k)}.jpg" alt="" onload="this.classList.add('on')" onerror="phErr(this)">`;
 const oi_=(it,n)=>`<img class="op" src="images/options/${sl(vkey(it))}-${sl(n)}.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()">`;
 function renderTiles(){
  const c=S[current].c;
  $("tiles").innerHTML=ROOMS.map(r=>{const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length,t=r[2].length;return `<button class="tile" data-r="${r[0]}" aria-label="${r[0]}, ${n} of ${t} chosen"><span class="sc">${tone(r[0],c)}</span>${ph(r[0])}<span class="bd${n===t?" done":""}">${n===t?"&#10003; done":n+" / "+t}</span><span class="nm">${r[0].replace(/\b\w/g,ch=>ch.toUpperCase())}</span></button>`}).join("");
  $("navn").textContent=nPicks();$("navn2").textContent=nPicks();
+ {const a=ARCH[current];$("stnote").innerHTML=`<div class="sn-pal">${["wall","sofa","accent","rug","floor","plant"].map(k=>`<button type="button" data-hex="${c[k]}" style="background:${c[k]}" aria-label="Copy ${c[k].toUpperCase()}" title="Copy ${c[k].toUpperCase()}"></button>`).join("")}</div><div class="sn-txt"><span class="kk">${a[0]}</span><p>${a[1]}</p><div class="sn-chips">${REC_ITEMS.map((it,i)=>`<span>${it}<b>${REC[current][i]}</b></span>`).join("")}</div></div>`}
  $("curName").textContent=current;$("curMood").textContent=S[current].mood;$("bname").textContent=current;
 }
 function renderPal(){}
@@ -803,7 +873,7 @@ function renderDlg(){
   $("dbody").innerHTML=`<div class="item">${rows||'<p class="empty">Nothing here yet. Open a room and tap the options you like.</p>'}${budgetHTML()}</div>`;
   $("dfoot").innerHTML=`<span>${nPicks()} picked</span><div style="display:flex;gap:8px"><button class="ghost" id="clr">Clear all</button><button class="ghost" id="cpy">Copy list</button><button class="ghost" id="lnk">Copy link</button><button id="card">Style card</button></div>`;return}
  const r=ROOMS.find(x=>x[0]===view);
- $("dtitle").textContent=r[0];$("dban").style.display="block";$("dban").innerHTML=tone(r[0],c)+ph(r[0]);$("dsub").textContent="Tap the options you like. Pieces marked Suggested fit your "+current+" style.";
+ $("dtitle").textContent=cap(r[0]);$("dban").style.display="block";$("dban").innerHTML=tone(r[0],c)+ph(r[0]);$("dsub").textContent="Tap the options you like. Pieces marked Suggested fit your "+current+" style.";
  $("dbody").innerHTML=r[2].map((x,ii)=>{const key=r[0]+"|"+x[0];return `<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p><div class="optgrid">${opts(x[0]).map((o,oi)=>`<button class="o${P[key]===o.n?" sel":""}" data-k="${key}" data-n="${o.n}">${recFor(x[0])===o.n?'<span class="rec">Suggested</span>':""}${o.art?`<div class="art">${o.art(c)}${oi_(x[0],o.n)}</div>`:`<div class="sw" style="background-image:url(bg.jpg),linear-gradient(135deg,${shade(pool[(ii+oi)%6],-26)},${shade(pool[(ii+oi+2)%6],-52)});background-size:cover;background-position:${(oi*37+ii*19)%100}% ${(ii*23+oi*41)%100}%;background-blend-mode:multiply"><span></span>${oi_(x[0],o.n)}</div>`}<b>${o.n}</b><span class="d">${o.b}</span></button>`).join("")}</div></div>`}).join("");
  const n=r[2].filter(x=>P[r[0]+"|"+x[0]]).length;
  $("dfoot").innerHTML=`<span>${n} of ${r[2].length} chosen</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="sug">Use ${current} picks</button><button id="gol">View my list</button></div>`;
@@ -860,7 +930,7 @@ function renderFind(){
  if(fs.step==="quiz"){const q=QZ[fs.q];sub=`Question ${fs.q+1} of ${QZ.length}`;
   body=`<div class="item" style="border:0"><div class="fprog"><i style="width:${fs.q/QZ.length*100}%"></i></div><h4 class="fq">${q[0]}</h4><div class="qgrid">${q[2].map(o=>`<button class="qopt" data-qa="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;foot=`<span></span><button class="ghost" data-f="home">Back</button>`}
  if(fs.step==="result"){sub="Your closest styles";
-  body=`<div class="item" style="border:0">${fs.img?`<div class="fphoto"><img src="${fs.img}" alt=""><div><div class="m" style="font-size:13px;color:var(--muted);margin-bottom:8px">Colours we found</div><div class="fpal">${fs.pal.map(c=>`<i style="background:${rgbs(c)}"></i>`).join("")}</div></div></div>`:""}${resCards()}</div>`;foot=`<span></span><button class="ghost" data-f="home">Start over</button>`}
+  body=`<div class="item" style="border:0">${archBlock()}${fs.img?`<div class="fphoto"><img src="${fs.img}" alt=""><div><div class="m" style="font-size:13px;color:var(--muted);margin-bottom:8px">Colours we found</div><div class="fpal">${fs.pal.map(c=>`<i style="background:${rgbs(c)}"></i>`).join("")}</div></div></div>`:""}${resCards()}</div>`;foot=`<button class="ghost" data-f="home">Start over</button><button id="shr">Share my result</button>`}
  $("dsub").textContent=sub;$("dbody").innerHTML=body;$("dfoot").innerHTML=foot;$("dfoot").style.display=foot?"flex":"none";
 }
 dlg.addEventListener("click",e=>{
@@ -940,11 +1010,12 @@ function openPaint(){
  const c=S[current].c;PV.regions=[];PV.orig=null;PV.color=c.wall;
  tdlg.onkeydown=null;$("ttitle").textContent="Paint your walls";$("tsub").textContent="Upload a photo of your room, tap a wall, then try colours from your "+current+" palette.";
  const cols=[...new Set([...Object.values(c),"#FFFFFF","#F2EDE3","#D9C7B0","#9AA79B","#2F3E4E"])].slice(0,18);
- $("tbody").innerHTML=`<div class="paint"><div class="pv"><label class="drop" id="pdrop"><input type="file" accept="image/*" id="pfile" hidden><b>Choose a room photo</b><span>JPG or PNG. It stays on your device.</span></label><div class="pwrap"><canvas id="pcv" hidden></canvas><canvas id="pcv0" hidden></canvas><div class="cmpH" id="cmpH" hidden></div></div><p class="phint" id="phint" hidden>Tap a wall to repaint it. Tap other areas to paint more.</p></div><div class="pc"><h4>Colour</h4><div class="psw" id="psw">${cols.map(h=>`<button data-c="${h}" style="background:${h}" aria-label="${h}" title="${h}"></button>`).join("")}</div><label class="rng">Custom colour<input type="color" id="pcol" value="${c.wall}"></label><label class="rng">Sensitivity (how far the paint spreads)<input type="range" id="ptol" min="10" max="80" value="36"></label><label class="rng">Strength<input type="range" id="pstr" min="30" max="100" value="100"></label><label class="rng" id="cmpL" hidden>Before / after<input type="range" id="pcmpr" min="0" max="100" value="0"></label><div class="pbtns"><button id="pundo">Undo</button><button id="preset">Reset</button><button id="pdl" class="solid">Download</button></div></div></div>`;
+ $("tbody").innerHTML=`<div class="paint"><div class="pv"><label class="drop" id="pdrop"><input type="file" accept="image/*" id="pfile" hidden><b>Choose a room photo</b><span>JPG or PNG. It stays on your device.</span></label><div class="psamp" id="psamp"><span>Or try a sample room</span><div>${["living-room","dining","kitchen","bedroom","hall","balcony"].map(r=>`<button type="button" data-sample="images/${r}.jpg" aria-label="${r}"><img src="images/${r}.jpg" alt="" onerror="this.parentNode.remove()"></button>`).join("")}</div></div><div class="pwrap"><canvas id="pcv" hidden></canvas><canvas id="pcv0" hidden></canvas><div class="cmpH" id="cmpH" hidden></div></div><p class="phint" id="phint" hidden>Tap a wall to repaint it. Tap other areas to paint more.</p></div><div class="pc"><h4>Colour</h4><div class="psw" id="psw">${cols.map(h=>`<button data-c="${h}" style="background:${h}" aria-label="${h}" title="${h}"></button>`).join("")}</div><label class="rng">Custom colour<input type="color" id="pcol" value="${c.wall}"></label><label class="rng">Sensitivity (how far the paint spreads)<input type="range" id="ptol" min="10" max="80" value="36"></label><label class="rng">Strength<input type="range" id="pstr" min="30" max="100" value="100"></label><label class="rng" id="cmpL" hidden>Before / after<input type="range" id="pcmpr" min="0" max="100" value="0"></label><div class="pbtns"><button id="pundo">Undo</button><button id="preset">Reset</button><button id="pdl" class="solid">Download</button></div></div></div>`;
  const cv=$("pcv"),ctx=cv.getContext("2d",{willReadFrequently:true});
- $("pfile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const k=Math.min(1,960/im.width,720/im.height);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);ctx.drawImage(im,0,0,cv.width,cv.height);PV.orig=ctx.getImageData(0,0,cv.width,cv.height);PV.regions=[];cv.hidden=false;$("pdrop").hidden=true;$("phint").hidden=false;const c0=$("pcv0");c0.width=cv.width;c0.height=cv.height;c0.getContext("2d").putImageData(PV.orig,0,0);c0.style.clipPath="inset(0 100% 0 0)";c0.hidden=false;$("cmpL").hidden=false;$("pcmpr").value=0};
-  im.onerror=()=>toast("Could not read that image");im.src=url});
+ const loadImg=url=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,960/im.width,720/im.height);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);ctx.drawImage(im,0,0,cv.width,cv.height);PV.orig=ctx.getImageData(0,0,cv.width,cv.height);PV.regions=[];cv.hidden=false;$("pdrop").hidden=true;$("phint").hidden=false;const c0=$("pcv0");c0.width=cv.width;c0.height=cv.height;c0.getContext("2d").putImageData(PV.orig,0,0);c0.style.clipPath="inset(0 100% 0 0)";c0.hidden=false;$("cmpL").hidden=false;$("pcmpr").value=0;$("psamp").hidden=true}catch(err){toast("Open the site from its web address to use sample rooms")}};im.onerror=()=>toast("Could not read that image");im.src=url};
+ $("pfile").addEventListener("change",e=>{const f=e.target.files[0];if(f)loadImg(URL.createObjectURL(f))});
+ $("psamp").addEventListener("click",e=>{const b=e.target.closest("[data-sample]");if(b)loadImg(b.dataset.sample)});
+ setTimeout(()=>{const p=$("psamp");if(p&&!p.querySelector("button"))p.hidden=true},1200);
  cv.addEventListener("click",e=>{if(!PV.orig)return;const r=cv.getBoundingClientRect();
   const reg=growRegion(Math.floor((e.clientX-r.left)*cv.width/r.width),Math.floor((e.clientY-r.top)*cv.height/r.height),+$("ptol").value);PV.regions.push({mask:reg.mask,lum:reg.lum,color:PV.color});paintNow(ctx)});
  const setC=h=>{PV.color=h;const l=PV.regions[PV.regions.length-1];if(l){l.color=h;paintNow(ctx)}};
@@ -1089,6 +1160,66 @@ let SHARED=false;
  if(j.p&&typeof j.p==="object"){const ok={};Object.keys(j.p).forEach(k=>{if(ROOMS.some(r=>r[2].some(x=>r[0]+"|"+x[0]===k)))ok[k]=String(j.p[k]).slice(0,40)});P=ok;savePicks()}SHARED=true;saveTheme()}catch(e){}})();
 function countUp(){document.querySelectorAll(".h2-stats b").forEach(b=>{const t=b.dataset.t||b.textContent;b.dataset.t=t;const n=parseInt(t),suf=t.replace(/[0-9]/g,""),s0=performance.now();
  const f=now=>{const k=Math.min(1,(now-s0)/1300);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+const ARCH={
+"Japandi":["The Quiet Minimalist","You find calm in empty space and well-made things."],
+"Quiet luxury":["The Understated Connoisseur","You never need a logo. The texture does the talking."],
+"Parisian":["The Romantic Collector","Your home feels lived-in, layered and effortlessly chic."],
+"Royal classic":["The Grand Host","You love rich colour, heritage and a table set for twelve."],
+"Art deco":["The Glamour Seeker","Gold, geometry and a little drama. Every night is an event."],
+"Coastal":["The Breezy Optimist","Open windows, soft light and weekends that feel like holidays."],
+"Scandinavian":["The Cozy Pragmatist","Bright, simple and warm. Function never loses to fashion."],
+"Boho":["The Free Spirit","Plants, patterns and a story in every corner."],
+"Modern minimal":["The Clean Thinker","Less, but better. Every object earns its place."],
+"Mid-century":["The Retro Romantic","Good lines, warm wood and one statement chair."],
+"Industrial":["The Urban Maker","Raw, honest materials and a loft state of mind."],
+"Farmhouse":["The Warm Welcomer","A big table, an open door and something baking."],
+"Mediterranean":["The Sun Chaser","Terracotta, tiles and long lunches outside."],
+"Maximalist":["The Joyful Collector","More is more. Colour, pattern and zero apologies."],
+"Hollywood glam":["The Showstopper","Velvet, mirrors and sparkle. Make an entrance."],
+"Wabi-sabi":["The Gentle Soul","You see beauty in the imperfect and the well worn."],
+"Rustic cabin":["The Fireside Dreamer","Timber, wool and a quiet snowy evening."],
+"Cottagecore":["The Storybook Gardener","Florals, kettles and a life at a softer pace."],
+"Moroccan":["The Jewel-Tone Wanderer","Lanterns, tiles and colour that glows."],
+"Tropical":["The Island Escapist","Big leaves, rattan and permanent summer."],
+"Biophilic":["The Plant Whisperer","Nature is not decoration. It is the plan."],
+"Hamptons":["The Crisp Classic","White, navy and a home that is always guest-ready."],
+"Gothic romantic":["The Midnight Poet","Dark velvet, candlelight and beautiful drama."],
+"Retro 70s":["The Groovy Nostalgic","Orange, avocado and a conversation pit."],
+"Bauhaus":["The Bold Modernist","Primary colour, strong shapes and ideas first."]
+};
+function archBlock(){const t=fs.res[0][0],a=ARCH[t];return `<div class="arch"><span class="kk">Your home personality</span><h4>${a[0]}</h4><p>${a[1]}</p><span class="st">${t} &middot; ${fs.res[0][1]}% match</span></div>`}
+async function shareResult(){
+ const t=fs.res[0][0],a=ARCH[t],c=S[t].c;
+ try{await document.fonts.load('italic 400 80px "Bodoni Moda"');await document.fonts.load('500 20px "DM Sans"')}catch(e){}
+ const W=1080,H=1350;
+ const wrap=(x,txt,maxW)=>{const w=txt.split(" ");let l="",out=[];w.forEach(k=>{const tt=l?l+" "+k:k;if(x.measureText(tt).width>maxW&&l){out.push(l);l=k}else l=tt});out.push(l);return out};
+ const draw=img=>{
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const g=x.createRadialGradient(W/2,430,60,W/2,560,W);g.addColorStop(0,"#4A121C");g.addColorStop(.55,"#290101");g.addColorStop(1,"#150001");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="#C9A66B";x.lineWidth=2;x.strokeRect(34,34,W-68,H-68);x.globalAlpha=.4;x.strokeRect(46,46,W-92,H-92);x.globalAlpha=1;x.textAlign="center";
+  if(img){x.save();x.beginPath();x.arc(W/2,170,70,0,7);x.clip();x.drawImage(img,W/2-70,100,140,140);x.restore();x.beginPath();x.arc(W/2,170,76,0,7);x.strokeStyle="#C9A66B";x.stroke()}
+  x.fillStyle="#C9A66B";x.font='500 22px "DM Sans",sans-serif';x.fillText("Y O U R   H O M E   P E R S O N A L I T Y",W/2,360);
+  x.fillStyle="#F4ECE0";x.font='italic 400 104px "Bodoni Moda",Georgia,serif';
+  let lines=wrap(x,a[0],W-200),y=500;lines.forEach(l=>{x.fillText(l,W/2,y);y+=112});
+  x.fillStyle="#CDBB9D";x.font='400 34px "DM Sans",sans-serif';
+  wrap(x,a[1],W-260).forEach(l=>{x.fillText(l,W/2,y+30);y+=48});
+  y+=70;x.fillStyle="#E3C48A";x.font='italic 400 56px "Bodoni Moda",Georgia,serif';x.fillText(t,W/2,y);
+  y+=34;x.fillStyle="#9C8C74";x.font='500 22px "DM Sans",sans-serif';x.fillText(S[t].mood.toUpperCase(),W/2,y);
+  ["wall","sofa","accent","rug","floor","plant"].forEach((k,i)=>{x.beginPath();x.arc(W/2-250+i*100,y+90,36,0,7);x.fillStyle=c[k];x.fill();x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.5;x.stroke()});
+  x.fillStyle="#C9A66B";x.font='italic 400 54px "Bodoni Moda",Georgia,serif';x.fillText("Nook.",W/2,H-150);
+  x.fillStyle="#9C8C74";x.font='400 22px "DM Sans",sans-serif';x.fillText("Find your style in 30 seconds",W/2,H-100);
+  return cv};
+ const save=cv=>new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(),"image/png")}catch(e){no(e)}});
+ const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src="lily-seal.jpg"});
+ let blob;try{blob=await save(draw(im.complete&&im.naturalWidth?im:null))}catch(e){blob=await save(draw(null))}
+ const file=new File([blob],"my-home-personality.png",{type:"image/png"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"My home personality: "+a[0],text:"I got "+a[0]+" ("+t+") on Nook. What's yours?"});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="my-home-personality.png";l.click();toast("Image saved. Share it anywhere!");
+}
+dlg.addEventListener("click",e=>{if(e.target.id==="shr")shareResult()});
+$("heroQuiz").addEventListener("click",e=>{e.preventDefault();fs={step:"quiz",q:0,ans:{},res:[],pal:[],img:""};openDlg("__find")});
+$("stnote").addEventListener("click",async e=>{const b=e.target.closest("[data-hex]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex.toUpperCase());toast("Copied "+b.dataset.hex.toUpperCase())}catch(err){toast(b.dataset.hex.toUpperCase())}});
 renderChips();renderThemes();renderTiles();renderPal();onScroll();
 if(SHARED){const w=setInterval(()=>{if(!$("intro")){clearInterval(w);openDlg("__list");toast("Loaded a shared list");history.replaceState(null,"",location.pathname+location.search)}},500)}
 (function(){
@@ -1125,8 +1256,6 @@ if(SHARED){const w=setInterval(()=>{if(!$("intro")){clearInterval(w);openDlg("__
       at(2050,()=>st.classList.add("t"));
       at(4200,()=>land(false));
     });
-
-    
   });
 })();
 </script>
