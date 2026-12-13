@@ -236,3 +236,27 @@ images\options\coffee-table-stone-slab.jpg - Caroline Badran (https://unsplash.c
 images\options\tv-unit-floating.jpg - Wemax Projectors (https://unsplash.com/photos/a-room-with-a-tv-and-shelves-UZfddycAnDE) via Unsplash
 images\options\tv-unit-low-media-console.jpg - Spacejoy (https://unsplash.com/photos/white-and-gray-sofa-chair-near-window-Kh4tedFdHz4) via Unsplash
 images\options\tv-unit-wall-unit.jpg - nuddle (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-flat-screen-tv-GcSQT8UFP7s) via Unsplash
+images\options\tv-unit-open-shelving.jpg - Lukáš Parničan (https://unsplash.com/photos/modern-white-entertainment-center-with-a-large-television-gH6FkQ7Y1wc) via Unsplash
+images\options\tv-unit-marble-effect.jpg - Ashish R. Mishra (https://unsplash.com/photos/modern-living-room-with-large-television-and-marble-accents-qbjsEUkAs5s) via Unsplash
+images\options\rugs-jute.jpg - Anirudh (https://unsplash.com/photos/a-close-up-of-a-bunch-of-wheat-jDkcE6vM_e4) via Unsplash
+images\options\rugs-persian.jpg - Spacejoy (https://unsplash.com/photos/white-and-brown-living-room-set-85pCvDWDMmI) via Unsplash
+images\options\rugs-geometric.jpg - Sina Saadatmand (https://unsplash.com/photos/person-in-blue-denim-jeans-standing-on-white-blue-and-red-area-rug-gB9hryu1q40) via Unsplash
+images\options\rugs-wool-flatweave.jpg - abdualaziz alquteli (https://unsplash.com/photos/a-rug-with-vertical-stripes-and-black-rectangles-a1tgG6CLEyw) via Unsplash
+images\options\lighting-chandelier.jpg - William Krause (https://unsplash.com/photos/crystal-chandelier-turned-on-0zERrbey8XM) via Unsplash
+images\options\lighting-arc-lamp.jpg - Zhang liven (https://unsplash.com/photos/a-living-room-with-a-couch-and-a-lamp-dPUWzT5dqz8) via Unsplash
+images\options\lighting-track-lights.jpg - Denovo Agency (https://unsplash.com/photos/black-vanity-light-EwMyJ8estqk) via Unsplash
+images\options\lighting-rattan-pendant.jpg - Content Pixie (https://unsplash.com/photos/round-brown-pendant-lamp-6CFCrt-7tHw) via Unsplash
+images\options\wall-art-framed-prints.jpg - Kam Idris (https://unsplash.com/photos/black-and-white-bed-linen-kyt0PkBSCNQ) via Unsplash
+images\options\wall-art-large-canvas.jpg - Lina Bob (https://unsplash.com/photos/person-viewing-abstract-painting-in-gallery-T1qVEaYxSHI) via Unsplash
+images\options\wall-art-gallery-wall.jpg - Clay Banks (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-painting-on-the-wall-owVINZxTUHA) via Unsplash
+images\options\wall-art-photography.jpg - Alina Perekatenkova (https://unsplash.com/photos/a-wall-with-a-bunch-of-pictures-hanging-on-it-aqOCE9MYhsk) via Unsplash
+images\options\wall-art-abstract.jpg - Robert Keane (https://unsplash.com/photos/red-blue-and-white-abstract-painting-HFcxrs5u4uE) via Unsplash
+images\options\wall-art-tapestry.jpg - El Lie (https://unsplash.com/photos/clothes-rack-with-mandala-tapestry-background-3bWKj9fAvPg) via Unsplash
+images\options\bookshelf-ladder-shelf.jpg - Mitchell Luo (https://unsplash.com/photos/ladder-on-brown-wooden-bookshelf-g_Y9K409vNw) via Unsplash
+images\options\bookshelf-built-in.jpg - Pickawood (https://unsplash.com/photos/books-on-brown-wooden-shelf-YbLitAY8bPA) via Unsplash
+images\options\bookshelf-cube.jpg - suansita k (https://unsplash.com/photos/a-chair-and-a-book-shelf-in-a-room-JEsZ5Cl-5EU) via Unsplash
+images\options\bookshelf-floating-shelves.jpg - Tile Merchant Ireland (https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-fire-place-TPzXRLb64XM) via Unsplash
+images\options\bookshelf-tall-open.jpg - Madrosah Sunnah (https://unsplash.com/photos/a-bookshelf-filled-with-lots-of-books-next-to-a-wall-CNwB24RGoTQ) via Unsplash
+images\options\bookshelf-glass-front.jpg - Franco Debartolo (https://unsplash.com/photos/minimalist-white-bookshelf-displaying-books-a-plant-and-a-triangle-r6lyFFTGo7c) via Unsplash
+images\options\dining-table-marble-top.jpg - Le Quan (https://unsplash.com/photos/a-dining-room-with-a-table-chairs-and-a-chandelier-K_Ij57GTXWY) via Unsplash
+images\options\dining-table-extendable.jpg - Kellen Riggin (https://unsplash.com/photos/wooden-dining-table-with-pumpkin-centerpiece-TZhymR1fdF4) via Unsplash
