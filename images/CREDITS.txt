@@ -260,3 +260,26 @@ images\options\bookshelf-tall-open.jpg - Madrosah Sunnah (https://unsplash.com/p
 images\options\bookshelf-glass-front.jpg - Franco Debartolo (https://unsplash.com/photos/minimalist-white-bookshelf-displaying-books-a-plant-and-a-triangle-r6lyFFTGo7c) via Unsplash
 images\options\dining-table-marble-top.jpg - Le Quan (https://unsplash.com/photos/a-dining-room-with-a-table-chairs-and-a-chandelier-K_Ij57GTXWY) via Unsplash
 images\options\dining-table-extendable.jpg - Kellen Riggin (https://unsplash.com/photos/wooden-dining-table-with-pumpkin-centerpiece-TZhymR1fdF4) via Unsplash
+images\options\dining-table-glass-top.jpg - Nadia Valko (https://unsplash.com/photos/dining-table-set-with-candles-0hAdietsUrE) via Unsplash
+images\options\chairs-velvet.jpg - Sonia Dauer (https://unsplash.com/photos/a-pair-of-wooden-chairs-with-pink-and-green-upholstered-seats-lsyt5Zzoh8g) via Unsplash
+images\options\chairs-metal-frame.jpg - Yunshuo Qu (https://unsplash.com/photos/two-chairs-and-table-on-patio-with-large-windows-behind-F4KiFgsoCc4) via Unsplash
+images\options\chairs-bench-seat.jpg - Riley Brockett (https://unsplash.com/photos/wooden-table-and-chairs-near-sunlit-windows-vHSpG5kgUVE) via Unsplash
+images\options\chairs-wishbone.jpg - Franck V. (https://unsplash.com/photos/a-white-table-with-a-red-seat-next-to-a-blue-chair-8EJJ9t_eYG0) via Unsplash
+images\options\cutlery-polished-silver.jpg - Debby Hudson (https://unsplash.com/photos/grey-stainless-steel-cutlery-set-joKme0a_XV8) via Unsplash
+images\options\cutlery-wooden-handle.jpg - Dhiemas Afif Febriyan (https://unsplash.com/photos/a-large-pile-of-closed-pocket-knives-with-wooden-handles-g8plOZbA100) via Unsplash
+images\options\tableware-porcelain.jpg - Alexandr Popadin (https://unsplash.com/photos/small-decorative-plate-with-blue-floral-pattern-vvS231d3HmY) via Unsplash
+images\options\tableware-patterned.jpg - Karolina De Costa (https://unsplash.com/photos/white-ceramic-round-plate-on-brown-wooden-table-5QBinLeUmHs) via Unsplash
+images\options\tableware-glass.jpg - Jemima Whyles (https://unsplash.com/photos/fine-dining-set-KzZk-3hSZDo) via Unsplash
+images\options\glassware-wine-glasses.jpg - Caroline Attwood (https://unsplash.com/photos/clear-long-stem-wine-glasses-on-table--SFs8RmpnHQ) via Unsplash
+images\options\glassware-tumblers.jpg - engin akyurt (https://unsplash.com/photos/a-tall-glass-sitting-on-top-of-a-table-fiN073Jt5L8) via Unsplash
+images\options\glassware-coupe.jpg - Harper Sunday (https://unsplash.com/photos/a-close-up-of-a-glass-on-a-table-Y6n3T4fXrJA) via Unsplash
+images\options\glassware-coloured-glass.jpg - Dstudio Bcn (https://unsplash.com/photos/clear-drinking-glass-beside-clear-drinking-glass-GSryXzIsrhA) via Unsplash
+images\options\glassware-carafe-set.jpg - Jorick Jing (https://unsplash.com/photos/glassware-a-pitcher-and-some-drinking-glasses-27jWumK8l_g) via Unsplash
+images\options\cupboards-shaker-style.jpg - Point3D Commercial Imaging Ltd. (https://unsplash.com/photos/white-wooden-framed-glass-window-eEkAqh5L4h0) via Unsplash
+images\options\cupboards-handleless.jpg - Lotus Design N Print (https://unsplash.com/photos/white-wooden-kitchen-cabinet-with-stainless-steel-faucet-ik9WP2V8Vas) via Unsplash
+images\options\cupboards-two-tone.jpg - Lotus Design N Print (https://unsplash.com/photos/white-wooden-kitchen-cabinet-with-white-wooden-kitchen-cabinet-wWEQUGmbBrE) via Unsplash
+images\options\cabinet-finish-matte-white.jpg - Clay Elliot (https://unsplash.com/photos/white-wooden-kitchen-cabinet-with-white-pendant-lamp-1by_GbwEMwc) via Unsplash
+images\options\cabinet-finish-navy.jpg - Lotus Design N Print (https://unsplash.com/photos/a-kitchen-with-blue-cabinets-and-a-black-refrigerator-zFGBEikZoRg) via Unsplash
+images\options\cabinet-finish-natural-oak.jpg - Brad Chapman (https://unsplash.com/photos/a-kitchen-with-stools-and-a-counter-8fd0resdtBk) via Unsplash
+images\options\cabinet-finish-black.jpg - Christian Mackie (https://unsplash.com/photos/empty-sink-euBmypOZUZA) via Unsplash
+images\options\cabinet-finish-two-tone.jpg - Clay Banks (https://unsplash.com/photos/modern-kitchen-with-island-and-stainless-steel-appliances-YFzqRFFyauw) via Unsplash
