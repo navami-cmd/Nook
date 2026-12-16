@@ -283,3 +283,26 @@ images\options\cabinet-finish-navy.jpg - Lotus Design N Print (https://unsplash.
 images\options\cabinet-finish-natural-oak.jpg - Brad Chapman (https://unsplash.com/photos/a-kitchen-with-stools-and-a-counter-8fd0resdtBk) via Unsplash
 images\options\cabinet-finish-black.jpg - Christian Mackie (https://unsplash.com/photos/empty-sink-euBmypOZUZA) via Unsplash
 images\options\cabinet-finish-two-tone.jpg - Clay Banks (https://unsplash.com/photos/modern-kitchen-with-island-and-stainless-steel-appliances-YFzqRFFyauw) via Unsplash
+images\options\countertops-granite.jpg - Point3D Commercial Imaging Ltd. (https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-counter-tops-UjfhPIONgik) via Unsplash
+images\options\countertops-concrete.jpg - Caroline Badran (https://unsplash.com/photos/modern-kitchen-and-dining-area-with-large-windows-8FIqK2J7jSc) via Unsplash
+images\options\countertops-stainless-steel.jpg - Brian J. Tromp (https://unsplash.com/photos/a-kitchen-with-a-large-counter-top-and-chairs-jS2mBNVzNuA) via Unsplash
+images\options\backsplash-subway-tile.jpg - Mick Haupt (https://unsplash.com/photos/a-close-up-of-a-white-and-red-brick-wall-RG2ztRT-KBs) via Unsplash
+images\options\backsplash-zellige.jpg - Colin Watts (https://unsplash.com/photos/colorful-square-tiles-arranged-in-a-grid-pattern-7cm9oKHLFHY) via Unsplash
+images\options\backsplash-marble-slab.jpg - Akbar Nemati (https://unsplash.com/photos/a-close-up-of-a-white-marble-surface-2yp6ICVr2VM) via Unsplash
+images\options\backsplash-herringbone.jpg - Jannet Serhan (https://unsplash.com/photos/gray-and-brown-concrete-brick-NnNFp21ojWk) via Unsplash
+images\options\backsplash-mosaic.jpg - Colin Watts (https://unsplash.com/photos/a-close-up-of-a-tiled-wall-with-green-and-brown-tiles-HvFckEd3SUg) via Unsplash
+images\options\backsplash-glass.jpg - Huy Nguyen (https://unsplash.com/photos/modern-kitchen-with-marble-island-and-stainless-steel-cabinets-kb_Q3CLOlzo) via Unsplash
+images\options\bar-stools-counter-stool.jpg - Smart Renovations (https://unsplash.com/photos/modern-kitchen-with-island-and-bar-stools-Sfz7eEMpR7s) via Unsplash
+images\options\bar-stools-backless.jpg - Alex Pudov (https://unsplash.com/photos/shallow-focus-photography-of-chair-RD-zF_p79rI) via Unsplash
+images\options\bar-stools-swivel.jpg - Danist Soh (https://unsplash.com/photos/2-black-metal-bar-stools-JXIQwup7w3g) via Unsplash
+images\options\bar-stools-rattan.jpg - Zeg Young (https://unsplash.com/photos/empty-cafe-interior-with-wicker-stools-and-wooden-tables-rJDwHzhqA2c) via Unsplash
+images\options\bar-stools-metal.jpg - Bernd 📷 Dittrich (https://unsplash.com/photos/outdoor-cafe-seating-area-with-tables-and-chairs-6y3DBw5wFP0) via Unsplash
+images\options\bar-stools-upholstered.jpg - Alison Wang (https://unsplash.com/photos/black-and-white-padded-chair-1YCHdvnegNc) via Unsplash
+images\options\storage-jars-wooden-lid.jpg - Alexey Demidov (https://unsplash.com/photos/a-group-of-glass-jars-sitting-on-top-of-a-wooden-table-p-EZ9NxapRI) via Unsplash
+images\options\storage-jars-bamboo.jpg - Raghavendra V. Konkathi (https://unsplash.com/photos/a-couple-of-wooden-containers-sitting-next-to-each-other-cMGCAY4hZxM) via Unsplash
+images\options\bed-canopy.jpg - Sonya Tyler (https://unsplash.com/photos/white-bed-linen-near-brown-wooden-bed-frame-Wbo8L0UEHSg) via Unsplash
+images\options\bed-platform.jpg - Deconovo (https://unsplash.com/photos/white-bed-pillow-on-brown-wooden-bed-frame-gVKmonDbotU) via Unsplash
+images\options\bed-metal-frame.jpg - Clay Banks (https://unsplash.com/photos/a-bed-with-two-framed-pictures-above-it-RIM4xcMXxfE) via Unsplash
+images\options\bed-sleigh-bed.jpg - Caroline Badran (https://unsplash.com/photos/modern-bed-with-rounded-headboard-and-white-linens-2oChNpMfh_k) via Unsplash
+images\options\headboard-tufted.jpg - Luigy Ghost (https://unsplash.com/photos/upholstered-headboard-with-decorative-nailhead-trim-mi9JIVn6Onc) via Unsplash
+images\options\headboard-wooden-slat.jpg - Oscar Espíritu Glover (https://unsplash.com/photos/wooden-sunburst-design-with-dark-background-Cpt5a7XWa-0) via Unsplash
